@@ -3,158 +3,1300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>每日学习 · 离线测试</title>
+<title>每日学习 Daily Study</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="每日学习">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1f6f78">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>
-  :root { --teal:#1f6f78; --ok:#1e7d3a; --warn:#b45309; --ink:#1f2933; --muted:#5b6670; --bg:#f6f8f8; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; color:var(--ink); background:var(--bg);
-         padding: max(20px, env(safe-area-inset-top)) 20px 40px; line-height:1.55; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.6rem; margin: 0 0 2px; color: var(--teal); }
-  .en { color: var(--muted); font-size: .95em; }
-  h1 + .en { margin: 0 0 20px; font-size: 1.05rem; }
-  .card { background:#fff; border-radius:16px; padding:18px 20px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid #eef1f1; }
-  .row:last-child { border-bottom:0; }
-  .label div:first-child { font-weight:600; }
-  .val { text-align:right; font-weight:700; white-space:nowrap; }
-  .val .en { font-weight:500; }
-  .ok { color: var(--ok); } .warn { color: var(--warn); }
-  ol { padding-left: 1.3em; margin: 0; }
-  li { margin-bottom: 10px; }
-  .big { font-size: 1.25rem; font-weight: 700; text-align:center; padding: 14px; border-radius: 12px; }
-  .big.ok { background:#e7f5ec; } .big.warn { background:#fdf2e3; }
-  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:20px; }
+:root {
+  --teal: #1f6f78; --teal-soft: #e3f0f1; --req: #d9480f; --req-soft: #fff0e8;
+  --opt: #3b5b92; --opt-soft: #eaf0fa; --ok: #1e7d3a; --ok-soft: #e7f5ec;
+  --bad: #c0392b; --bad-soft: #fdecea; --ink: #1f2933; --muted: #5b6670;
+  --line: #e4e9ea; --bg: #f4f7f7; --card: #ffffff;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
+#app { max-width: 760px; margin: 0 auto; }
+.en { display: block; color: var(--muted); font-size: .86em; font-weight: 400; }
+.zh { display: block; }
+.inline .zh, .inline .en { display: inline; }
+.inline .en::before { content: " / "; }
+h1 { font-size: 1.7rem; margin: 4px 0 0; color: var(--teal); line-height: 1.25; }
+h1 .en { font-size: .62em; margin-top: 2px; }
+h2 { font-size: 1.15rem; margin: 26px 4px 10px; line-height: 1.3; }
+h2 .en { font-size: .8em; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.streak { background: var(--card); border-radius: 14px; padding: 8px 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.07); min-width: 110px; }
+.streak b { font-size: 1.6rem; color: var(--req); display: block; line-height: 1.1; }
+.streak .en, .streak .zh { font-size: .8rem; }
+.banner { border-radius: 14px; padding: 12px 16px; margin: 12px 0; font-weight: 600; }
+.banner .en { font-weight: 500; }
+.banner.ok { background: var(--ok-soft); color: var(--ok); }
+.banner.warn { background: #fdf2e3; color: #8a4b08; }
+.banner.info { background: var(--teal-soft); color: var(--teal); }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.task { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: var(--card);
+  border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 2px solid transparent; }
+.task:active { transform: scale(.99); }
+.task.t-req { border-color: #ffd8c2; }
+.task.done { border-color: #bfe3cb; }
+.task .icon { font-size: 2rem; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+.task.t-req .icon { background: var(--req-soft); }
+.task.t-opt .icon { background: var(--opt-soft); }
+.task.done .icon { background: var(--ok-soft); }
+.task .body { flex: 1; min-width: 0; }
+.task .name { font-weight: 700; font-size: 1.1rem; }
+.task .status { font-size: .95rem; margin-top: 4px; color: var(--muted); }
+.task.done .status { color: var(--ok); }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 8px; padding: 2px 8px; margin-bottom: 4px; line-height: 1.4; }
+.badge.b-req { background: var(--req); color: #fff; }
+.badge.b-opt { background: var(--opt-soft); color: var(--opt); }
+.go { font-weight: 700; color: var(--teal); text-align: right; flex: none; font-size: .95rem; }
+.links { display: flex; gap: 12px; margin-top: 22px; }
+.links button { flex: 1; background: var(--card); border-radius: 14px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); font-weight: 600; }
+.bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.back { background: var(--card); border-radius: 12px; padding: 8px 14px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+.bar .title { flex: 1; font-weight: 700; }
+.bar .count { font-weight: 700; color: var(--teal); font-size: 1.2rem; }
+.progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: -4px 0 14px; }
+.progress div { height: 100%; background: var(--teal); border-radius: 4px; transition: width .3s; }
+.card { background: var(--card); border-radius: 18px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 14px; }
+.qhead { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .95rem; }
+.tag { background: #fdf2e3; color: #8a4b08; border-radius: 8px; padding: 2px 8px; font-size: .8rem; font-weight: 700; }
+.expr { font-size: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; padding: 18px 0 8px; row-gap: 12px; }
+.expr .op { margin: 0 8px; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .78em; line-height: 1.15; margin: 0 2px; }
+.frac .fn { border-bottom: 2px solid currentColor; padding: 0 5px 1px; }
+.frac .fd { padding: 1px 5px 0; }
+.mixed { display: inline-flex; align-items: center; }
+.par { font-size: 1.35em; font-weight: 300; line-height: 1; margin: 0 1px; }
+.tip { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.ans { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 18px 0 6px; flex-wrap: wrap; }
+.ansbox { display: flex; flex-direction: column; align-items: center; }
+.ansbox .lbl { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.3; }
+.fracin { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fracin .line { width: 92px; height: 3px; background: var(--ink); border-radius: 2px; }
+input.num { width: 120px; height: 58px; font-size: 28px; text-align: center; border: 2px solid #c9d3d5; border-radius: 12px; background: #fff; color: var(--ink); }
+.fracin input.num { width: 92px; height: 50px; font-size: 24px; }
+input.num:focus, input.word:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.eq { font-size: 34px; }
+.primary { display: block; width: 100%; background: var(--teal); color: #fff; font-weight: 700; font-size: 1.1rem; border-radius: 14px; padding: 14px; margin-top: 14px; }
+.primary .en { color: #d7eef0; }
+.secondary { display: block; width: 100%; background: var(--teal-soft); color: var(--teal); font-weight: 700; border-radius: 14px; padding: 12px; margin-top: 10px; }
+.msg { border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-weight: 600; }
+.msg.ok { background: var(--ok-soft); color: var(--ok); }
+.msg.bad { background: var(--bad-soft); color: var(--bad); }
+.msg.hint { background: #fdf2e3; color: #8a4b08; }
+.msg .en { color: inherit; opacity: .85; }
+.steps { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.steps .lbl { color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
+.steps .expr { font-size: 24px; justify-content: flex-start; padding: 4px 0; }
+.result-list { list-style: none; padding: 0; margin: 0; }
+.result-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.result-list li:last-child { border-bottom: 0; }
+.result-list .mark { font-size: 1.3rem; width: 30px; text-align: center; flex: none; }
+.result-list .expr { font-size: 20px; padding: 0; justify-content: flex-start; }
+.big-score { font-size: 2.4rem; font-weight: 800; color: var(--teal); text-align: center; }
+.center { text-align: center; }
+.word-zh { font-size: 2rem; font-weight: 700; text-align: center; margin: 10px 0; }
+.word-en { font-size: 2.4rem; font-weight: 700; text-align: center; margin: 10px 0; color: var(--teal); }
+.speak { display: block; margin: 8px auto; background: var(--teal-soft); color: var(--teal); border-radius: 14px; padding: 10px 18px; font-weight: 700; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.opt { background: #fff; border: 2px solid #c9d3d5; border-radius: 14px; padding: 16px 10px; font-size: 1.3rem; font-weight: 600; text-align: center; }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.opt:disabled { cursor: default; }
+input.word { display: block; width: 100%; max-width: 420px; margin: 16px auto 0; height: 60px; font-size: 28px; text-align: center; border: 2px solid #c9d3d5; border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 700; }
+th .en { font-size: .8em; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.chk { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.chk input { width: 24px; height: 24px; flex: none; accent-color: var(--teal); }
+.seg { display: flex; gap: 8px; }
+.seg button { background: #fff; border: 2px solid #c9d3d5; border-radius: 10px; padding: 6px 14px; font-weight: 700; }
+.seg button.on { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+textarea { width: 100%; min-height: 120px; font-size: 14px; border: 2px solid #c9d3d5; border-radius: 12px; padding: 10px; }
+.small { font-size: .85rem; color: var(--muted); }
+.toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: rgba(31,41,51,.92); color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 600; z-index: 10; text-align: center; }
+.toast .en { color: #d0d6da; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 26px; }
+
 </style>
 </head>
 <body>
-<main>
-  <h1>每日学习 · 离线测试</h1>
-  <div class="en">Daily Study · Offline test</div>
-
-  <div class="card">
-    <div id="verdict" class="big warn">正在检查……<div class="en">Checking…</div></div>
-  </div>
-
-  <div class="card">
-    <div class="row">
-      <div class="label"><div>离线缓存</div><div class="en">Offline cache</div></div>
-      <div class="val" id="cache">…</div>
-    </div>
-    <div class="row">
-      <div class="label"><div>打开方式</div><div class="en">Opened as</div></div>
-      <div class="val" id="mode">…</div>
-    </div>
-    <div class="row">
-      <div class="label"><div>打开次数（测试数据能否保存）</div><div class="en">Times opened (tests whether data is saved)</div></div>
-      <div class="val" id="count">…</div>
-    </div>
-    <div class="row">
-      <div class="label"><div>网络</div><div class="en">Network</div></div>
-      <div class="val" id="net">…</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <ol>
-      <li>在 Safari 里点“分享”按钮，选“添加到主屏幕”。<div class="en">In Safari, tap the Share button and choose "Add to Home Screen".</div></li>
-      <li>回到主屏幕，点“每日学习”图标打开一次。<div class="en">Go to the Home Screen and open the "每日学习" icon once.</div></li>
-      <li>打开飞行模式（Wi-Fi 也要关），把这个应用完全关掉，再从图标打开。<div class="en">Turn on Airplane Mode (with Wi-Fi off too), fully close the app, then open it again from the icon.</div></li>
-      <li>如果这一页能正常显示，而且“打开次数”比上一次多，就说明离线可以用。<div class="en">If this page still shows and the "Times opened" number has gone up, offline use works.</div></li>
-    </ol>
-  </div>
-
-  <footer>测试版本 / Test version 1</footer>
-</main>
-
+<div id="app"></div>
+<noscript>请打开 JavaScript / Please enable JavaScript.</noscript>
 <script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var both = function (zh, en) { return zh + '<div class="en">' + en + '</div>'; };
+/* English word lists (words and Chinese meanings only, no textbook text). */
+var WORD_UNITS = [
+  { id: 'great', zh: 'Unit 3 伟人短文', en: 'Unit 3 Great people: short texts' },
+  { id: 'u3', zh: 'Unit 3 课本故事', en: 'Unit 3 Story time' }
+];
+var WORDS = [
+  ['great', 'ancient', '古代的'], ['great', 'thinker', '思想家'], ['great', 'educator', '教育家'],
+  ['great', 'polite', '有礼貌的'], ['great', 'wise', '有智慧的'], ['great', 'saying', '名言；谚语'],
+  ['great', 'popular', '受欢迎的'], ['great', 'thought', '思想'], ['great', 'poet', '诗人'],
+  ['great', 'poem', '诗'], ['great', 'dynasty', '朝代'], ['great', 'immortal', '仙人；不朽的'],
+  ['great', 'travel', '旅行'], ['great', 'wine', '酒'], ['great', 'widely', '广泛地'],
+  ['great', 'works', '作品'], ['great', 'nurse', '护士'], ['great', 'war', '战争'],
+  ['great', 'soldier', '士兵'], ['great', 'get hurt', '受伤'], ['great', 'fall ill', '生病'],
+  ['great', 'look after', '照顾'], ['great', 'sick', '生病的'], ['great', 'lamp', '灯'],
+  ['great', 'carry', '拿着；携带'], ['great', 'patient', '病人'], ['great', 'international', '国际的'],
+  ['great', 'musician', '音乐家'], ['great', 'German', '德国的；德国人'], ['great', 'be born', '出生'],
+  ['great', 'grow old', '变老'], ['great', 'symphony', '交响乐'], ['great', 'scientist', '科学家'],
+  ['great', 'radium', '镭（一种元素）'], ['great', 'polonium', '钋（一种元素）'], ['great', 'treat', '治疗'],
+  ['great', 'illness', '疾病'], ['great', 'Nobel Prize', '诺贝尔奖'],
+  ['u3', 'dream', '梦想'], ['u3', 'come true', '实现'], ['u3', 'hybrid rice', '杂交水稻'],
+  ['u3', 'enjoy the cool', '乘凉'], ['u3', 'rice plant', '水稻植株'], ['u3', 'grow', '种植；生长'],
+  ['u3', 'grow up', '长大'], ['u3', 'pass away', '去世'], ['u3', 'study', '研究（名词）'],
+  ['u3', 'farming', '农业；耕种'], ['u3', 'at an early age', '在很小的时候'], ['u3', 'begin to', '开始（做某事）'],
+  ['u3', 'work on', '从事；致力于'], ['u3', 'difficult', '困难的'], ['u3', 'give up', '放弃'],
+  ['u3', 'stay', '待；停留'], ['u3', 'field', '田地'], ['u3', 'develop', '研发；发展'],
+  ['u3', 'feed', '养活；喂养']
+].map(function (w) { return { id: w[0] + ':' + w[1], unit: w[0], en: w[1], zh: w[2] }; });
 
-  // 1. Times opened (saved data)
-  var n = null;
-  try {
-    n = parseInt(localStorage.getItem('openCount') || '0', 10) + 1;
-    localStorage.setItem('openCount', String(n));
-    $('count').innerHTML = '<span class="ok">' + n + '</span>';
-  } catch (e) {
-    $('count').innerHTML = '<span class="warn">' + both('无法保存', 'Cannot save') + '</span>';
+</script>
+<script>
+/* ===== Maths engine: exact fractions, expression language, problem templates =====
+   Expression language (same as the worksheet generator):
+     {a/b} fraction, {w a/b} mixed number, 3.75 decimal, 12 integer,
+     * times, : divide, + plus, - minus, ( ) brackets.
+   Every template returns a chain of steps; the first is the problem,
+   the last is the answer. All steps must have the same value. */
+(function (root) {
+  'use strict';
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function lcm(a, b) { return a / gcd(a, b) * b; }
+
+  function Fr(n, d) {
+    if (d === undefined) d = 1;
+    if (d === 0) throw new Error('zero denominator');
+    if (d < 0) { n = -n; d = -d; }
+    var g = gcd(n, d) || 1;
+    this.n = n / g; this.d = d / g;
+  }
+  Fr.prototype.add = function (o) { return new Fr(this.n * o.d + o.n * this.d, this.d * o.d); };
+  Fr.prototype.sub = function (o) { return new Fr(this.n * o.d - o.n * this.d, this.d * o.d); };
+  Fr.prototype.mul = function (o) { return new Fr(this.n * o.n, this.d * o.d); };
+  Fr.prototype.div = function (o) { if (o.n === 0) throw new Error('divide by zero'); return new Fr(this.n * o.d, this.d * o.n); };
+  Fr.prototype.eq = function (o) { return this.n === o.n && this.d === o.d; };
+  Fr.prototype.cmp = function (o) { return this.n * o.d - o.n * this.d; };
+  Fr.prototype.isInt = function () { return this.d === 1; };
+  function F(n, d) { return new Fr(n, d); }
+
+  function decToFr(s) {
+    var parts = s.split('.');
+    var k = parts[1] ? parts[1].length : 0;
+    return F(parseInt(parts[0] + (parts[1] || ''), 10), Math.pow(10, k));
   }
 
-  // 2. Opened as Home Screen app or Safari page
-  var standalone = (window.navigator.standalone === true) ||
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  $('mode').innerHTML = standalone
-    ? '<span class="ok">' + both('主屏幕应用', 'Home Screen app') + '</span>'
-    : '<span class="warn">' + both('Safari 网页', 'Safari page') + '</span>';
-
-  // 3. Network
-  function showNet() {
-    $('net').innerHTML = navigator.onLine
-      ? both('在线', 'Online')
-      : '<span class="ok">' + both('离线', 'Offline') + '</span>';
+  /* ---------- formatting values into the expression language ---------- */
+  function fr(x) { return x.isInt() ? String(x.n) : '{' + x.n + '/' + x.d + '}'; }       // improper allowed
+  function mx(x) {                                                                        // mixed for improper
+    if (x.isInt()) return String(x.n);
+    if (x.n < x.d) return '{' + x.n + '/' + x.d + '}';
+    var w = Math.floor(x.n / x.d);
+    return '{' + w + ' ' + (x.n - w * x.d) + '/' + x.d + '}';
   }
-  showNet();
-  window.addEventListener('online', showNet);
-  window.addEventListener('offline', showNet);
-
-  // 4. Offline cache
-  function verdict(cacheReady) {
-    var v = $('verdict');
-    if (cacheReady && standalone && !navigator.onLine) {
-      v.className = 'big ok';
-      v.innerHTML = both('测试通过：离线可以用', 'Test passed: it works offline');
-    } else if (cacheReady && standalone) {
-      v.className = 'big ok';
-      v.innerHTML = both('已装好。现在打开飞行模式再试一次', 'Installed. Now turn on Airplane Mode and try again');
-    } else if (cacheReady) {
-      v.className = 'big warn';
-      v.innerHTML = both('离线缓存已就绪。请先“添加到主屏幕”', 'Offline cache is ready. Next, add it to the Home Screen');
-    } else {
-      v.className = 'big warn';
-      v.innerHTML = both('离线缓存还没就绪，请联网刷新一次', 'Offline cache not ready yet. Refresh once while online');
+  function dec(x) {                                                                       // exact decimal
+    for (var k = 0; k <= 8; k++) {
+      var scaled = x.n * Math.pow(10, k);
+      if (scaled % x.d === 0) {
+        var v = scaled / x.d, neg = v < 0; v = Math.abs(v);
+        var s = String(v);
+        if (k > 0) { while (s.length <= k) s = '0' + s; s = s.slice(0, s.length - k) + '.' + s.slice(s.length - k); }
+        return (neg ? '-' : '') + s;
+      }
     }
+    throw new Error('not a terminating decimal');
   }
 
-  function checkCache() {
-    if (!('caches' in window)) { return Promise.resolve(false); }
-    return caches.keys().then(function (keys) {
-      if (!keys.length) { return false; }
-      return caches.open(keys[keys.length - 1]).then(function (c) {
-        return c.match('./index.html', { ignoreSearch: true }).then(function (r) { return !!r; });
+  /* ---------- tokenizer / evaluator / renderer ---------- */
+  var TOK = /\{(\d+) (\d+)\/(\d+)\}|\{(\d+)\/(\d+)\}|(\d+\.\d+)|(\d+)|([+\-*:()])|(\s+)/y;
+  function tokenize(s) {
+    var out = [], i = 0, m;
+    while (i < s.length) {
+      TOK.lastIndex = i; m = TOK.exec(s);
+      if (!m || m.index !== i) throw new Error('bad token in ' + s + ' at ' + i);
+      i = TOK.lastIndex;
+      if (m[9]) continue;
+      if (m[1]) out.push({ t: 'num', v: F(+m[1]).add(F(+m[2], +m[3])), kind: 'mixed', w: m[1], a: m[2], b: m[3] });
+      else if (m[4]) out.push({ t: 'num', v: F(+m[4], +m[5]), kind: 'frac', a: m[4], b: m[5] });
+      else if (m[6]) out.push({ t: 'num', v: decToFr(m[6]), kind: 'dec', s: m[6] });
+      else if (m[7]) out.push({ t: 'num', v: F(+m[7]), kind: 'int', s: m[7] });
+      else out.push({ t: 'op', v: m[8] });
+    }
+    return out;
+  }
+  function evaluate(s) {
+    var tk = tokenize(s), p = 0;
+    function peek() { return tk[p]; }
+    function expr() {
+      var v = term();
+      while (peek() && (peek().v === '+' || peek().v === '-') && peek().t === 'op') {
+        var op = tk[p++].v, r = term(); v = op === '+' ? v.add(r) : v.sub(r);
+      }
+      return v;
+    }
+    function term() {
+      var v = factor();
+      while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === ':')) {
+        var op = tk[p++].v, r = factor(); v = op === '*' ? v.mul(r) : v.div(r);
+      }
+      return v;
+    }
+    function factor() {
+      var t = tk[p++];
+      if (!t) throw new Error('unexpected end in ' + s);
+      if (t.t === 'num') return t.v;
+      if (t.v === '(') { var v = expr(); if (!tk[p] || tk[p].v !== ')') throw new Error('missing ) in ' + s); p++; return v; }
+      throw new Error('unexpected ' + t.v + ' in ' + s);
+    }
+    var v = expr();
+    if (p !== tk.length) throw new Error('trailing tokens in ' + s);
+    return v;
+  }
+  function fracHTML(a, b) { return '<span class="frac"><span class="fn">' + a + '</span><span class="fd">' + b + '</span></span>'; }
+  function render(s) {
+    var OPS = { '*': '×', ':': '÷', '+': '+', '-': '−' };
+    return tokenize(s).map(function (t) {
+      if (t.t === 'num') {
+        if (t.kind === 'mixed') return '<span class="mixed">' + t.w + fracHTML(t.a, t.b) + '</span>';
+        if (t.kind === 'frac') return fracHTML(t.a, t.b);
+        return '<span class="n">' + t.s + '</span>';
+      }
+      if (t.v === '(' || t.v === ')') return '<span class="par">' + t.v + '</span>';
+      return '<span class="op">' + OPS[t.v] + '</span>';
+    }).join('');
+  }
+
+  /* ---------- random helpers ---------- */
+  var rnd = Math.random;
+  function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+  function properNum(den) {           // numerator coprime to den, 1..den-1
+    var opts = []; for (var a = 1; a < den; a++) if (gcd(a, den) === 1) opts.push(a);
+    return pick(opts);
+  }
+  function rfrac(dens) { var d = pick(dens || [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]); return F(properNum(d), d); }
+  function d1(lo, hi) { var v; do { v = ri(lo, hi); } while (v % 10 === 0); return F(v, 10); }   // one-decimal non-integer
+  function d2(lo, hi) { var v; do { v = ri(lo, hi); } while (v % 10 === 0); return F(v, 100); }  // two decimals
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function S(x) { return String(x); }
+
+  /* ---------- templates ---------- */
+  var T = {};
+
+  // Part 1: whole numbers
+  T.w25 = function () {
+    if (rnd() < 0.5) { var m = ri(11, 39); return [S(25) + '*' + 4 * m, '25*4*' + m, '100*' + m, S(100 * m)]; }
+    var k = ri(3, 12); return ['125*' + 8 * k, '125*8*' + k, '1000*' + k, S(1000 * k)];
+  };
+  T.w99 = function () {
+    var a = ri(12, 89), v = pick([0, 1, 2]);
+    if (v === 0) return [a + '*99+' + a, a + '*(99+1)', a + '*100', S(100 * a)];
+    if (v === 1) return ['99*' + a + '+' + a, '(99+1)*' + a, '100*' + a, S(100 * a)];
+    return [a + '*101-' + a, a + '*(101-1)', a + '*100', S(100 * a)];
+  };
+  T.wNear100 = function () {
+    var k = pick([1, 2]), a = ri(12, 89);
+    if (rnd() < 0.5) return [(100 + k) + '*' + a, '(100+' + k + ')*' + a, '100*' + a + '+' + k + '*' + a, (100 * a) + '+' + (k * a), S(100 * a + k * a)];
+    return [(100 - k) + '*' + a, '(100-' + k + ')*' + a, '100*' + a + '-' + k + '*' + a, (100 * a) + '-' + (k * a), S(100 * a - k * a)];
+  };
+  T.wSubSum = function () {
+    var h = pick([100, 200, 300]), b; do { b = ri(11, h - 11); } while (b % 10 === 0);
+    var c = h - b, a = ri(h + 100, 999);
+    return [a + '-' + b + '-' + c, a + '-(' + b + '+' + c + ')', a + '-' + h, S(a - h)];
+  };
+  T.wDivProd = function () {
+    var v = pick([0, 1, 2]), m;
+    if (v === 0) { m = ri(3, 95); return [(100 * m) + ':25:4', (100 * m) + ':(25*4)', (100 * m) + ':100', S(m)]; }
+    if (v === 1) { m = ri(2, 9); return [(1000 * m) + ':125:8', (1000 * m) + ':(125*8)', (1000 * m) + ':1000', S(m)]; }
+    m = ri(12, 99); return [(10 * m) + ':5:2', (10 * m) + ':(5*2)', (10 * m) + ':10', S(m)];
+  };
+  T.wCommon = function () {
+    var a = ri(12, 99);
+    if (rnd() < 0.6) { var b = ri(11, 89), c = 100 - b; return [a + '*' + b + '+' + a + '*' + c, a + '*(' + b + '+' + c + ')', a + '*100', S(100 * a)]; }
+    var b2 = ri(101, 189), c2 = b2 - 100; return [a + '*' + b2 + '-' + a + '*' + c2, a + '*(' + b2 + '-' + c2 + ')', a + '*100', S(100 * a)];
+  };
+  T.wAddNear = function () {
+    var t = ri(1, 3), e = pick([1, 2]), a, n;
+    var v = pick([0, 1, 2]);
+    if (v === 0) { n = 100 * t - e; a = ri(120, 899); return [a + '+' + n, a + '+' + (100 * t) + '-' + e, S(a + n)]; }
+    if (v === 1) { n = 100 * t - e; a = ri(100 * t + 20, 999); return [a + '-' + n, a + '-' + (100 * t) + '+' + e, S(a - n)]; }
+    n = 100 * t + e; a = ri(100 * t + 20, 999); return [a + '-' + n, a + '-' + (100 * t) + '-' + e, S(a - n)];
+  };
+  T.wPairs = function () {
+    var X, Y; do { X = ri(110, 890); Y = ri(110, 890); } while (X % 100 === 0 || Y % 100 === 0 || X === Y || X + Y === 1000);
+    return [X + '+' + Y + '+' + (1000 - X) + '+' + (1000 - Y), '(' + X + '+' + (1000 - X) + ')+(' + Y + '+' + (1000 - Y) + ')', '1000+1000', '2000'];
+  };
+
+  // Part 2: decimals
+  T.dQuarter = function () {
+    var m = d1(11, 99);
+    if (rnd() < 0.5) return ['0.25*' + dec(m.mul(F(4))), '0.25*4*' + dec(m), '1*' + dec(m), dec(m)];
+    return ['2.5*' + dec(m.mul(F(4))), '2.5*4*' + dec(m), '10*' + dec(m), dec(m.mul(F(10)))];
+  };
+  T.dEighth = function () {
+    var m = rnd() < 0.5 ? F(ri(2, 12)) : d1(11, 49);
+    if (rnd() < 0.5) return ['1.25*' + dec(m.mul(F(8))), '1.25*8*' + dec(m), '10*' + dec(m), dec(m.mul(F(10)))];
+    return ['0.125*' + dec(m.mul(F(8))), '0.125*8*' + dec(m), '1*' + dec(m), dec(m)];
+  };
+  T.dNear10 = function () {
+    var a = d1(21, 99), ten = a.mul(F(10)), tenth = a.mul(F(1, 10));
+    if (rnd() < 0.5) return [dec(a) + '*9.9', dec(a) + '*(10-0.1)', dec(ten) + '-' + dec(tenth), dec(ten.sub(tenth))];
+    return [dec(a) + '*10.1', dec(a) + '*(10+0.1)', dec(ten) + '+' + dec(tenth), dec(ten.add(tenth))];
+  };
+  T.dCommon = function () {
+    var a = d1(11, 99), b = d1(11, 89), c = F(10).sub(b);
+    if (rnd() < 0.5) return [dec(a) + '*' + dec(b) + '+' + dec(a) + '*' + dec(c), dec(a) + '*(' + dec(b) + '+' + dec(c) + ')', dec(a) + '*10', dec(a.mul(F(10)))];
+    return [dec(b) + '*' + dec(a) + '+' + dec(c) + '*' + dec(a), '(' + dec(b) + '+' + dec(c) + ')*' + dec(a), '10*' + dec(a), dec(a.mul(F(10)))];
+  };
+  T.dSubSum = function () {
+    var a = d2(1500, 3999), b = d1(11, 89), c = F(10).sub(b);
+    return [dec(a) + '-' + dec(b) + '-' + dec(c), dec(a) + '-(' + dec(b) + '+' + dec(c) + ')', dec(a) + '-10', dec(a.sub(F(10)))];
+  };
+  T.d99 = function () {
+    var a = d2(101, 999);
+    if (rnd() < 0.5) return [dec(a) + '*99+' + dec(a), dec(a) + '*(99+1)', dec(a) + '*100', dec(a.mul(F(100)))];
+    return [dec(a) + '*101-' + dec(a), dec(a) + '*(101-1)', dec(a) + '*100', dec(a.mul(F(100)))];
+  };
+  T.dDivProd = function () {
+    var a = d1(11, 99), v = pick([0, 1, 2]);
+    if (v === 0) return [dec(a) + ':0.25:4', dec(a) + ':(0.25*4)', dec(a) + ':1', dec(a)];
+    if (v === 1) return [dec(a) + ':1.25:8', dec(a) + ':(1.25*8)', dec(a) + ':10', dec(a.div(F(10)))];
+    return [dec(a) + ':2.5:4', dec(a) + ':(2.5*4)', dec(a) + ':10', dec(a.div(F(10)))];
+  };
+  T.dPairs = function () {
+    var X = d2(101, 899), Y = d1(11, 89), Xp = F(10).sub(X), Yp = F(10).sub(Y);
+    return [dec(X) + '+' + dec(Y) + '+' + dec(Xp) + '+' + dec(Yp), '(' + dec(X) + '+' + dec(Xp) + ')+(' + dec(Y) + '+' + dec(Yp) + ')', '10+10', '20'];
+  };
+
+  // Part 3: adding and subtracting fractions
+  var DEN = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15];
+  function twoDens() { var n, m; do { n = pick(DEN); m = pick(DEN); } while (n === m); return [n, m]; }
+  T.fPairs = function () {
+    var nm = twoDens(), n = nm[0], m = nm[1], a = properNum(n), b = properNum(m);
+    var A = F(a, n), Ac = F(n - a, n), B = F(b, m), Bc = F(m - b, m);
+    if (A.cmp(B) <= 0) { var tA = A; A = Ac; Ac = tA; }
+    if (rnd() < 0.65 || A.cmp(B) <= 0) return [fr(A) + '+' + fr(B) + '+' + fr(Ac) + '+' + fr(Bc), '(' + fr(A) + '+' + fr(Ac) + ')+(' + fr(B) + '+' + fr(Bc) + ')', '1+1', '2'];
+    return [fr(A) + '-' + fr(B) + '+' + fr(Ac) + '-' + fr(Bc), '(' + fr(A) + '+' + fr(Ac) + ')-(' + fr(B) + '+' + fr(Bc) + ')', '1-1', '0'];
+  };
+  T.fSubPair = function () {
+    var nm = twoDens(), n = nm[0], q = nm[1], a = properNum(n), A = F(a, n), Ac = F(n - a, n);
+    var X = rnd() < 0.4 ? F(ri(2, 5)) : F(1).add(F(properNum(q), q));
+    return [fr(X) + '-' + fr(A) + '-' + fr(Ac), fr(X) + '-(' + fr(A) + '+' + fr(Ac) + ')', fr(X) + '-1', mx(X.sub(F(1)))];
+  };
+  T.fTriple = function () {
+    var nm = twoDens(), n = nm[0], q = nm[1], a = properNum(n), A = F(a, n), Ac = F(n - a, n), P = F(properNum(q), q);
+    return [fr(A) + '+' + fr(P) + '+' + fr(Ac), '(' + fr(A) + '+' + fr(Ac) + ')+' + fr(P), '1+' + fr(P), mx(F(1).add(P))];
+  };
+  T.fBracket = function () {
+    for (var tries = 0; tries < 200; tries++) {
+      var nm = twoDens(), n = nm[0], q = nm[1], P = F(properNum(q), q), v = pick([0, 1, 2]);
+      if (v === 0) {                     // c/n - (P - (n-c)/n) = 1 - P
+        var c = properNum(n), Cc = F(n - c, n), C = F(c, n);
+        if (P.cmp(Cc) <= 0) continue;
+        return [fr(C) + '-(' + fr(P) + '-' + fr(Cc) + ')', fr(C) + '+' + fr(Cc) + '-' + fr(P), '1-' + fr(P), mx(F(1).sub(P))];
+      }
+      if (v === 1) {                     // c/n - (a/n - P) = (c-a)/n + P
+        var a = properNum(n), cc = ri(a + 1, 2 * n - 1);
+        if (gcd(cc, n) !== 1) continue;
+        var A = F(a, n), C2 = F(cc, n);
+        if (A.cmp(P) <= 0) continue;
+        return [fr(C2) + '-(' + fr(A) + '-' + fr(P) + ')', fr(C2) + '-' + fr(A) + '+' + fr(P), fr(C2.sub(A)) + '+' + fr(P), mx(C2.sub(A).add(P))];
+      }
+      // c/n - (a/n + P) = (c-a)/n - P
+      var a3 = properNum(n), c3 = ri(a3 + 1, 2 * n - 1);
+      if (gcd(c3, n) !== 1) continue;
+      var A3 = F(a3, n), C3 = F(c3, n), D = C3.sub(A3);
+      if (D.cmp(P) <= 0) continue;
+      return [fr(C3) + '-(' + fr(A3) + '+' + fr(P) + ')', fr(C3) + '-' + fr(A3) + '-' + fr(P), fr(D) + '-' + fr(P), mx(D.sub(P))];
+    }
+    return T.fTriple();
+  };
+  T.fBracketPlus = function () {
+    for (var tries = 0; tries < 200; tries++) {
+      var nm = twoDens(), n = nm[0], q = nm[1], c = properNum(n), C = F(c, n), Cc = F(n - c, n), P = F(properNum(q), q);
+      if (Cc.cmp(P) <= 0) continue;     // c/n + ((n-c)/n - P) = 1 - P
+      return [fr(C) + '+(' + fr(Cc) + '-' + fr(P) + ')', '(' + fr(C) + '+' + fr(Cc) + ')-' + fr(P), '1-' + fr(P), mx(F(1).sub(P))];
+    }
+    return T.fTriple();
+  };
+  T.fMixedAdd = function () {
+    var nm = twoDens(), n = nm[0], q = nm[1], a = properNum(n), w1 = ri(1, 6), w2 = ri(1, 6), w3 = ri(1, 6);
+    var A = F(w1).add(F(a, n)), Ac = F(w3).add(F(n - a, n)), P = F(w2).add(F(properNum(q), q)), s = w1 + w3 + 1;
+    return [mx(A) + '+' + mx(P) + '+' + mx(Ac), '(' + mx(A) + '+' + mx(Ac) + ')+' + mx(P), s + '+' + mx(P), mx(P.add(F(s)))];
+  };
+  T.fMixedSub = function () {
+    var nm = twoDens(), n = nm[0], q = nm[1], c = properNum(n), w1 = ri(1, 3), w2 = ri(1, 3), s = w1 + w2 + 1;
+    var X = F(ri(s + 1, s + 5)).add(F(properNum(q), q)), A = F(w1).add(F(c, n)), Ac = F(w2).add(F(n - c, n));
+    return [mx(X) + '-' + mx(A) + '-' + mx(Ac), mx(X) + '-(' + mx(A) + '+' + mx(Ac) + ')', mx(X) + '-' + s, mx(X.sub(F(s)))];
+  };
+  T.fMixed4 = function () {
+    var nm = twoDens(), n = nm[0], q = nm[1], a = properNum(n), p = properNum(q);
+    var w1 = ri(4, 8), w3 = ri(2, 6), w2 = ri(1, 3), w4 = ri(1, 2);
+    var A = F(w1).add(F(a, n)), Ac = F(w3).add(F(n - a, n)), P = F(w2).add(F(p, q)), Pc = F(w4).add(F(q - p, q));
+    var s1 = w1 + w3 + 1, s2 = w2 + w4 + 1;
+    return [mx(A) + '-' + mx(P) + '+' + mx(Ac) + '-' + mx(Pc), '(' + mx(A) + '+' + mx(Ac) + ')-(' + mx(P) + '+' + mx(Pc) + ')', s1 + '-' + s2, S(s1 - s2)];
+  };
+
+  // Part 4: multiplying fractions (commutative / associative)
+  T.mCancelInt = function () {
+    var b = ri(3, 12), a = properNum(b), k = ri(2, 5), c = ri(3, 19), A = F(a, b);
+    if (rnd() < 0.5) return [fr(A) + '*' + c + '*' + (b * k), '(' + fr(A) + '*' + (b * k) + ')*' + c, (a * k) + '*' + c, S(a * k * c)];
+    return [(b * k) + '*' + c + '*' + fr(A), '(' + (b * k) + '*' + fr(A) + ')*' + c, (a * k) + '*' + c, S(a * k * c)];
+  };
+  T.mRecip = function () {
+    var A = rfrac([3, 4, 5, 6, 7, 8, 9, 11, 12, 13]), P = rfrac();
+    var R = F(A.d, A.n);
+    if (A.eq(P)) P = rfrac();
+    return [fr(A) + '*' + fr(P) + '*' + fr(R), '(' + fr(A) + '*' + fr(R) + ')*' + fr(P), '1*' + fr(P), fr(P)];
+  };
+  T.mDec = function () {
+    var opt = pick([['0.25', 4, 1], ['1.25', 8, 10], ['12.5', 8, 100], ['2.5', 4, 10], ['0.125', 8, 1]]), P = rfrac();
+    return [opt[0] + '*' + fr(P) + '*' + opt[1], '(' + opt[0] + '*' + opt[1] + ')*' + fr(P), opt[2] + '*' + fr(P), mx(P.mul(F(opt[2])))];
+  };
+  T.mCross = function () {
+    for (var t = 0; t < 200; t++) {
+      var a = ri(2, 9), p = ri(2, 9), s = ri(1, 3), u = ri(1, 3), r = s * u;
+      if (r < 2) continue;
+      var b = p * s, q = a * u;
+      if (gcd(a, b) !== 1 || gcd(p, q) !== 1 || a === b || p === q) continue;
+      var k = ri(2, 9), c = r * k, A = F(a, b), P = F(p, q);
+      return [fr(A) + '*' + c + '*' + fr(P), '(' + fr(A) + '*' + fr(P) + ')*' + c, fr(F(1, r)) + '*' + c, S(k)];
+    }
+    return T.mCancelInt();
+  };
+  T.mScale = function () {
+    var b = ri(3, 12), a = properNum(b), A = F(a, b), P = rfrac();
+    return [b + '*(' + fr(A) + '*' + fr(P) + ')', '(' + b + '*' + fr(A) + ')*' + fr(P), a + '*' + fr(P), mx(P.mul(F(a)))];
+  };
+  T.mChain = function () {
+    var n = ri(2, 9), L = ri(3, 5), parts = [];
+    for (var i = 0; i < L; i++) parts.push('{' + (n + i) + '/' + (n + i + 1) + '}');
+    var res = F(n, n + L), raw = '{' + n + '/' + (n + L) + '}';
+    var chain = [parts.join('*')];
+    if (!res.eq(F(n, n + L)) || gcd(n, n + L) !== 1) chain.push(raw);
+    chain.push(fr(res));
+    return chain;
+  };
+  T.mPairs = function () {
+    var b = ri(3, 9), a = properNum(b), q = ri(3, 9), p = properNum(q), k = ri(2, 5), j = ri(2, 5);
+    var A = F(a, b), P = F(p, q);
+    return [fr(A) + '*' + fr(P) + '*' + (b * k) + '*' + (q * j), '(' + fr(A) + '*' + (b * k) + ')*(' + fr(P) + '*' + (q * j) + ')', (a * k) + '*' + (p * j), S(a * k * p * j)];
+  };
+
+  // Part 5: distributive law
+  function smallLPair() {
+    for (var t = 0; t < 500; t++) {
+      var b = ri(2, 12), d = ri(2, 12); if (b === d) continue;
+      var L = lcm(b, d) * ri(1, 2); if (L > 60) continue;
+      return [b, d, L];
+    }
+    return [4, 6, 12];
+  }
+  T.pBracket = function () {
+    for (var t = 0; t < 300; t++) {
+      var bd = smallLPair(), b = bd[0], d = bd[1], L = bd[2], A = F(properNum(b), b), C = F(properNum(d), d);
+      var plus = rnd() < 0.55;
+      if (!plus && A.cmp(C) <= 0) continue;
+      var op = plus ? '+' : '-', x = A.mul(F(L)), y = C.mul(F(L));
+      var res = plus ? x.add(y) : x.sub(y);
+      if (rnd() < 0.5) return ['(' + fr(A) + op + fr(C) + ')*' + L, fr(A) + '*' + L + op + fr(C) + '*' + L, fr(x) + op + fr(y), mx(res)];
+      return [L + '*(' + fr(A) + op + fr(C) + ')', L + '*' + fr(A) + op + L + '*' + fr(C), fr(x) + op + fr(y), mx(res)];
+    }
+    return T.pCommon();
+  };
+  T.pBracket3 = function () {
+    var L = pick([12, 24, 36, 18, 30, 20]);
+    var dens = [2, 3, 4, 5, 6, 9, 10, 12].filter(function (d) { return L % d === 0; });
+    for (var t = 0; t < 300; t++) {
+      var b = pick(dens), d = pick(dens), e = pick(dens);
+      if (b === d || d === e || b === e) continue;
+      var A = F(properNum(b), b), B = F(properNum(d), d), C = F(properNum(e), e);
+      if (A.cmp(B) <= 0) continue;
+      var x = A.mul(F(L)), y = B.mul(F(L)), z = C.mul(F(L));
+      return ['(' + fr(A) + '-' + fr(B) + '+' + fr(C) + ')*' + L, fr(A) + '*' + L + '-' + fr(B) + '*' + L + '+' + fr(C) + '*' + L, fr(x) + '-' + fr(y) + '+' + fr(z), mx(x.sub(y).add(z))];
+    }
+    return T.pBracket();
+  };
+  T.pCommon = function () {
+    var b = ri(3, 13), a = properNum(b), c = b - a, P = rfrac(), A = F(a, b), C = F(c, b), v = pick([0, 1, 2]);
+    if (v === 0) return [fr(A) + '*' + fr(P) + '+' + fr(C) + '*' + fr(P), '(' + fr(A) + '+' + fr(C) + ')*' + fr(P), '1*' + fr(P), fr(P)];
+    if (v === 1) return [fr(P) + '*' + fr(A) + '+' + fr(P) + '*' + fr(C), fr(P) + '*(' + fr(A) + '+' + fr(C) + ')', fr(P) + '*1', fr(P)];
+    return [fr(A) + '*' + fr(P) + '+' + fr(P) + '*' + fr(C), fr(P) + '*(' + fr(A) + '+' + fr(C) + ')', fr(P) + '*1', fr(P)];
+  };
+  T.pCommonMinus = function () {
+    for (var t = 0; t < 200; t++) {
+      var b = ri(4, 13), a = properNum(b), c = properNum(b); if (a <= c) continue;
+      var A = F(a, b), C = F(c, b), D = A.sub(C), P = rfrac();
+      return [fr(A) + '*' + fr(P) + '-' + fr(C) + '*' + fr(P), '(' + fr(A) + '-' + fr(C) + ')*' + fr(P), fr(D) + '*' + fr(P), mx(D.mul(P))];
+    }
+    return T.pCommon();
+  };
+  T.p99 = function () {
+    var b = ri(3, 15), a = properNum(b), m = ri(2, 9), A = F(a, b);
+    if (rnd() < 0.6) return [fr(A) + '*' + (b * m - 1) + '+' + fr(A), fr(A) + '*(' + (b * m - 1) + '+1)', fr(A) + '*' + (b * m), S(a * m)];
+    return [fr(A) + '*' + (b * m + 1) + '-' + fr(A), fr(A) + '*(' + (b * m + 1) + '-1)', fr(A) + '*' + (b * m), S(a * m)];
+  };
+  T.pXY = function () {
+    var b = ri(3, 12), a = properNum(b), m = ri(1, 4), A = F(a, b), tot = b * m;
+    if (rnd() < 0.5) { var y = ri(3, 40), x = y + tot; return [fr(A) + '*' + x + '-' + fr(A) + '*' + y, fr(A) + '*(' + x + '-' + y + ')', fr(A) + '*' + tot, S(a * m)]; }
+    if (tot < 4) { m += 2; tot = b * m; }
+    var x2 = ri(1, tot - 1), y2 = tot - x2;
+    return [fr(A) + '*' + x2 + '+' + fr(A) + '*' + y2, fr(A) + '*(' + x2 + '+' + y2 + ')', fr(A) + '*' + tot, S(a * m)];
+  };
+  T.pThree = function () {
+    var b = ri(3, 12), a = properNum(b), m = ri(1, 3), A = F(a, b), tot = b * m;
+    var z = ri(3, 25), x = ri(2, tot + z - 2), y = tot + z - x;
+    if (y < 1) { y = 1; x = tot + z - 1; }
+    return [fr(A) + '*' + x + '+' + fr(A) + '*' + y + '-' + fr(A) + '*' + z, fr(A) + '*(' + x + '+' + y + '-' + z + ')', fr(A) + '*' + tot, S(a * m)];
+  };
+  T.pPlusOne = function () {
+    var v = pick([0, 1, 2]);
+    if (v === 0) { var k = ri(5, 40), A = F(properNum(k - 1), k - 1); return [k + '*' + fr(A), '(' + (k - 1) + '+1)*' + fr(A), (k - 1) + '*' + fr(A) + '+' + fr(A), A.mul(F(k - 1)).n + '+' + fr(A), mx(A.mul(F(k)))]; }
+    if (v === 1) { var k2 = ri(5, 40), B = F(properNum(k2 + 1), k2 + 1); return [k2 + '*' + fr(B), '(' + (k2 + 1) + '-1)*' + fr(B), (k2 + 1) + '*' + fr(B) + '-' + fr(B), B.mul(F(k2 + 1)).n + '-' + fr(B), mx(B.mul(F(k2)))]; }
+    var b = ri(5, 40), C = F(properNum(b), b);
+    return [fr(C) + '*' + (b + 1), fr(C) + '*(' + b + '+1)', fr(C) + '*' + b + '+' + fr(C), C.mul(F(b)).n + '+' + fr(C), mx(C.mul(F(b + 1)))];
+  };
+  var DECFR = [['0.2', F(1, 5)], ['0.4', F(2, 5)], ['0.6', F(3, 5)], ['0.8', F(4, 5)], ['0.25', F(1, 4)], ['0.75', F(3, 4)], ['0.5', F(1, 2)], ['1.25', F(5, 4)], ['0.125', F(1, 8)], ['0.375', F(3, 8)]];
+  T.pHiddenDec = function () {
+    var pair = pick(DECFR), d = pair[0], f = pair[1];
+    if (rnd() < 0.5) {
+      var n = ri(3, 13), a = properNum(n), A = F(a, n), Ac = F(n - a, n);
+      return [d + '*' + fr(A) + '+' + fr(f) + '*' + fr(Ac), fr(f) + '*' + fr(A) + '+' + fr(f) + '*' + fr(Ac), fr(f) + '*(' + fr(A) + '+' + fr(Ac) + ')', mx(f)];
+    }
+    var x = d1(11, 89), y = F(10).sub(x);
+    return [dec(x) + '*' + fr(f) + '+' + dec(y) + '*' + d, dec(x) + '*' + d + '+' + dec(y) + '*' + d, '(' + dec(x) + '+' + dec(y) + ')*' + d, '10*' + d, dec(f.mul(F(10)))];
+  };
+
+  // Part 6: dividing fractions
+  T.vRecip = function () {
+    for (var t = 0; t < 200; t++) {
+      var A = rfrac(), c = ri(3, 11), d = properNum(c), e = c - d;
+      var Dv = F(c, d), Rc = F(d, c), E = F(e, c);
+      if (Dv.isInt()) continue;
+      return [fr(A) + ':' + fr(Dv) + '+' + fr(A) + '*' + fr(E), fr(A) + '*' + fr(Rc) + '+' + fr(A) + '*' + fr(E), fr(A) + '*(' + fr(Rc) + '+' + fr(E) + ')', fr(A) + '*1', fr(A)];
+    }
+    return T.vInt();
+  };
+  T.vRecipMinus = function () {
+    for (var t = 0; t < 200; t++) {
+      var A = rfrac(), c = ri(3, 7), k = c <= 5 ? ri(2, 3) : 2, e = properNum(c), d = c * k + e;
+      var Dv = F(c, d), Rc = F(d, c), E = F(e, c);
+      if (gcd(c, d) !== 1) continue;
+      return [fr(A) + ':' + fr(Dv) + '-' + fr(A) + '*' + fr(E), fr(A) + '*' + fr(Rc) + '-' + fr(A) + '*' + fr(E), fr(A) + '*(' + fr(Rc) + '-' + fr(E) + ')', fr(A) + '*' + k, mx(A.mul(F(k)))];
+    }
+    return T.vRecip();
+  };
+  T.vInt = function () {
+    var A = rfrac(), k = ri(3, 12), K = F(k - 1, k), U = F(1, k);
+    if (rnd() < 0.5) return [fr(A) + '*' + fr(K) + '+' + fr(A) + ':' + k, fr(A) + '*' + fr(K) + '+' + fr(A) + '*' + fr(U), fr(A) + '*(' + fr(K) + '+' + fr(U) + ')', fr(A)];
+    return [fr(A) + ':' + k + '+' + fr(K) + '*' + fr(A), fr(A) + '*' + fr(U) + '+' + fr(K) + '*' + fr(A), '(' + fr(U) + '+' + fr(K) + ')*' + fr(A), fr(A)];
+  };
+  T.vUnit = function () {
+    for (var t = 0; t < 300; t++) {
+      var bd = smallLPair(), b = bd[0], d = bd[1], L = bd[2], A = F(properNum(b), b), C = F(properNum(d), d);
+      var plus = rnd() < 0.6; if (!plus && A.cmp(C) <= 0) continue;
+      var op = plus ? '+' : '-', x = A.mul(F(L)), y = C.mul(F(L)), res = plus ? x.add(y) : x.sub(y);
+      return ['(' + fr(A) + op + fr(C) + '):' + fr(F(1, L)), '(' + fr(A) + op + fr(C) + ')*' + L, fr(A) + '*' + L + op + fr(C) + '*' + L, fr(x) + op + fr(y), mx(res)];
+    }
+    return T.vInt();
+  };
+  T.vUnitPlus = function () {
+    var b = ri(3, 12), a = properNum(b), A = F(a, b), j = ri(1, 2), tot = b * j, k = ri(2, Math.max(2, tot - 1)), m = tot - k;
+    if (m < 1) { m = 1; k = tot - 1; }
+    return [fr(A) + ':' + fr(F(1, k)) + '+' + fr(A) + '*' + m, fr(A) + '*' + k + '+' + fr(A) + '*' + m, fr(A) + '*(' + k + '+' + m + ')', fr(A) + '*' + tot, S(a * j)];
+  };
+  T.vChain = function () {
+    for (var t = 0; t < 400; t++) {
+      var C = rfrac([2, 3, 4, 5, 6, 7, 8, 9]), E = rfrac([2, 3, 4, 5, 6, 7, 8, 9]), X = C.mul(E), k = ri(2, 9), A = X.mul(F(k));
+      if (A.n > 60 || A.d > 60 || A.isInt() || C.eq(E)) continue;
+      return [fr(A) + ':' + fr(C) + ':' + fr(E), fr(A) + ':(' + fr(C) + '*' + fr(E) + ')', fr(A) + ':' + fr(X), S(k)];
+    }
+    return T.vInt();
+  };
+  T.vCancel = function () {
+    var A = rfrac([3, 4, 5, 7, 8, 9, 11, 13]), C = rfrac(), R = F(A.d, A.n), Rc = F(C.d, C.n);
+    if (A.eq(C)) C = F(1, 2), Rc = F(2);
+    return [fr(A) + ':' + fr(C) + '*' + fr(R), fr(A) + '*' + fr(Rc) + '*' + fr(R), '(' + fr(A) + '*' + fr(R) + ')*' + fr(Rc), mx(Rc)];
+  };
+
+  // Part 7: challenge (optional)
+  T.cGeo = function () {
+    var n = ri(4, 6), parts = [];
+    for (var i = 1; i <= n; i++) parts.push('{1/' + Math.pow(2, i) + '}');
+    var last = Math.pow(2, n);
+    return [parts.join('+'), '1-{1/' + last + '}', '{' + (last - 1) + '/' + last + '}'];
+  };
+  T.cTele = function () {
+    var n = ri(3, 5), parts = [], split = [];
+    for (var i = 1; i <= n; i++) { parts.push('{1/' + (i * (i + 1)) + '}'); split.push('(' + (i === 1 ? '1' : '{1/' + i + '}') + '-{1/' + (i + 1) + '})'); }
+    return [parts.join('+'), split.join('+'), '1-{1/' + (n + 1) + '}', fr(F(n, n + 1))];
+  };
+  T.cProdMinus = function () {
+    var n = ri(5, 7), parts = [], fr2 = [];
+    for (var i = 2; i <= n; i++) { parts.push('(1-{1/' + i + '})'); fr2.push('{' + (i - 1) + '/' + i + '}'); }
+    return [parts.join('*'), fr2.join('*'), '{1/' + n + '}'];
+  };
+  T.cProdPlus = function () {
+    var n = ri(4, 6), parts = [], fr2 = [];
+    for (var i = 2; i <= n; i++) { parts.push('(1+{1/' + i + '})'); fr2.push('{' + (i + 1) + '/' + i + '}'); }
+    var res = F(n + 1, 2), chain = [parts.join('*'), fr2.join('*'), '{' + (n + 1) + '/2}'];
+    if (res.isInt()) chain.push(S(res.n)); else chain.push(mx(res));
+    if (chain[chain.length - 1] === chain[chain.length - 2]) chain.pop();
+    return chain;
+  };
+  T.cBig = function () {
+    var Y = ri(2020, 2030);
+    return [fr(F(Y, Y + 1)) + '*' + (Y + 2), fr(F(Y, Y + 1)) + '*(' + (Y + 1) + '+1)', Y + '+' + fr(F(Y, Y + 1)), mx(F(Y, Y + 1).mul(F(Y + 2)))];
+  };
+  T.cTrap = function () {
+    var A = rfrac([3, 4, 5, 7, 8, 9]), C = rfrac([3, 4, 5, 7]), R = F(A.d, A.n);
+    if (A.eq(C)) C = F(2, 3);
+    return [fr(A) + '*' + fr(C) + ':' + fr(A) + '*' + fr(C), fr(A) + '*' + fr(C) + '*' + fr(R) + '*' + fr(C), '(' + fr(A) + '*' + fr(R) + ')*(' + fr(C) + '*' + fr(C) + ')', fr(C.mul(C))];
+  };
+  T.cTrapDiv = function () {
+    var tri = pick([[3, 6, 2], [4, 12, 3], [6, 12, 4], [5, 20, 4], [10, 15, 6], [12, 24, 8], [6, 30, 5], [8, 24, 6]]), N = ri(1, 3);
+    return [N + ':({1/' + tri[0] + '}+{1/' + tri[1] + '})', N + ':{1/' + tri[2] + '}', S(N * tri[2])];
+  };
+  T.cMixedMult = function () {
+    var b = pick([2, 4, 5, 8, 10]), a = properNum(b), w = ri(2, 9), m = b * ri(2, 6), M = F(w).add(F(a, b));
+    return [mx(M) + '*' + m, '(' + w + '+' + fr(F(a, b)) + ')*' + m, w + '*' + m + '+' + fr(F(a, b)) + '*' + m, (w * m) + '+' + (a * m / b), S(w * m + a * m / b)];
+  };
+
+  var PARTS = {
+    1: { zh: '整数简便运算', en: 'Whole-number shortcuts', t: ['w25', 'w99', 'wNear100', 'wSubSum', 'wDivProd', 'wCommon', 'wAddNear', 'wPairs'] },
+    2: { zh: '小数简便运算', en: 'Decimal shortcuts', t: ['dQuarter', 'dEighth', 'dNear10', 'dCommon', 'dSubSum', 'd99', 'dDivProd', 'dPairs'] },
+    3: { zh: '分数加减简便运算', en: 'Adding and subtracting fractions', t: ['fPairs', 'fSubPair', 'fTriple', 'fBracket', 'fBracketPlus', 'fMixedAdd', 'fMixedSub', 'fMixed4'] },
+    4: { zh: '分数乘法交换律、结合律', en: 'Multiplication laws with fractions', t: ['mCancelInt', 'mRecip', 'mDec', 'mCross', 'mScale', 'mChain', 'mPairs'] },
+    5: { zh: '分数乘法分配律', en: 'Distributive law with fractions', t: ['pBracket', 'pBracket3', 'pCommon', 'pCommonMinus', 'p99', 'pXY', 'pThree', 'pPlusOne', 'pHiddenDec'] },
+    6: { zh: '分数除法与混合运算', en: 'Dividing fractions and mixed operations', t: ['vRecip', 'vRecipMinus', 'vInt', 'vUnit', 'vUnitPlus', 'vChain', 'vCancel'] },
+    7: { zh: '挑战题', en: 'Challenge', t: ['cGeo', 'cTele', 'cProdMinus', 'cProdPlus', 'cBig', 'cTrap', 'cTrapDiv', 'cMixedMult'] }
+  };
+  var WEIGHT = { 1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 1 };
+
+  function makeProblem(part, tname) {
+    for (var tries = 0; tries < 20; tries++) {
+      var chain = T[tname]();
+      var v0 = evaluate(chain[0]), ok = true;
+      for (var i = 1; i < chain.length; i++) if (!evaluate(chain[i]).eq(v0)) { ok = false; break; }
+      if (ok) return { part: part, t: tname, q: chain[0], steps: chain.slice(1), ans: v0.n + '/' + v0.d };
+    }
+    throw new Error('template keeps failing: ' + tname);
+  }
+
+  function weightedPart(parts) {
+    var total = 0; parts.forEach(function (p) { total += WEIGHT[p] || 1; });
+    var r = rnd() * total;
+    for (var i = 0; i < parts.length; i++) { r -= WEIGHT[parts[i]] || 1; if (r < 0) return parts[i]; }
+    return parts[parts.length - 1];
+  }
+
+  // Build a set of n problems from the enabled parts, no repeated question, spread templates.
+  function makeSet(n, parts, exclude) {
+    var out = [], seen = {}, usedT = {};
+    (exclude || []).forEach(function (q) { seen[q] = 1; });
+    var guard = 0;
+    while (out.length < n && guard++ < 500) {
+      var part = parts.length === 1 ? parts[0] : weightedPart(parts);
+      var names = PARTS[part].t.filter(function (t) { return !usedT[t]; });
+      if (!names.length) names = PARTS[part].t;
+      var tn = pick(names), p = makeProblem(part, tn);
+      if (seen[p.q]) continue;
+      seen[p.q] = 1; usedT[tn] = 1; out.push(p);
+    }
+    return shuffle(out);
+  }
+
+  /* ---------- checking a typed answer ---------- */
+  // whole: string (may be '', integer or decimal), num/den: strings (may be '')
+  function checkAnswer(expected, whole, num, den) {
+    whole = (whole || '').trim().replace(/。/g, '.'); num = (num || '').trim(); den = (den || '').trim();
+    if (!whole && !num && !den) return { status: 'empty' };
+    if ((num && !den) || (!num && den)) return { status: 'incomplete' };
+    var val;
+    if (whole && !/^\d+(\.\d+)?$/.test(whole)) return { status: 'bad' };
+    if (num && (!/^\d+$/.test(num) || !/^\d+$/.test(den))) return { status: 'bad' };
+    if (den && +den === 0) return { status: 'bad' };
+    val = whole ? decToFr(whole) : F(0);
+    if (num) {
+      var nn = +num, dd = +den;
+      if (whole && whole.indexOf('.') >= 0) return { status: 'bad' };
+      if (whole && nn >= dd) return { status: 'improperMixed' };
+      val = val.add(F(nn, dd));
+      var exp = parseFr(expected);
+      if (val.eq(exp) && gcd(nn, dd) !== 1) return { status: 'reduce' };
+    }
+    return { status: val.eq(parseFr(expected)) ? 'right' : 'wrong' };
+  }
+  function parseFr(s) { var p = s.split('/'); return F(+p[0], +p[1]); }
+
+  var api = { Fr: Fr, F: F, evaluate: evaluate, render: render, tokenize: tokenize, makeProblem: makeProblem, makeSet: makeSet,
+    checkAnswer: checkAnswer, PARTS: PARTS, templates: T, gcd: gcd, fr: fr, mx: mx, dec: dec,
+    _setRandom: function (f) { rnd = f; } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MathGen = api;
+})(this);
+
+</script>
+<script>
+/* ===== 每日学习 Daily Study — app ===== */
+(function () {
+  'use strict';
+  var VERSION = '1.0';
+  var KEY = 'ds_v1';
+  var M = window.MathGen;
+  var app = document.getElementById('app');
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bi(zh, en) { return '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>'; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { return keyOf(new Date()); }
+  function addDays(k, n) { var p = k.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + n); return keyOf(d); }
+  var WD_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dateZh(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + '月' + (+p[2]) + '日 ' + WD_ZH[d.getDay()]; }
+  function dateEn(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return WD_EN[d.getDay()] + ' ' + (+p[2]) + ' ' + MON_EN[+p[1] - 1]; }
+  function isWeekend() { var d = new Date().getDay(); return d === 0 || d === 6; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function plain(q) {   // expression language -> plain text for sharing
+    return q.replace(/\{(\d+) (\d+)\/(\d+)\}/g, '$1又$2/$3').replace(/\{(\d+)\/(\d+)\}/g, '$1/$2').replace(/\*/g, '×').replace(/:/g, '÷').replace(/-/g, '−');
+  }
+  function ansPlain(p) { return plain(p.steps[p.steps.length - 1]); }
+  var standalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+  /* ---------- storage ---------- */
+  var S = load();
+  function fill(s) {
+    s.v = 1;
+    s.settings = Object.assign({ mathParts: [1, 2, 3, 4, 5, 6], mathCount: 10, wordCount: 10, units: ['great', 'u3'], accent: 'en-GB' }, s.settings || {});
+    s.days = s.days || {}; s.wrong = s.wrong || []; s.words = s.words || {};
+    return s;
+  }
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return fill(s); } catch (e) { }
+    return fill({});
+  }
+  function save() {
+    var keys = Object.keys(S.days).sort(), cutoff = addDays(today(), -60);
+    keys.forEach(function (k) { if (k < cutoff) delete S.days[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存失败', 'Could not save'); }
+  }
+  // Older days keep only their scores, so storage and backups stay small.
+  function stats(sess, kind) {
+    if (!sess) return null;
+    if (sess.c) return { done: sess.done, n: sess.n, good: sess.good, cnt: sess.cnt };
+    var good = sess.res.filter(function (r) { return r && (kind === 'math' ? r.first : r.ok); }).length;
+    return { done: sess.done, n: sess.list.length, good: good, cnt: sess.res.filter(Boolean).length };
+  }
+  function compactOld() {
+    var t = today();
+    Object.keys(S.days).forEach(function (k) {
+      if (k >= t) return;
+      var d = S.days[k];
+      ['math', 'mathX', 'words', 'wordsX'].forEach(function (sk) {
+        if (d[sk] && !d[sk].c) { var st = stats(d[sk], sk.indexOf('math') === 0 ? 'math' : 'words'); d[sk] = { c: 1, done: st.done, n: st.n, good: st.good, cnt: st.cnt }; }
       });
-    }).catch(function () { return false; });
-  }
-
-  function showCache(ready) {
-    $('cache').innerHTML = ready
-      ? '<span class="ok">' + both('已就绪', 'Ready') + '</span>'
-      : '<span class="warn">' + both('未就绪', 'Not ready') + '</span>';
-    verdict(ready);
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').then(function () {
-      return navigator.serviceWorker.ready;
-    }).then(function () {
-      return checkCache();
-    }).then(showCache).catch(function () {
-      checkCache().then(showCache);
     });
-  } else {
-    $('cache').innerHTML = '<span class="warn">' + both('不支持', 'Not supported') + '</span>';
-    verdict(false);
   }
+  compactOld();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+  function day(k) { k = k || today(); if (!S.days[k]) S.days[k] = {}; return S.days[k]; }
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(zh, en) {
+    var t = document.querySelector('.toast'); if (t) t.remove();
+    t = document.createElement('div'); t.className = 'toast'; t.innerHTML = bi(zh, en); document.body.appendChild(t);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.remove(); }, 2200);
+  }
+
+  /* ---------- speech (built into the iPad, works offline) ---------- */
+  var canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  function pickVoice() {
+    try {
+      var vs = speechSynthesis.getVoices() || [], acc = S.settings.accent;
+      return vs.find(function (v) { return v.lang === acc && /Daniel|Serena|Kate|Samantha|Karen/i.test(v.name); }) ||
+        vs.find(function (v) { return v.lang === acc; }) || vs.find(function (v) { return /^en/.test(v.lang); }) || null;
+    } catch (e) { return null; }
+  }
+  function speak(text) {
+    if (!canSpeak) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text); u.lang = S.settings.accent; u.rate = 0.82;
+      var v = pickVoice(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { }
+  }
+  if (canSpeak) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () { }; } catch (e) { } }
+
+  /* ---------- routing ---------- */
+  var view = { name: 'home' };
+  function go(name, arg) { view = { name: name, arg: arg }; render(); window.scrollTo(0, 0); }
+  function render() {
+    var fn = { home: renderHome, math: renderMath, words: renderWords, summary: renderSummary, settings: renderSettings }[view.name] || renderHome;
+    fn(view.arg);
+  }
+  function backBar(titleZh, titleEn, countHTML) {
+    return '<div class="bar"><button class="back" data-act="home">' + bi('‹ 返回', 'Back') + '</button><div class="title">' + bi(titleZh, titleEn) + '</div>' + (countHTML ? '<div class="count">' + countHTML + '</div>' : '') + '</div>';
+  }
+
+  /* ---------- tasks ---------- */
+  var TASKS = {
+    math: { req: true, icon: '🔢', zh: '数学：简便运算', en: 'Maths: shortcut calculation' },
+    words: { req: true, icon: '🔤', zh: '英语：背单词', en: 'English: words' },
+    mathX: { req: false, icon: '⭐', zh: '数学挑战 3 题', en: 'Maths challenge (3 problems)' },
+    wordsX: { req: false, icon: '🎧', zh: '英语加练', en: 'Extra English words' }
+  };
+  function sessionStatus(k, sess) {
+    if (!sess) return bi('还没开始', 'Not started');
+    var n = sess.list.length;
+    if (sess.done) {
+      var good = sess.res.filter(function (r) { return r.ok && r.first; }).length;
+      if (k === 'math' || k === 'mathX') return bi('完成 ✓ 第一次就对 ' + good + ' / ' + n + ' 题', 'Done ✓ ' + good + ' of ' + n + ' right first time');
+      var right = sess.res.filter(function (r) { return r.ok; }).length;
+      return bi('完成 ✓ 对了 ' + right + ' / ' + n + ' 个', 'Done ✓ ' + right + ' of ' + n + ' right');
+    }
+    return bi('做到第 ' + (sess.idx + 1) + ' / ' + n + ' 个', 'Up to ' + (sess.idx + 1) + ' of ' + n);
+  }
+  function requiredDone(d) { return !!(d && d.math && d.math.done && d.words && d.words.done); }
+  function streak() {
+    var k = today(), n = 0;
+    if (!requiredDone(S.days[k])) k = addDays(k, -1);
+    while (requiredDone(S.days[k])) { n++; k = addDays(k, -1); }
+    return n;
+  }
+
+  function taskCard(k) {
+    var t = TASKS[k], sess = day()[k], done = sess && sess.done;
+    var label = !sess ? bi('开始', 'Start') : done ? bi('看结果', 'Results') : bi('继续', 'Continue');
+    return '<button class="task ' + (t.req ? 't-req' : 't-opt') + (done ? ' done' : '') + '" data-act="open" data-k="' + k + '">' +
+      '<div class="icon">' + (done ? '✅' : t.icon) + '</div>' +
+      '<div class="body"><span class="badge ' + (t.req ? 'b-req' : 'b-opt') + '">' + (t.req ? '必做 Required' : '选做 Optional') + '</span>' +
+      '<div class="name">' + bi(t.zh, t.en) + '</div><div class="status">' + sessionStatus(k, sess) + '</div></div>' +
+      '<div class="go">' + label + '</div></button>';
+  }
+
+  function renderHome() {
+    var k = today(), d = day(), st = streak(), html = '';
+    html += '<div class="top"><div><h1>' + bi('每日学习', 'Daily Study') + '</h1><div class="small">' + bi(dateZh(k), dateEn(k)) + '</div></div>' +
+      '<div class="streak"><b>' + st + '</b>' + bi('连续完成天数', 'day streak') + '</div></div>';
+    if (!standalone) html += '<div class="banner warn">' + bi('请从主屏幕上的“每日学习”图标打开，进度才能好好保存。', 'Open this from the 每日学习 icon on the Home Screen so your progress is saved properly.') + '</div>';
+    if (requiredDone(d)) html += '<div class="banner ok">' + bi('🎉 今天的必做全部完成了！', '🎉 All required tasks are done today!') + '</div>';
+    else if (isWeekend()) html += '<div class="banner info">' + bi('周末：做完必做，再至少选一项选做。', 'Weekend: finish the required tasks, then pick at least one optional task.') + '</div>';
+    html += '<h2>' + bi('必做（每天都要做）', 'Required (every day)') + '</h2>' + taskCard('math') + taskCard('words');
+    html += '<h2>' + bi('选做（做了加分）', 'Optional (extra credit)') + '</h2>' + taskCard('mathX') + taskCard('wordsX');
+    html += '<div class="links"><button data-act="summary">' + bi('📋 今日小结', 'Today’s summary') + '</button><button data-act="settings">' + bi('⚙️ 家长设置', 'Parent settings') + '</button></div>';
+    html += '<footer>每日学习 Daily Study · v' + VERSION + '</footer>';
+    app.innerHTML = html;
+  }
+
+  /* ---------- starting sessions ---------- */
+  function openTask(k) {
+    var d = day();
+    if (!d[k]) {
+      if (k === 'math') {
+        var n = S.settings.mathCount, t = today();
+        var due = S.wrong.filter(function (w) { return w.due <= t; }).slice(0, Math.min(4, Math.floor(n / 2)));
+        var list = due.map(function (w) { var p = JSON.parse(JSON.stringify(w.p)); p.review = true; return p; });
+        var parts = S.settings.mathParts.length ? S.settings.mathParts : [1, 2, 3, 4, 5, 6];
+        list = list.concat(M.makeSet(n - list.length, parts, list.map(function (p) { return p.q; })));
+        d[k] = { list: list, idx: 0, res: [], phase: 'ask', tries: 0, done: false };
+      } else if (k === 'mathX') {
+        d[k] = { list: M.makeSet(3, [7]), idx: 0, res: [], phase: 'ask', tries: 0, done: false };
+      } else {
+        d[k] = { list: pickWords(S.settings.wordCount, k === 'wordsX'), idx: 0, res: [], phase: null, done: false };
+      }
+      save();
+    }
+    go(k.indexOf('math') === 0 ? 'math' : 'words', k);
+    if (k.indexOf('words') === 0) maybeSpeakCurrent();
+  }
+
+  /* ---------- maths ---------- */
+  function renderMath(k) {
+    var sess = day()[k], t = TASKS[k];
+    if (!sess) return go('home');
+    var n = sess.list.length;
+    if (sess.done) return renderMathDone(k);
+    var p = sess.list[sess.idx], html = backBar(t.zh, t.en, (sess.idx + 1) + ' / ' + n);
+    html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div>';
+    html += '<div class="card"><div class="qhead"><span>' + bi('第 ' + (sess.idx + 1) + ' 题', 'Problem ' + (sess.idx + 1)) + '</span>' +
+      (p.review ? '<span class="tag">错题再练 Mistake review</span>' : '') + '</div>';
+    html += '<div class="expr">' + M.render(p.q) + '<span class="op">=</span><span class="n">?</span></div>';
+    if (sess.phase === 'ask') {
+      html += '<div class="tip">' + bi('先在本子上用简便方法写出过程，再填答案。', 'Work it out the short way in your exercise book first, then enter the answer.') + '</div>';
+      html += '<div class="ans"><div class="ansbox"><input class="num" id="aw" inputmode="decimal" autocomplete="off" aria-label="whole number">' +
+        '<div class="lbl">' + bi('整数或小数', 'Whole number or decimal') + '</div></div>' +
+        '<div class="ansbox"><div class="fracin"><input class="num" id="an" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="numerator"><div class="line"></div>' +
+        '<input class="num" id="ad" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="denominator"></div>' +
+        '<div class="lbl">' + bi('分数（没有就不填）', 'Fraction (leave blank if none)') + '</div></div></div>';
+      html += '<div id="msg">' + (sess.msg ? msgHTML(sess.msg) : '') + '</div>';
+      html += '<button class="primary" data-act="submitMath">' + bi('提交', 'Submit') + '</button>';
+    } else {
+      var r = sess.res[sess.idx];
+      html += msgHTML(r.ok ? (r.first ? 'right1' : 'right2') : 'final');
+      if (!r.ok) html += '<div class="expr" style="font-size:28px;padding-top:6px">' + M.render(p.steps[p.steps.length - 1]) + '</div>';
+      html += '<div class="steps"><div class="lbl">' + bi('简便过程', 'Shortcut steps') + '</div><div class="expr">' + M.render(p.q) + '</div>' +
+        p.steps.map(function (s) { return '<div class="expr"><span class="op">=</span>' + M.render(s) + '</div>'; }).join('') + '</div>';
+      html += '<button class="primary" data-act="nextMath">' + (sess.idx + 1 < n ? bi('下一题 →', 'Next →') : bi('看结果', 'See results')) + '</button>';
+    }
+    html += '</div>';
+    app.innerHTML = html;
+  }
+  var MSG = {
+    right1: ['ok', '答对了！', 'Correct!'],
+    right2: ['ok', '这次对了！这题明天还会再练一次。', 'Right this time! This one will come back tomorrow for practice.'],
+    wrong1: ['bad', '还不对。检查一下过程，再试一次。', 'Not yet. Check your working and try again.'],
+    final: ['bad', '这题做错了，明天会再练。正确答案是：', 'This one was wrong; it will come back tomorrow. The answer is:'],
+    reduce: ['hint', '得数对了，但分数还要约分。', 'The value is right, but the fraction needs reducing.'],
+    improperMixed: ['hint', '带分数的分数部分要比 1 小。', 'In a mixed number, the fraction part must be less than 1.'],
+    incomplete: ['hint', '分子和分母都要填。', 'Fill in both the numerator and the denominator.'],
+    bad: ['hint', '请只填数字。', 'Please enter numbers only.'],
+    empty: ['hint', '先填答案。', 'Enter your answer first.']
+  };
+  function msgHTML(code) { var m = MSG[code]; return '<div class="msg ' + m[0] + '">' + bi(m[1], m[2]) + '</div>'; }
+
+  function submitMath(k) {
+    var sess = day()[k], p = sess.list[sess.idx];
+    var w = document.getElementById('aw').value, nn = document.getElementById('an').value, dd = document.getElementById('ad').value;
+    var c = M.checkAnswer(p.ans, w, nn, dd).status;
+    if (c === 'right' || c === 'wrong') {
+      if (c === 'wrong' && sess.tries === 0) { sess.tries = 1; sess.msg = 'wrong1'; save(); renderMath(k); return; }
+      var ok = c === 'right', first = ok && sess.tries === 0;
+      sess.res[sess.idx] = { q: p.q, ok: ok, first: first, typed: [w, nn, dd].join('|') };
+      sess.phase = 'shown'; sess.msg = null;
+      if (k === 'math') updateWrong(p, first);
+      save(); renderMath(k);
+    } else { sess.msg = c; renderMath(k); restoreInputs(w, nn, dd); }
+  }
+  function restoreInputs(w, n, d) { var a = document.getElementById('aw'), b = document.getElementById('an'), c = document.getElementById('ad'); if (a) { a.value = w; b.value = n; c.value = d; } }
+  function updateWrong(p, first) {
+    var i = S.wrong.findIndex(function (w) { return w.p.q === p.q; });
+    var clean = JSON.parse(JSON.stringify(p)); delete clean.review;
+    if (first) { if (i >= 0) S.wrong.splice(i, 1); return; }
+    var entry = { p: clean, due: addDays(today(), 1), added: today() };
+    if (i >= 0) S.wrong[i] = entry; else S.wrong.push(entry);
+    if (S.wrong.length > 40) S.wrong = S.wrong.slice(-40);
+  }
+  function nextMath(k) {
+    var sess = day()[k];
+    sess.idx++; sess.tries = 0; sess.phase = 'ask'; sess.msg = null;
+    if (sess.idx >= sess.list.length) { sess.idx = sess.list.length - 1; sess.done = true; }
+    save(); renderMath(k); window.scrollTo(0, 0);
+  }
+  function renderMathDone(k) {
+    var sess = day()[k], t = TASKS[k], n = sess.list.length;
+    var good = sess.res.filter(function (r) { return r.first; }).length;
+    var html = backBar(t.zh, t.en) + '<div class="card center"><div style="font-size:3rem">🎉</div>' +
+      '<div class="big-score">' + good + ' / ' + n + '</div>' + bi('完成了！第一次就做对的题数', 'Done! Problems right the first time') + '</div>';
+    html += '<div class="card"><ul class="result-list">' + sess.list.map(function (p, i) {
+      var r = sess.res[i] || {}, mark = r.first ? '✅' : r.ok ? '🔁' : '❌';
+      return '<li><span class="mark">' + mark + '</span><div class="expr">' + M.render(p.q) + '<span class="op">=</span>' + M.render(p.steps[p.steps.length - 1]) + '</div></li>';
+    }).join('') + '</ul>';
+    if (k === 'math' && good < n) html += '<p class="small">' + bi('🔁 和 ❌ 的题明天会再出现。', 'Problems marked 🔁 or ❌ will come back tomorrow.') + '</p>';
+    html += '</div><button class="primary" data-act="home">' + bi('回到首页', 'Back to home') + '</button>';
+    app.innerHTML = html;
+  }
+
+  /* ---------- English words ---------- */
+  var WMAP = {}; WORDS.forEach(function (w) { WMAP[w.id] = w; });
+  var GAPS = [1, 2, 4, 7, 14, 30];
+  function activeWords() {
+    var u = S.settings.units.length ? S.settings.units : WORD_UNITS.map(function (x) { return x.id; });
+    return WORDS.filter(function (w) { return u.indexOf(w.unit) >= 0; });
+  }
+  function pickWords(n, extra) {
+    var t = today(), all = activeWords(), d = day(), taken = {};
+    if (d.words) d.words.list.forEach(function (id) { taken[id] = 1; });
+    var pool = all.filter(function (w) { return !extra || !taken[w.id]; });
+    var due = pool.filter(function (w) { var s = S.words[w.id]; return s && s.due <= t; }).sort(function (a, b) { return S.words[a.id].due < S.words[b.id].due ? -1 : 1; });
+    var fresh = pool.filter(function (w) { return !S.words[w.id]; });
+    var later = shuffle(pool.filter(function (w) { var s = S.words[w.id]; return s && s.due > t; }));
+    var out = due.concat(fresh, later).slice(0, n).map(function (w) { return w.id; });
+    if (!out.length) out = shuffle(all).slice(0, n).map(function (w) { return w.id; });
+    return shuffle(out);
+  }
+  function qtypeFor(id) {
+    var s = S.words[id], lvl = s ? s.lvl : 0;
+    if (lvl <= 0) return 'zh2en';
+    if (lvl === 1) return canSpeak ? 'listen' : 'en2zh';
+    if (lvl === 2) return 'en2zh';
+    return 'spell';
+  }
+  function optionsFor(id, type) {
+    var w = WMAP[id], same = WORDS.filter(function (x) { return x.id !== id && x.unit === w.unit; }), other = WORDS.filter(function (x) { return x.id !== id && x.unit !== w.unit; });
+    var picks = shuffle(same).slice(0, 3); if (picks.length < 3) picks = picks.concat(shuffle(other).slice(0, 3 - picks.length));
+    return shuffle(picks.concat([w])).map(function (x) { return x.id; });
+  }
+  function ensureWordPhase(sess) {
+    if (sess.done || sess.phase) return;
+    var id = sess.list[sess.idx];
+    if (!S.words[id]) { sess.phase = 'learn'; }
+    else { sess.phase = 'ask'; sess.qtype = qtypeFor(id); sess.opts = sess.qtype === 'spell' ? null : optionsFor(id, sess.qtype); }
+  }
+  function renderWords(k) {
+    var sess = day()[k], t = TASKS[k];
+    if (!sess) return go('home');
+    var n = sess.list.length;
+    if (sess.done) return renderWordsDone(k);
+    ensureWordPhase(sess);
+    var id = sess.list[sess.idx], w = WMAP[id], html = backBar(t.zh, t.en, (sess.idx + 1) + ' / ' + n);
+    html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div><div class="card">';
+    var speakBtn = canSpeak ? '<button class="speak" data-act="speak">' + bi('🔊 听发音', 'Listen') + '</button>' : '';
+    if (sess.phase === 'learn') {
+      html += '<div class="qhead"><span>' + bi('新单词', 'New word') + '</span></div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn +
+        '<div class="word-zh">' + esc(w.zh) + '</div><div class="tip">' + bi('读三遍，记住它。', 'Read it aloud three times and remember it.') + '</div>' +
+        '<button class="primary" data-act="learned">' + bi('我记住了 →', 'Got it →') + '</button>';
+    } else if (sess.phase === 'ask') {
+      var q = sess.qtype;
+      if (q === 'zh2en') html += '<div class="qhead"><span>' + bi('看中文，选英文', 'Choose the English word') + '</span></div><div class="word-zh">' + esc(w.zh) + '</div>';
+      if (q === 'en2zh') html += '<div class="qhead"><span>' + bi('看英文，选中文意思', 'Choose the Chinese meaning') + '</span></div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn;
+      if (q === 'listen') html += '<div class="qhead"><span>' + bi('听发音，选单词', 'Listen and choose the word') + '</span></div><button class="speak" data-act="speak" style="font-size:1.4rem;padding:16px 28px">' + bi('🔊 再听一次', 'Listen again') + '</button>';
+      if (q === 'spell') {
+        html += '<div class="qhead"><span>' + bi('看中文，拼写英文', 'Spell the English word') + '</span></div><div class="word-zh">' + esc(w.zh) + '</div>' + speakBtn +
+          '<input class="word" id="spell" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="spelling">' +
+          '<div id="msg"></div><button class="primary" data-act="spellCheck">' + bi('提交', 'Submit') + '</button>';
+      } else {
+        html += '<div class="opts">' + sess.opts.map(function (oid) {
+          var o = WMAP[oid]; return '<button class="opt" data-act="pick" data-id="' + esc(oid) + '">' + esc(q === 'en2zh' ? o.zh : o.en) + '</button>';
+        }).join('') + '</div>';
+      }
+    } else {   // shown
+      var r = sess.res[sess.idx];
+      html += '<div class="msg ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? bi('答对了！', 'Correct!') : bi('不对，记一下正确答案。明天会再练。', 'Not quite. Note the right answer; it will come back tomorrow.')) + '</div>';
+      if (!r.ok && r.typed) html += '<p class="center small">' + bi('你写的是：' + esc(r.typed), 'You wrote: ' + esc(r.typed)) + '</p>';
+      html += '<div class="word-en">' + esc(w.en) + '</div>' + speakBtn + '<div class="word-zh">' + esc(w.zh) + '</div>';
+      html += '<button class="primary" data-act="nextWord">' + (sess.idx + 1 < n ? bi('下一个 →', 'Next →') : bi('看结果', 'See results')) + '</button>';
+    }
+    html += '</div>';
+    app.innerHTML = html;
+    if (sess.phase === 'ask' && sess.qtype === 'spell') { var inp = document.getElementById('spell'); if (inp) inp.focus(); }
+  }
+  function maybeSpeakCurrent() {
+    var k = view.arg, sess = day()[k]; if (!sess || sess.done) return;
+    var id = sess.list[sess.idx];
+    if (sess.phase === 'learn' || (sess.phase === 'ask' && (sess.qtype === 'listen' || sess.qtype === 'en2zh'))) speak(WMAP[id].en);
+  }
+  function answerWord(k, ok, typed) {
+    var sess = day()[k], id = sess.list[sess.idx], s = S.words[id] || { lvl: 0, right: 0, wrong: 0 };
+    if (ok) { s.lvl = Math.min(s.lvl + 1, GAPS.length); s.right++; s.due = addDays(today(), GAPS[s.lvl - 1]); }
+    else { s.lvl = 0; s.wrong++; s.due = addDays(today(), 1); }
+    S.words[id] = s;
+    sess.res[sess.idx] = { id: id, ok: ok, typed: typed || null };
+    sess.phase = 'shown'; save(); renderWords(k); speak(WMAP[id].en);
+  }
+  function nextWord(k) {
+    var sess = day()[k]; sess.idx++; sess.phase = null;
+    if (sess.idx >= sess.list.length) { sess.idx = sess.list.length - 1; sess.done = true; }
+    save(); renderWords(k); maybeSpeakCurrent(); window.scrollTo(0, 0);
+  }
+  function normWord(s) { return s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' '); }
+  function renderWordsDone(k) {
+    var sess = day()[k], t = TASKS[k], n = sess.list.length, right = sess.res.filter(function (r) { return r.ok; }).length;
+    var html = backBar(t.zh, t.en) + '<div class="card center"><div style="font-size:3rem">🎉</div><div class="big-score">' + right + ' / ' + n + '</div>' + bi('完成了！答对的单词数', 'Done! Words right') + '</div>';
+    html += '<div class="card"><ul class="result-list">' + sess.list.map(function (id, i) {
+      var r = sess.res[i] || {}, w = WMAP[id];
+      return '<li><span class="mark">' + (r.ok ? '✅' : '❌') + '</span><div><b>' + esc(w.en) + '</b> <span class="small">' + esc(w.zh) + '</span></div></li>';
+    }).join('') + '</ul></div><button class="primary" data-act="home">' + bi('回到首页', 'Back to home') + '</button>';
+    app.innerHTML = html;
+  }
+
+  /* ---------- summary ---------- */
+  function mathLine(sess) { var st = stats(sess, 'math'); if (!st) return null; return st.done ? st.good + '/' + st.n : '…' + st.cnt + '/' + st.n; }
+  function wordLine(sess) { var st = stats(sess, 'words'); if (!st) return null; return st.done ? st.good + '/' + st.n : '…' + st.cnt + '/' + st.n; }
+  function summaryText() {
+    var k = today(), d = day(), L = [];
+    L.push('每日学习 ' + dateZh(k)); L.push('Daily Study, ' + dateEn(k)); L.push('');
+    var m = d.math, w = d.words;
+    L.push('数学（必做）：' + (m ? (m.done ? '完成，第一次就对 ' + mathLine(m) + ' 题' : '做到 ' + m.res.length + '/' + m.list.length) : '未开始'));
+    L.push('Maths (required): ' + (m ? (m.done ? 'done, ' + mathLine(m) + ' right first time' : m.res.length + '/' + m.list.length + ' so far') : 'not started'));
+    L.push('英语（必做）：' + (w ? (w.done ? '完成，对 ' + wordLine(w) + ' 个' : '做到 ' + w.res.length + '/' + w.list.length) : '未开始'));
+    L.push('English (required): ' + (w ? (w.done ? 'done, ' + wordLine(w) + ' right' : w.res.length + '/' + w.list.length + ' so far') : 'not started'));
+    var opt = [];
+    if (d.mathX) opt.push(['数学挑战 ' + mathLine(d.mathX), 'maths challenge ' + mathLine(d.mathX)]);
+    if (d.wordsX) opt.push(['英语加练 ' + wordLine(d.wordsX), 'extra words ' + wordLine(d.wordsX)]);
+    L.push('选做：' + (opt.length ? opt.map(function (o) { return o[0]; }).join('，') : '无'));
+    L.push('Optional: ' + (opt.length ? opt.map(function (o) { return o[1]; }).join(', ') : 'none'));
+    var wrongM = m ? m.list.filter(function (p, i) { return m.res[i] && !m.res[i].first; }) : [];
+    if (wrongM.length) {
+      L.push(''); L.push('数学错题 / Maths mistakes:');
+      wrongM.forEach(function (p) { L.push(plain(p.q) + ' = ' + ansPlain(p)); });
+    }
+    var wrongW = w ? w.list.filter(function (id, i) { return w.res[i] && !w.res[i].ok; }) : [];
+    if (wrongW.length) { L.push(''); L.push('英语错词 / Words missed:'); wrongW.forEach(function (id) { L.push(WMAP[id].en + '  ' + WMAP[id].zh); }); }
+    L.push(''); L.push('连续完成 ' + streak() + ' 天 / ' + streak() + '-day streak');
+    return L.join('\n');
+  }
+  function renderSummary() {
+    var k = today(), d = day(), html = backBar('今日小结', 'Today’s summary');
+    var m = d.math, w = d.words;
+    html += '<div class="card"><div class="row"><div>' + bi('数学（必做）', 'Maths (required)') + '</div><b>' + (m ? (m.done ? mathLine(m) : bi('进行中', 'In progress')) : bi('未开始', 'Not started')) + '</b></div>' +
+      '<div class="row"><div>' + bi('英语（必做）', 'English (required)') + '</div><b>' + (w ? (w.done ? wordLine(w) : bi('进行中', 'In progress')) : bi('未开始', 'Not started')) + '</b></div>' +
+      '<div class="row"><div>' + bi('数学挑战（选做）', 'Maths challenge (optional)') + '</div><b>' + (d.mathX ? mathLine(d.mathX) : '—') + '</b></div>' +
+      '<div class="row"><div>' + bi('英语加练（选做）', 'Extra words (optional)') + '</div><b>' + (d.wordsX ? wordLine(d.wordsX) : '—') + '</b></div></div>';
+    var wrongM = m ? m.list.filter(function (p, i) { return m.res[i] && !m.res[i].first; }) : [];
+    if (wrongM.length) {
+      html += '<h2>' + bi('今天的数学错题', 'Today’s maths mistakes') + '</h2><div class="card"><ul class="result-list">' + wrongM.map(function (p) {
+        return '<li><div class="expr">' + M.render(p.q) + '<span class="op">=</span>' + M.render(p.steps[p.steps.length - 1]) + '</div></li>';
+      }).join('') + '</ul></div>';
+    }
+    var wrongW = w ? w.list.filter(function (id, i) { return w.res[i] && !w.res[i].ok; }) : [];
+    if (wrongW.length) html += '<h2>' + bi('今天答错的单词', 'Words missed today') + '</h2><div class="card">' + wrongW.map(function (id) { return '<div class="row"><b>' + esc(WMAP[id].en) + '</b><span>' + esc(WMAP[id].zh) + '</span></div>'; }).join('') + '</div>';
+    // last 7 days
+    html += '<h2>' + bi('最近 7 天', 'Last 7 days') + '</h2><div class="card"><table><tr><th>' + bi('日期', 'Date') + '</th><th>' + bi('数学', 'Maths') + '</th><th>' + bi('英语', 'English') + '</th><th>' + bi('选做', 'Optional') + '</th></tr>';
+    for (var i = 0; i < 7; i++) {
+      var dk = addDays(k, -i), dd = S.days[dk] || {};
+      var o = (dd.mathX && dd.mathX.done ? '⭐' : '') + (dd.wordsX && dd.wordsX.done ? '🎧' : '');
+      html += '<tr><td>' + dateZh(dk) + '</td><td>' + (dd.math ? (dd.math.done ? '✅ ' + mathLine(dd.math) : '…') : '—') + '</td><td>' + (dd.words ? (dd.words.done ? '✅ ' + wordLine(dd.words) : '…') : '—') + '</td><td>' + (o || '—') + '</td></tr>';
+    }
+    html += '</table><p class="small">' + bi('数学是“第一次就做对”的题数。', 'Maths shows problems right the first time.') + '</p></div>';
+    html += '<button class="primary" data-act="share">' + bi('📤 发给家长', 'Send to a parent') + '</button>';
+    html += '<p class="small center">' + bi('没网时也能点，联网后消息才会发出去。', 'You can tap this offline; the message sends once you are online.') + '</p>';
+    app.innerHTML = html;
+  }
+  function shareText(text) {
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copyText(text); });
+    } else copyText(text);
+  }
+  function copyText(text) {
+    var done = function () { toast('已复制，可以粘贴到微信', 'Copied — paste it into WeChat'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { showCopyBox(text); });
+    else showCopyBox(text);
+  }
+  function showCopyBox(text) {
+    var c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<p>' + bi('请长按下面的文字复制：', 'Press and hold the text below to copy it:') + '</p><textarea readonly></textarea>';
+    c.querySelector('textarea').value = text; app.appendChild(c); c.scrollIntoView();
+  }
+
+  /* ---------- settings ---------- */
+  var importArmed = false;
+  function renderSettings() {
+    var st = S.settings, html = backBar('家长设置', 'Parent settings');
+    html += '<div class="banner info">' + bi('这一页是给家长用的。改动从下一组练习开始生效。', 'This page is for parents. Changes apply from the next practice set.') + '</div>';
+    html += '<h2>' + bi('数学：练哪些内容', 'Maths: what to practise') + '</h2><div class="card">';
+    [1, 2, 3, 4, 5, 6].forEach(function (p) {
+      html += '<label class="chk"><input type="checkbox" data-part="' + p + '"' + (st.mathParts.indexOf(p) >= 0 ? ' checked' : '') + '><span>' + bi(p + '. ' + M.PARTS[p].zh, M.PARTS[p].en) + '</span></label>';
+    });
+    html += '<p class="small">' + bi('第 6 部分要学完分数除法再打开。挑战题在“选做”里。', 'Turn on Part 6 once dividing fractions has been taught. Challenge problems are in the optional tasks.') + '</p></div>';
+    html += '<div class="card"><div class="row"><div>' + bi('每天数学题数', 'Maths problems a day') + '</div>' + seg('mathCount', [5, 10, 15], st.mathCount) + '</div>' +
+      '<div class="row"><div>' + bi('每天单词数', 'Words a day') + '</div>' + seg('wordCount', [5, 10, 15], st.wordCount) + '</div>' +
+      '<div class="row"><div>' + bi('英语发音', 'English accent') + '</div><div class="seg"><button data-act="accent" data-v="en-GB" class="' + (st.accent === 'en-GB' ? 'on' : '') + '">英音 UK</button><button data-act="accent" data-v="en-US" class="' + (st.accent === 'en-US' ? 'on' : '') + '">美音 US</button></div></div></div>';
+    html += '<h2>' + bi('英语：背哪些单词', 'English: which word lists') + '</h2><div class="card">';
+    WORD_UNITS.forEach(function (u) {
+      var cnt = WORDS.filter(function (w) { return w.unit === u.id; }).length;
+      html += '<label class="chk"><input type="checkbox" data-unit="' + u.id + '"' + (st.units.indexOf(u.id) >= 0 ? ' checked' : '') + '><span>' + bi(u.zh + '（' + cnt + ' 个）', u.en + ' (' + cnt + ' words)') + '</span></label>';
+    });
+    html += '</div>';
+    html += '<h2>' + bi('备份', 'Backup') + '</h2><div class="card"><p class="small">' + bi('进度只存在这台 iPad 上。建议每周导出一次备份，发到自己的微信或存进备忘录。', 'Progress is stored only on this iPad. Export a backup once a week and send it to yourself on WeChat or save it in Notes.') + '</p>' +
+      '<button class="secondary" data-act="export">' + bi('导出备份', 'Export backup') + '</button>' +
+      '<textarea id="importBox" placeholder="把备份文字粘贴到这里 / Paste a backup here" style="margin-top:12px"></textarea>' +
+      '<button class="secondary" data-act="import">' + bi('从备份恢复', 'Restore from backup') + '</button></div>';
+    html += '<footer>每日学习 Daily Study · v' + VERSION + (canSpeak ? '' : ' · 本机不支持朗读 / speech not available') + '</footer>';
+    app.innerHTML = html;
+  }
+  function seg(key, vals, cur) { return '<div class="seg">' + vals.map(function (v) { return '<button data-act="seg" data-key="' + key + '" data-v="' + v + '" class="' + (v === cur ? 'on' : '') + '">' + v + '</button>'; }).join('') + '</div>'; }
+
+  /* ---------- events ---------- */
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act'), k = view.arg;
+    if (['submitMath', 'nextMath', 'speak', 'learned', 'pick', 'spellCheck', 'nextWord'].indexOf(a) >= 0 && !day()[k]) return go('home');
+    if (a === 'home') return go('home');
+    if (a === 'open') return openTask(b.getAttribute('data-k'));
+    if (a === 'summary') return go('summary');
+    if (a === 'settings') { importArmed = false; return go('settings'); }
+    if (a === 'submitMath') return submitMath(k);
+    if (a === 'nextMath') return nextMath(k);
+    if (a === 'speak') { var s = day()[k]; return speak(WMAP[s.list[s.idx]].en); }
+    if (a === 'learned') { var s1 = day()[k]; s1.phase = null; S.words[s1.list[s1.idx]] = { lvl: 0, right: 0, wrong: 0, due: today() }; ensureWordPhase(s1); save(); renderWords(k); maybeSpeakCurrent(); return; }
+    if (a === 'pick') {
+      var s2 = day()[k], id = s2.list[s2.idx], chosen = b.getAttribute('data-id'), ok = chosen === id;
+      Array.prototype.forEach.call(app.querySelectorAll('.opt'), function (o) { o.disabled = true; var oid = o.getAttribute('data-id'); if (oid === id) o.classList.add('right'); else if (oid === chosen) o.classList.add('wrong'); });
+      setTimeout(function () { answerWord(k, ok, ok ? null : (s2.qtype === 'en2zh' ? WMAP[chosen].zh : WMAP[chosen].en)); }, ok ? 500 : 1100);
+      return;
+    }
+    if (a === 'spellCheck') {
+      var s3 = day()[k], typed = document.getElementById('spell').value;
+      if (!typed.trim()) { document.getElementById('msg').innerHTML = msgHTML('empty'); return; }
+      return answerWord(k, normWord(typed) === normWord(WMAP[s3.list[s3.idx]].en), typed.trim());
+    }
+    if (a === 'nextWord') return nextWord(k);
+    if (a === 'share') return shareText(summaryText());
+    if (a === 'seg') { S.settings[b.getAttribute('data-key')] = +b.getAttribute('data-v'); save(); return renderSettings(); }
+    if (a === 'accent') { S.settings.accent = b.getAttribute('data-v'); save(); renderSettings(); speak('Hello! Let us learn English.'); return; }
+    if (a === 'export') { return shareText('DAILYSTUDY-BACKUP ' + JSON.stringify(S)); }
+    if (a === 'import') {
+      var txt = (document.getElementById('importBox').value || '').trim().replace(/^DAILYSTUDY-BACKUP\s*/, '');
+      var data; try { data = JSON.parse(txt); } catch (err) { data = null; }
+      if (!data || data.v !== 1 || !data.days) { toast('备份内容不对', 'That backup text isn’t valid'); return; }
+      if (!importArmed) { importArmed = true; toast('再点一次，确认用备份覆盖现在的进度', 'Tap again to replace current progress with the backup'); return; }
+      S = fill(data); save(); importArmed = false; toast('已恢复', 'Restored'); return go('home');
+    }
+  });
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.hasAttribute('data-part')) {
+      var p = +t.getAttribute('data-part'), arr = S.settings.mathParts.filter(function (x) { return x !== p; });
+      if (t.checked) arr.push(p); arr.sort();
+      if (!arr.length) { t.checked = true; toast('至少要选一项', 'Keep at least one'); return; }
+      S.settings.mathParts = arr; save();
+    }
+    if (t.hasAttribute('data-unit')) {
+      var u = t.getAttribute('data-unit'), us = S.settings.units.filter(function (x) { return x !== u; });
+      if (t.checked) us.push(u);
+      if (!us.length) { t.checked = true; toast('至少要选一项', 'Keep at least one'); return; }
+      S.settings.units = us; save();
+    }
+  });
+  app.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'spell') { e.preventDefault(); app.querySelector('[data-act="spellCheck"]').click(); }
+    else if (e.target.classList && e.target.classList.contains('num')) { e.preventDefault(); var btn = app.querySelector('[data-act="submitMath"]'); if (btn) btn.click(); }
+  });
+  // New day while the app stays open
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && view.name === 'home') { compactOld(); render(); } });
+
+  /* ---------- offline support ---------- */
+  if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').catch(function () { });
+    // Look for a new version whenever the app comes to the front while online.
+    var checkUpdate = function () { if (navigator.onLine) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () { }); };
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) return;
+      var b = document.createElement('div'); b.className = 'banner info'; b.style.cursor = 'pointer';
+      b.innerHTML = bi('有新版本了，点这里更新。', 'A new version is ready. Tap here to update.');
+      b.onclick = function () { location.reload(); };
+      app.insertBefore(b, app.firstChild);
+    });
+  }
+
+  window.__ds = { get S() { return S; }, save: save, render: render, go: go };
+  render();
 })();
+
 </script>
 </body>
 </html>
