@@ -1,5 +1,5 @@
 // 每日学习 Daily Study — offline cache. Change VERSION to ship an update.
-const VERSION = 'daily-study-1.0';
+const VERSION = 'daily-study-1.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

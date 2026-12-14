@@ -133,39 +133,219 @@ textarea { width: 100%; min-height: 120px; font-size: 14px; border: 2px solid #c
 .toast .en { color: #d0d6da; }
 footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 26px; }
 
+/* ===== v1.1 additions ===== */
+.level { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 18px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 10px 0 6px; }
+.lv-badge { font-size: 2.2rem; width: 56px; height: 56px; border-radius: 16px; background: #fff7e0; display: flex; align-items: center; justify-content: center; flex: none; }
+.lv-body { flex: 1; min-width: 0; }
+.lv-name { font-weight: 700; }
+.lv-bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin: 6px 0 4px; }
+.lv-bar div { height: 100%; background: linear-gradient(90deg, #f5b301, #f08c00); border-radius: 5px; }
+.combo { text-align: center; font-weight: 800; color: #d9480f; margin: -4px 0 10px; }
+.combo .en { color: #d9480f; opacity: .8; }
+.combo.inline { display: inline-block; margin: 0 0 0 10px; }
+.combo.inline .zh, .combo.inline .en { display: inline; }
+.combo.inline .en::before { content: " / "; }
+.hintbtn { display: block; margin: 4px auto 0; background: #fff7e0; color: #8a5a00; border-radius: 12px; padding: 8px 16px; font-weight: 700; font-size: .95rem; }
+.hintbtn .en { color: #8a5a00; opacity: .8; }
+.hint { background: #fff7e0; color: #6b4600; border-radius: 12px; padding: 10px 14px; margin-top: 6px; font-weight: 600; }
+.hint .en { color: #6b4600; opacity: .85; }
+.starpop { display: inline-block; font-weight: 800; color: #d98a00; margin-left: 4px; animation: pop .6s ease-out; }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1); } }
+.msg .starpop { display: inline-block; }
+.bonus { margin-top: 10px; display: inline-block; background: #fff7e0; color: #8a5a00; border-radius: 12px; padding: 6px 14px; font-weight: 700; }
+.bonus .en { color: #8a5a00; }
+.fact { background: #eef4ff; }
+.fact .lbl { font-weight: 700; color: var(--opt); margin-bottom: 6px; }
+.fact .lbl .en { color: var(--opt); }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.confetti span { position: absolute; top: -40px; animation: fall 2.2s ease-in forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: .2; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.chip { font-size: .8rem; border-radius: 8px; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); }
+.chip.skill { border-color: var(--opt); color: var(--opt); font-weight: 700; }
+.prompt { font-size: 1.15rem; font-weight: 700; margin: 6px 0 10px; }
+.prompt .en { font-weight: 500; }
+.passage { background: #f7f5ee; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 1.15rem; line-height: 1.7; white-space: pre-line; margin: 8px 0; }
+.speak.big { font-size: 1.25rem; padding: 14px 26px; }
+.opts.long { grid-template-columns: 1fr; }
+.opt .l { color: var(--muted); font-weight: 700; font-size: .95rem; margin-right: 6px; }
+.line4 { min-height: 60px; border-radius: 12px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #f7f5ee; border: 2px dashed #c9d3d5; margin-top: 10px; }
+.line4 .ph { color: var(--muted); font-size: .9rem; }
+.line4 .ph .zh, .line4 .ph .en { display: inline; }
+.line4 .ph .en::before { content: " / "; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tok { background: #fff; border: 2px solid #c9d3d5; border-radius: 10px; padding: 8px 14px; font-size: 1.25rem; font-weight: 600; }
+.tok.inline { border-color: var(--opt); background: var(--opt-soft); }
+.row2 { display: flex; gap: 10px; }
+.row2 .secondary, .row2 .primary { margin-top: 14px; }
+.row2 .secondary { flex: 1; }
+.row2 .primary { flex: 2; }
+.primary:disabled { opacity: .45; }
+.fb { border-radius: 12px; padding: 12px 14px; margin-top: 14px; display: grid; gap: 8px; }
+.fb.ok { background: var(--ok-soft); }
+.fb.no { background: var(--bad-soft); }
+.fb .verdict { font-weight: 800; }
+.fb.ok .verdict { color: var(--ok); }
+.fb.no .verdict { color: var(--bad); }
+.fb .verdict .en { color: inherit; opacity: .85; }
+.fb .fans { font-weight: 700; }
+.cmp { display: flex; flex-wrap: wrap; gap: 8px; }
+.wbtn { background: #fff; border: 1px solid #c9d3d5; border-radius: 999px; padding: 6px 12px; font-size: .95rem; text-align: left; }
+.gamebar { display: flex; align-items: center; justify-content: space-between; margin: -4px 2px 10px; }
+.hearts { font-size: 1.4rem; letter-spacing: 2px; }
+.emoji { font-size: 3.2rem; text-align: center; line-height: 1.2; margin-top: 6px; }
+.example { background: #f7f5ee; border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
+.example .lbl { color: var(--muted); font-size: .8rem; }
+.example .lbl .zh, .example .lbl .en { display: inline; }
+.example .lbl .en::before { content: " / "; }
+.ex-en { font-size: 1.15rem; font-weight: 600; }
+.mini { background: var(--teal-soft); border-radius: 8px; padding: 2px 8px; font-size: .9rem; }
+.memtip { background: #fff7e0; color: #6b4600; border-radius: 12px; padding: 10px 14px; margin-top: 10px; font-size: .95rem; }
+.memtip .en { color: #6b4600; opacity: .85; }
+
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>请打开 JavaScript / Please enable JavaScript.</noscript>
 <script>
-/* English word lists (words and Chinese meanings only, no textbook text). */
+/* English word lists: word, Chinese meaning, emoji, an example sentence (original, not textbook text)
+   and, for some words, a memory tip. */
 var WORD_UNITS = [
   { id: 'great', zh: 'Unit 3 伟人短文', en: 'Unit 3 Great people: short texts' },
   { id: 'u3', zh: 'Unit 3 课本故事', en: 'Unit 3 Story time' }
 ];
+// [unit, word, meaning, emoji, example, example (Chinese), tip (Chinese), tip (English)]
 var WORDS = [
-  ['great', 'ancient', '古代的'], ['great', 'thinker', '思想家'], ['great', 'educator', '教育家'],
-  ['great', 'polite', '有礼貌的'], ['great', 'wise', '有智慧的'], ['great', 'saying', '名言；谚语'],
-  ['great', 'popular', '受欢迎的'], ['great', 'thought', '思想'], ['great', 'poet', '诗人'],
-  ['great', 'poem', '诗'], ['great', 'dynasty', '朝代'], ['great', 'immortal', '仙人；不朽的'],
-  ['great', 'travel', '旅行'], ['great', 'wine', '酒'], ['great', 'widely', '广泛地'],
-  ['great', 'works', '作品'], ['great', 'nurse', '护士'], ['great', 'war', '战争'],
-  ['great', 'soldier', '士兵'], ['great', 'get hurt', '受伤'], ['great', 'fall ill', '生病'],
-  ['great', 'look after', '照顾'], ['great', 'sick', '生病的'], ['great', 'lamp', '灯'],
-  ['great', 'carry', '拿着；携带'], ['great', 'patient', '病人'], ['great', 'international', '国际的'],
-  ['great', 'musician', '音乐家'], ['great', 'German', '德国的；德国人'], ['great', 'be born', '出生'],
-  ['great', 'grow old', '变老'], ['great', 'symphony', '交响乐'], ['great', 'scientist', '科学家'],
-  ['great', 'radium', '镭（一种元素）'], ['great', 'polonium', '钋（一种元素）'], ['great', 'treat', '治疗'],
-  ['great', 'illness', '疾病'], ['great', 'Nobel Prize', '诺贝尔奖'],
-  ['u3', 'dream', '梦想'], ['u3', 'come true', '实现'], ['u3', 'hybrid rice', '杂交水稻'],
-  ['u3', 'enjoy the cool', '乘凉'], ['u3', 'rice plant', '水稻植株'], ['u3', 'grow', '种植；生长'],
-  ['u3', 'grow up', '长大'], ['u3', 'pass away', '去世'], ['u3', 'study', '研究（名词）'],
-  ['u3', 'farming', '农业；耕种'], ['u3', 'at an early age', '在很小的时候'], ['u3', 'begin to', '开始（做某事）'],
-  ['u3', 'work on', '从事；致力于'], ['u3', 'difficult', '困难的'], ['u3', 'give up', '放弃'],
-  ['u3', 'stay', '待；停留'], ['u3', 'field', '田地'], ['u3', 'develop', '研发；发展'],
-  ['u3', 'feed', '养活；喂养']
-].map(function (w) { return { id: w[0] + ':' + w[1], unit: w[0], en: w[1], zh: w[2] }; });
+  ['great', 'ancient', '古代的；古老的', '🏛️', 'The Great Wall is very ancient.', '长城非常古老。'],
+  ['great', 'thinker', '思想家', '🤔', 'Confucius was a great thinker.', '孔子是一位伟大的思想家。', 'think（想）+ er（人）= 想事情的人', 'think + er = a person who thinks'],
+  ['great', 'educator', '教育家', '👩‍🏫', 'My grandma was an educator for forty years.', '我奶奶做了四十年教育工作。', 'educate（教育）+ or（人）', 'educate + or = a person who teaches'],
+  ['great', 'polite', '有礼貌的', '🙇', 'It is polite to say "thank you".', '说“谢谢”是有礼貌的。'],
+  ['great', 'wise', '有智慧的', '🦉', 'The old owl in the story is very wise.', '故事里的老猫头鹰非常有智慧。'],
+  ['great', 'saying', '名言；谚语', '💬', '"Practice makes perfect" is a famous saying.', '“熟能生巧”是一句有名的谚语。', 'say（说）+ ing = 人们常说的话', 'say + ing = something people often say'],
+  ['great', 'popular', '受欢迎的', '⭐', 'Pandas are popular all over the world.', '熊猫在全世界都很受欢迎。'],
+  ['great', 'thought', '思想', '💭', 'He shared his thoughts with his students.', '他和学生分享自己的思想。', 'th 要把舌尖放在牙齿中间', 'For th, put your tongue between your teeth'],
+  ['great', 'poet', '诗人', '✍️', 'Li Bai is my favourite poet.', '李白是我最喜欢的诗人。', 'poem 把 m 换成 t，写诗的人就是 poet', 'Change the m in poem to t: the person who writes it'],
+  ['great', 'poem', '诗', '📜', 'Can you read this poem aloud?', '你能大声读这首诗吗？'],
+  ['great', 'dynasty', '朝代', '👑', 'Li Bai lived in the Tang Dynasty.', '李白生活在唐朝。', '分三拍读：dy-nas-ty', 'Clap three beats: dy-nas-ty'],
+  ['great', 'immortal', '仙人；不朽的', '🧚', 'People call Li Bai the "poet immortal".', '人们称李白为“诗仙”。', 'im（不）+ mortal（会死的）= 不会死的', 'im (not) + mortal (will die) = never dies'],
+  ['great', 'travel', '旅行', '🧳', 'I want to travel to Xi\'an one day.', '我想有一天去西安旅行。'],
+  ['great', 'wine', '酒', '🍷', 'In old poems, Li Bai often wrote about wine and the moon.', '在古诗里，李白常写酒和月亮。'],
+  ['great', 'widely', '广泛地', '🌍', 'English is widely used.', '英语被广泛使用。', 'wide（宽的）+ ly', 'wide + ly'],
+  ['great', 'works', '作品', '📚', 'His works are read by many people.', '他的作品被很多人阅读。'],
+  ['great', 'nurse', '护士', '👩‍⚕️', 'The nurse looked after the sick boy.', '护士照顾生病的男孩。', 'ur 读 /ɜː/，和 burn、Thursday 一样', 'ur says /ɜː/, as in burn and Thursday'],
+  ['great', 'war', '战争', '⚔️', 'Many soldiers got hurt in the war.', '很多士兵在战争中受伤了。'],
+  ['great', 'soldier', '士兵', '💂', 'The soldier was very brave.', '那个士兵非常勇敢。'],
+  ['great', 'get hurt', '受伤', '🤕', 'Be careful, or you will get hurt!', '小心，不然你会受伤！'],
+  ['great', 'fall ill', '生病', '🤒', 'Wear your coat, or you may fall ill.', '穿上外套，不然你可能会生病。', 'fall（掉进）+ ill（病）= 生病', 'fall (drop into) + ill = get sick'],
+  ['great', 'look after', '照顾', '🤲', 'I look after my little cat every day.', '我每天照顾我的小猫。', 'look（看）+ after（在后面）= 跟在后面看着 = 照顾', 'look + after = keep watching over someone'],
+  ['great', 'sick', '生病的', '🤢', 'Tom is sick today, so he is at home.', '汤姆今天生病了，所以在家。'],
+  ['great', 'lamp', '灯', '🪔', 'She carried a lamp at night.', '她晚上提着一盏灯。', '和 lamb（小羊）只差最后一个字母', 'Only one letter away from lamb (a baby sheep)'],
+  ['great', 'carry', '拿着；携带', '🎒', 'Can you carry this box for me?', '你能帮我拿这个箱子吗？', 'car（汽车）+ ry，汽车可以运东西', 'car + ry: a car can carry things'],
+  ['great', 'patient', '病人', '🛏️', 'The doctor is talking to a patient.', '医生正在和一位病人说话。'],
+  ['great', 'international', '国际的', '🌐', 'Our school has an international food festival.', '我们学校有一个国际美食节。', 'inter（之间）+ national（国家的）= 国与国之间的', 'inter (between) + national = between countries'],
+  ['great', 'musician', '音乐家', '🎻', 'Beethoven was a great musician.', '贝多芬是一位伟大的音乐家。', 'music（音乐）+ ian（人）', 'music + ian = a person who makes music'],
+  ['great', 'German', '德国的；德国人', '🇩🇪', 'Beethoven was German.', '贝多芬是德国人。', '国家和国籍的词首字母要大写', 'Countries and nationalities start with a capital letter'],
+  ['great', 'be born', '出生', '👶', 'Yuan Longping was born in 1930.', '袁隆平出生于 1930 年。'],
+  ['great', 'grow old', '变老', '👴', 'Everyone will grow old one day.', '每个人总有一天会变老。'],
+  ['great', 'symphony', '交响乐', '🎼', 'We listened to a symphony by Beethoven.', '我们听了一首贝多芬的交响曲。', 'ph 读 /f/，和 phone 一样', 'ph says /f/, as in phone'],
+  ['great', 'scientist', '科学家', '🔬', 'I want to be a scientist when I grow up.', '我长大想当科学家。', 'science（科学）去掉 ce，加 tist', 'science → scien + tist'],
+  ['great', 'radium', '镭（一种元素）', '☢️', 'Marie Curie found radium.', '居里夫人发现了镭。'],
+  ['great', 'polonium', '钋（一种元素）', '🧪', 'Marie Curie named polonium after Poland.', '居里夫人用波兰的名字给钋命名。', 'Poland（波兰）→ polonium', 'Poland → polonium'],
+  ['great', 'treat', '治疗', '💊', 'Doctors treat sick people.', '医生给病人治病。'],
+  ['great', 'illness', '疾病', '🏥', 'This medicine can treat the illness.', '这种药能治这种病。', 'ill（生病的）+ ness（变成名词）', 'ill + ness turns it into a noun'],
+  ['great', 'Nobel Prize', '诺贝尔奖', '🏅', 'Marie Curie won the Nobel Prize twice.', '居里夫人两次获得诺贝尔奖。'],
+  ['u3', 'dream', '梦想', '🌈', 'My dream is to be a doctor.', '我的梦想是当医生。'],
+  ['u3', 'come true', '实现', '✨', 'I hope your dream comes true!', '希望你的梦想成真！', 'come（来）+ true（真的）= 成真', 'come + true = become real'],
+  ['u3', 'hybrid rice', '杂交水稻', '🌾', 'Hybrid rice gives us more food.', '杂交水稻让我们有更多粮食。'],
+  ['u3', 'enjoy the cool', '乘凉', '🌬️', 'He dreamed of enjoying the cool under tall rice plants.', '他梦想在高高的稻子下面乘凉。'],
+  ['u3', 'rice plant', '水稻植株', '🌱', 'The rice plants are tall and green.', '稻子长得又高又绿。'],
+  ['u3', 'grow', '种植；生长', '🌻', 'Farmers grow rice in the fields.', '农民在田里种水稻。'],
+  ['u3', 'grow up', '长大', '🧒', 'What do you want to be when you grow up?', '你长大后想做什么？', 'grow（长）+ up（向上）= 长大', 'grow + up = get bigger'],
+  ['u3', 'pass away', '去世', '🕯️', 'Yuan Longping passed away in 2021.', '袁隆平于 2021 年去世。', '比 die 更委婉、更有礼貌的说法', 'A gentler, more polite way to say die'],
+  ['u3', 'study', '研究（名词）', '📖', 'His study of rice helped many people.', '他对水稻的研究帮助了很多人。'],
+  ['u3', 'farming', '农业；耕种', '🚜', 'He studied farming at university.', '他在大学学习农业。', 'farm（农场）+ ing', 'farm + ing'],
+  ['u3', 'at an early age', '在很小的时候', '🐣', 'She began to play the piano at an early age.', '她很小的时候就开始弹钢琴。'],
+  ['u3', 'begin to', '开始（做某事）', '▶️', 'It began to rain.', '开始下雨了。', '过去式是 began，不是 beginned', 'The past tense is began, not beginned'],
+  ['u3', 'work on', '从事；致力于', '🛠️', 'He worked on hybrid rice for many years.', '他多年致力于杂交水稻研究。'],
+  ['u3', 'difficult', '困难的', '🧗', 'This maths problem is difficult, but I can do it!', '这道数学题很难，但我能做出来！', '分三拍读：dif-fi-cult', 'Clap three beats: dif-fi-cult'],
+  ['u3', 'give up', '放弃', '🙅', 'Don\'t give up!', '不要放弃！'],
+  ['u3', 'stay', '待；停留', '🏠', 'He always stayed in the fields.', '他总是待在田里。', '过去式直接加 ed：stayed', 'Just add ed: stayed'],
+  ['u3', 'field', '田地', '🏞️', 'There are many rice plants in the field.', '田里有很多稻子。', 'ie 读 /iː/，和 piece 一样', 'ie says /iː/, as in piece'],
+  ['u3', 'develop', '研发；发展', '💡', 'Scientists develop new kinds of rice.', '科学家研发新品种的水稻。'],
+  ['u3', 'feed', '养活；喂养', '🍚', 'Hybrid rice feeds millions of people.', '杂交水稻养活了数百万人。', 'food（食物）→ feed（给食物）', 'food → feed (give food)']
+].map(function (w) {
+  return { id: w[0] + ':' + w[1], unit: w[0], en: w[1], zh: w[2], emoji: w[3], ex: w[4], exZh: w[5], tip: w[6] || null, tipEn: w[7] || null };
+});
+
+</script>
+<script>
+/* English Five a Day: 10 days x 5 questions (listening, words, grammar, reading, writing).
+   Ported from the project's Five a Day page. Audio is read by the iPad's built-in voice. */
+var FIVE = {"days": [
+{"id": "d1", "n": 1, "week": 1, "qs": [
+{"id": "d1q1", "skill": "listen", "src": "Unit 7", "promptZh": "听录音，他们打算把塑料瓶做成什么？", "promptEn": "Listen. What will they make with the plastic bottles?", "type": "mc", "options": ["lamps", "flower pots", "pencil cases", "toy cars"], "answer": 1, "explainZh": "关键句是 We can turn them into flower pots。turn A into B 的意思是“把 A 变成 B”。", "explainEn": "The key sentence is \"We can turn them into flower pots.\" Turn A into B means to change A into B.", "ttsText": "Don't throw away the plastic bottles. We can turn them into flower pots."},
+{"id": "d1q2", "skill": "words", "src": "Unit 7", "promptZh": "选词填空：旧东西可以拥有新的生命。", "promptEn": "Choose the word: Old things can have a new ____.", "type": "mc", "options": ["live", "lives", "life", "living"], "answer": 2, "explainZh": "a new 后面接单数名词。life 是名词“生命”，复数是 lives；live 是动词“生活”。", "explainEn": "A new is followed by a singular noun. Life is the noun (plural lives); live is a verb."},
+{"id": "d1q3", "skill": "grammar", "src": "Unit 7", "promptZh": "选择正确的感叹句开头。", "promptEn": "Choose the right start: ____ beautiful vase it is!", "type": "mc", "options": ["How a", "What", "How", "What a"], "answer": 3, "explainZh": "句型：What + a/an + 形容词 + 单数名词 + 主语 + 谓语！vase 是单数可数名词，所以用 What a。", "explainEn": "Pattern: What + a/an + adjective + singular noun + subject + verb! Vase is a singular countable noun, so use What a."},
+{"id": "d1q4", "skill": "read", "src": "Unit 7", "passage": "Amy had an old T-shirt. It was too small for her, but she did not throw it away. She cut it and made it into a bag. Now she uses the bag when she goes shopping with her mum. \"How useful it is!\" her mum said.", "promptZh": "Amy 用旧 T 恤做了什么？", "promptEn": "What did Amy make with her old T-shirt?", "type": "mc", "options": ["a bag", "a cushion", "a hat", "a skirt"], "answer": 0, "explainZh": "原文 She cut it and made it into a bag。make A into B 意思是“把 A 做成 B”。", "explainEn": "The passage says \"She cut it and made it into a bag.\" Make A into B means to make A become B."},
+{"id": "d1q5", "skill": "write", "src": "Unit 7", "promptZh": "把单词排成正确的句子：我们可以把旧盒子变成笔筒。", "promptEn": "Put the words in order: We can turn old boxes into pencil holders.", "type": "order", "tokens": ["we", "can", "turn", "old", "boxes", "into", "pencil", "holders"], "answerText": "We can turn old boxes into pencil holders.", "accept": ["we can turn old boxes into pencil holders"], "explainZh": "主语 We + 情态动词 can + 动词原形 turn，再用 turn ... into ... 结构。", "explainEn": "Subject We + can + base verb turn, then the turn ... into ... pattern."}]},
+{"id": "d2", "n": 2, "week": 1, "qs": [
+{"id": "d2q1", "skill": "listen", "src": "Unit 7 · ur", "promptZh": "听录音，你听到的是哪个词？", "promptEn": "Listen. Which word do you hear?", "type": "mc", "options": ["torn", "turn", "ten", "town"], "answer": 1, "explainZh": "ur 读 /ɜː/：嘴巴半开，舌头放平，像把“饿”拉长。torn 的 or 读 /ɔː/，嘴巴要更圆。点下面的词听对比。", "explainEn": "ur says /ɜː/: mouth half open, tongue flat. The or in torn is /ɔː/, with rounder lips. Tap the words below to compare.", "compare": ["turn", "torn"], "ttsText": "turn"},
+{"id": "d2q2", "skill": "words", "src": "Unit 7", "promptZh": "填一个词：请不要把旧报纸扔掉，我们还能再用。", "promptEn": "Fill in one word: Please don't ____ away the old newspapers. We can use them again.", "type": "fill", "accept": ["throw"], "answerText": "throw", "explainZh": "throw away 是“扔掉”。don't 后面用动词原形。", "explainEn": "Throw away means to put something in the bin. Use the base form of the verb after don't."},
+{"id": "d2q3", "skill": "grammar", "src": "Unit 7", "promptZh": "选择正确的感叹句开头。", "promptEn": "Choose the right start: ____ clever you are!", "type": "mc", "options": ["What", "How a", "How", "What a"], "answer": 2, "explainZh": "句型：How + 形容词 + 主语 + 谓语！clever 是形容词，后面没有名词，所以用 How。", "explainEn": "Pattern: How + adjective + subject + verb! Clever is an adjective with no noun after it, so use How."},
+{"id": "d2q4", "skill": "read", "src": "Unit 7", "passage": "Our class had an art project last Friday. Everyone brought something old from home. Tom brought some old CDs and made them into a big fish. Lily brought some bottle caps and made a colourful picture with them. Our teacher said, \"What wonderful ideas!\"", "promptZh": "Lily 用了什么材料？", "promptEn": "What did Lily use?", "type": "mc", "options": ["bottle caps", "old clothes", "old CDs", "paper boxes"], "answer": 0, "explainZh": "原文 Lily brought some bottle caps（瓶盖）。old CDs 是 Tom 用的，别看混了。", "explainEn": "The passage says \"Lily brought some bottle caps.\" The old CDs were Tom's, so don't mix them up."},
+{"id": "d2q5", "skill": "write", "src": "Unit 7", "promptZh": "把单词排成正确的感叹句：多么有用的包啊！", "promptEn": "Put the words in order to make an exclamation: What a useful bag it is!", "type": "order", "tokens": ["what", "a", "useful", "bag", "it", "is"], "answerText": "What a useful bag it is!", "accept": ["what a useful bag it is"], "explainZh": "What + a + 形容词 useful + 名词 bag + 主语 it + 谓语 is！注意 useful 以辅音 /j/ 开头，所以用 a 不用 an。", "explainEn": "What + a + adjective useful + noun bag + it + is! Useful starts with a /j/ sound, so it takes a, not an."}]},
+{"id": "d3", "n": 3, "week": 1, "qs": [
+{"id": "d3q1", "skill": "listen", "src": "Unit 7", "promptZh": "听录音，奶奶把旧毛衣做成了什么？", "promptEn": "Listen. What did Grandma make with the old sweater?", "type": "mc", "options": ["some gloves", "a bag", "a scarf", "a warm hat"], "answer": 3, "explainZh": "关键句 She made it into a warm hat for me。made 是 make 的过去式。", "explainEn": "The key sentence is \"She made it into a warm hat for me.\" Made is the past tense of make.", "ttsText": "Grandma had an old blue sweater. She made it into a warm hat for me. How nice!"},
+{"id": "d3q2", "skill": "words", "src": "Unit 7 · ur", "promptZh": "哪个词里 ur 的读音和其他三个不同？", "promptEn": "In which word does ur sound different from the other three?", "type": "mc", "options": ["Thursday", "your", "burn", "purple"], "answer": 1, "explainZh": "burn、Thursday、purple 里的 ur 都读 /ɜː/；your 读 /jɔː/。", "explainEn": "The ur in burn, Thursday and purple says /ɜː/; your is said /jɔː/.", "compare": ["burn", "your book"]},
+{"id": "d3q3", "skill": "grammar", "src": "Unit 7", "promptZh": "选词填空。", "promptEn": "Choose the words: What ____ flowers they are!", "type": "mc", "options": ["an beautiful", "how beautiful", "a beautiful", "beautiful"], "answer": 3, "explainZh": "flowers 是复数名词，What + 形容词 + 复数名词，不能加 a。", "explainEn": "Flowers is plural: What + adjective + plural noun, with no a."},
+{"id": "d3q4", "skill": "read", "src": "Unit 7", "passage": "Old Things Swap Day\nWhen: Saturday, 9 a.m. to 11 a.m.\nWhere: in the school hall\nBring one old thing you don't need, such as a book, a toy or a game. Swap it for something new to you!", "promptZh": "参加活动要带什么？", "promptEn": "What should you bring?", "type": "mc", "options": ["some food", "some money", "one old thing you don't need", "a new toy"], "answer": 2, "explainZh": "原文 Bring one old thing you don't need。swap 是“交换”。", "explainEn": "The notice says \"Bring one old thing you don't need.\" Swap means to exchange."},
+{"id": "d3q5", "skill": "write", "src": "Unit 7", "promptZh": "用括号里的词的正确形式填空：昨天我们用旧盒子做了机器人。", "promptEn": "Use the right form of the word: Yesterday we ____ (make) robots with old boxes.", "type": "fill", "accept": ["made"], "answerText": "made", "explainZh": "Yesterday 说明是过去，用过去式。make 是不规则动词，过去式是 made。", "explainEn": "Yesterday tells us it's in the past. Make is irregular; its past tense is made."}]},
+{"id": "d4", "n": 4, "week": 1, "qs": [
+{"id": "d4q1", "skill": "listen", "src": "Unit 7", "promptZh": "听对话，Ben 在做什么？", "promptEn": "Listen. What is Ben making?", "type": "mc", "options": ["a lamp", "a vase", "a toy", "a jar"], "answer": 0, "explainZh": "Ben 说 I'm making a lamp with an old glass jar，用旧玻璃罐做台灯。jar 是材料，不是做出来的东西。", "explainEn": "Ben says \"I'm making a lamp with an old glass jar.\" The jar is what he uses, not what he makes.", "ttsText": "What are you doing, Ben? I'm making a lamp with an old glass jar. How cool!"},
+{"id": "d4q2", "skill": "words", "src": "Unit 7", "promptZh": "根据首字母填词：纸、玻璃和塑料都可以回收利用。", "promptEn": "Complete the word: We can r____ paper, glass and plastic.", "type": "fill", "accept": ["recycle"], "answerText": "recycle", "explainZh": "recycle 是“回收再利用”（把旧东西加工成新材料）。reuse 是“重复使用”。", "explainEn": "Recycle means to turn used things into new material. Reuse means to use something again."},
+{"id": "d4q3", "skill": "grammar", "src": "Unit 7", "promptZh": "“房间很干净”变成感叹句，哪个对？", "promptEn": "Which exclamation is right for \"The room is very clean\"?", "type": "mc", "options": ["How clean the room is!", "What a clean the room is!", "How a clean room is!", "What clean the room is!"], "answer": 0, "explainZh": "clean 是形容词，主语是 the room：How + 形容词 + 主语 + 谓语！", "explainEn": "Clean is an adjective and the room is the subject: How + adjective + subject + verb!"},
+{"id": "d4q4", "skill": "read", "src": "Unit 7", "passage": "Mr Green is a cleaner at our school. Every day he collects the plastic bottles in our classrooms. Some bottles go to the recycling centre. He uses the others to make bird feeders for the school garden. Now many birds come to the garden every morning.", "promptZh": "为什么每天早上有很多鸟来花园？", "promptEn": "Why do many birds come to the garden every morning?", "type": "mc", "options": ["Children play there.", "The garden is very clean.", "There are many tall trees.", "Mr Green made bird feeders."], "answer": 3, "explainZh": "倒数第二句说 Green 先生用瓶子做了喂鸟器（bird feeder），所以鸟来了。feed 是“喂养”，Unit 3 也学过。", "explainEn": "Mr Green made bird feeders from bottles, so the birds come. Feed means to give food to; you met it in Unit 3."},
+{"id": "d4q5", "skill": "write", "src": "Unit 7", "promptZh": "把单词排成正确的句子：她把旧牛仔裤做成了一个包。", "promptEn": "Put the words in order: She made the old jeans into a bag.", "type": "order", "tokens": ["she", "made", "the", "old", "jeans", "into", "a", "bag"], "answerText": "She made the old jeans into a bag.", "accept": ["she made the old jeans into a bag"], "explainZh": "make A into B（把 A 做成 B），made 是过去式。jeans（牛仔裤）总是复数。", "explainEn": "Make A into B; made is the past tense. Jeans is always plural."}]},
+{"id": "d5", "n": 5, "week": 1, "qs": [
+{"id": "d5q1", "skill": "listen", "src": "Unit 7 · ur", "promptZh": "听句子，有几个词含有 /ɜː/ 音？", "promptEn": "Listen. How many words have the /ɜː/ sound?", "type": "mc", "options": ["1", "2", "3", "4"], "answer": 2, "explainZh": "Thursday、nurse、purple 三个词都有 /ɜː/。dress 里的 e 读 /e/。", "explainEn": "Thursday, nurse and purple all have /ɜː/. The e in dress says /e/.", "ttsText": "It's Thursday. The nurse is wearing a purple dress."},
+{"id": "d5q2", "skill": "words", "src": "Unit 7", "promptZh": "选词填空：这个旧盒子还有用，我们留着吧。", "promptEn": "Choose the word: This old box is still ____. Let's keep it.", "type": "mc", "options": ["careful", "useful", "useless", "colourful"], "answer": 1, "explainZh": "still useful（仍然有用），所以 keep it（留着）。useless 是“没用的”，意思反了。", "explainEn": "Still useful, so we keep it. Useless means the opposite."},
+{"id": "d5q3", "skill": "grammar", "src": "Unit 7", "promptZh": "选择正确的感叹句开头。", "promptEn": "Choose the right start: ____ an interesting idea!", "type": "mc", "options": ["How", "How an", "What a", "What"], "answer": 3, "explainZh": "后面已经有 an 和名词 idea，所以只用 What：What + an + 形容词 + 名词！", "explainEn": "There's already an and the noun idea, so just What: What + an + adjective + noun!"},
+{"id": "d5q4", "skill": "read", "src": "Unit 7", "passage": "Last month, Class 6B collected 300 old books. They gave the books to a school in a small village. The children there were very happy. \"What a great gift!\" they said. Now the village school has a small library.", "promptZh": "这些书送到了哪里？", "promptEn": "Where did the books go?", "type": "mc", "options": ["to the rubbish bin", "to a library in the city", "to a school in a small village", "to a bookshop"], "answer": 2, "explainZh": "原文 They gave the books to a school in a small village。最后一句的 library 是村里学校有了图书室，不是城里的图书馆。", "explainEn": "The passage says \"They gave the books to a school in a small village.\" The library in the last sentence is the village school's new one."},
+{"id": "d5q5", "skill": "write", "src": "Unit 7", "promptZh": "把句子改成感叹句，填两个词：It is a very nice gift. → What ____ ____ gift it is!", "promptEn": "Make it an exclamation. Fill in two words: It is a very nice gift. → What ____ ____ gift it is!", "type": "fill", "accept": ["a nice"], "answerText": "a nice", "explainZh": "gift 是单数可数名词，所以 What + a + nice + gift + it is！very 要去掉。", "explainEn": "Gift is a singular countable noun: What + a + nice + gift + it is! Drop very."}]},
+{"id": "d6", "n": 6, "week": 2, "qs": [
+{"id": "d6q1", "skill": "listen", "src": "Unit 3 · 年份 Years", "promptZh": "听录音，袁隆平是哪一年出生的？", "promptEn": "Listen. When was Yuan Longping born?", "type": "mc", "options": ["1913", "1930", "1903", "1933"], "answer": 1, "explainZh": "nineteen thirty = 1930。注意 thirty（30）和 thirteen（13）的区别：thirteen 重音在后面 -teen。", "explainEn": "Nineteen thirty is 1930. Thirty (30) and thirteen (13) differ: thirteen is stressed on -teen.", "compare": ["thirty", "thirteen"], "ttsText": "Yuan Longping was born in nineteen thirty."},
+{"id": "d6q2", "skill": "words", "src": "Unit 3", "promptZh": "选词填空：他长大后学习了农业。", "promptEn": "Choose the word: When he grew up, he studied ____.", "type": "mc", "options": ["farming", "farmer", "farm", "farms"], "answer": 0, "explainZh": "studied 后面接学科、领域。farming 是“农业、种地”；farmer 是“农民”。", "explainEn": "After studied comes a subject. Farming is the subject; a farmer is a person."},
+{"id": "d6q3", "skill": "grammar", "src": "Unit 3 · 过去式", "promptZh": "选择正确的动词形式。", "promptEn": "Choose the right verb: Yuan Longping ____ to work on hybrid rice in 1964.", "type": "mc", "options": ["beginning", "begin", "began", "begins"], "answer": 2, "explainZh": "in 1964 是过去的时间，用过去式。begin 是不规则动词，过去式是 began。", "explainEn": "In 1964 is in the past, so use the past tense. Begin is irregular: began."},
+{"id": "d6q4", "skill": "read", "src": "Unit 3", "passage": "Tu Youyou is a Chinese scientist. She was born in 1930 in Ningbo. She worked hard for many years and found a new medicine. The medicine saved millions of people. In 2015, she won the Nobel Prize.", "promptZh": "屠呦呦发现了什么？", "promptEn": "What did Tu Youyou find?", "type": "mc", "options": ["radium", "a new medicine", "hybrid rice", "a new planet"], "answer": 1, "explainZh": "原文 found a new medicine（发现了一种新药）。hybrid rice 是袁隆平，radium 是居里夫人。", "explainEn": "She \"found a new medicine\". Hybrid rice was Yuan Longping's work and radium was Marie Curie's."},
+{"id": "d6q5", "skill": "write", "src": "Unit 3", "promptZh": "把单词排成正确的句子：他从不放弃。", "promptEn": "Put the words in order: He never gave up.", "type": "order", "tokens": ["he", "never", "gave", "up"], "answerText": "He never gave up.", "accept": ["he never gave up"], "explainZh": "never 放在实义动词前面；give up 的过去式是 gave up。", "explainEn": "Never goes before the main verb; the past of give up is gave up."}]},
+{"id": "d7", "n": 7, "week": 2, "qs": [
+{"id": "d7q1", "skill": "listen", "src": "th /θ/", "promptZh": "听录音，你听到的是哪个词？", "promptEn": "Listen. Which word do you hear?", "type": "mc", "options": ["thought", "sort", "fought", "taught"], "answer": 0, "explainZh": "th 读 /θ/：舌尖轻放在上下牙齿之间，往外吹气。taught 开头是 /t/，sort 开头是 /s/。这是你试读时要练的音。", "explainEn": "th says /θ/: tongue tip lightly between the teeth, blow air out. Taught starts with /t/ and sort with /s/. This is one of your practice sounds.", "compare": ["thought", "taught", "sort"], "ttsText": "thought"},
+{"id": "d7q2", "skill": "words", "src": "Great people", "promptZh": "填一个词：南丁格尔日夜照顾生病的士兵。", "promptEn": "Fill in one word: Florence Nightingale looked ____ sick soldiers day and night.", "type": "fill", "accept": ["after"], "answerText": "after", "explainZh": "look after 是“照顾”。looked 是过去式。", "explainEn": "Look after means to take care of. Looked is the past tense."},
+{"id": "d7q3", "skill": "grammar", "src": "Great people", "promptZh": "选择正确的动词形式。", "promptEn": "Choose the right verb: When Beethoven grew old, he couldn't ____ anything.", "type": "mc", "options": ["hears", "heard", "hearing", "hear"], "answer": 3, "explainZh": "couldn't（can't 的过去式）后面接动词原形 hear。", "explainEn": "Couldn't is followed by the base form, hear."},
+{"id": "d7q4", "skill": "read", "src": "Great people", "passage": "Li Bai was a famous poet. He lived in the Tang Dynasty. He loved travelling and wrote many poems about the moon, mountains and rivers. People call him the \"poet immortal\".", "promptZh": "下面哪句话是对的？", "promptEn": "Which sentence is true?", "type": "mc", "options": ["Li Bai was a scientist.", "Li Bai wrote poems about the moon.", "Li Bai didn't like travelling.", "Li Bai lived in the Ming Dynasty."], "answer": 1, "explainZh": "原文 wrote many poems about the moon。他生活在唐朝，是诗人，也喜欢旅行。", "explainEn": "He \"wrote many poems about the moon\". He lived in the Tang Dynasty, was a poet and loved travelling."},
+{"id": "d7q5", "skill": "write", "src": "年份 Years", "promptZh": "用英语写出年份：1973 = nineteen ____", "promptEn": "Write the year in words: 1973 = nineteen ____", "type": "fill", "accept": ["seventy-three", "seventy three"], "answerText": "seventy-three", "explainZh": "年份两位两位地读：19 | 73 → nineteen seventy-three。", "explainEn": "Read years in pairs of digits: 19 | 73 → nineteen seventy-three."}]},
+{"id": "d8", "n": 8, "week": 2, "qs": [
+{"id": "d8q1", "skill": "listen", "src": "Unit 8 预习 Preview", "promptZh": "听录音，二十年前人们做什么？", "promptEn": "Listen. What did people do twenty years ago?", "type": "mc", "options": ["made video calls", "sent messages", "sent emails", "wrote letters"], "answer": 3, "explainZh": "Twenty years ago, people wrote letters。Now 后面说的是现在的情况。", "explainEn": "\"Twenty years ago, people wrote letters.\" The part after now is about today.", "ttsText": "Twenty years ago, people wrote letters. Now they send messages on their phones."},
+{"id": "d8q2", "skill": "words", "src": "Unit 8 预习 Preview", "promptZh": "选词填空：现在很多人坐____上班。它很快，在地下行驶。", "promptEn": "Choose the word: Many people go to work by ____ now. It's fast and it runs under the ground.", "type": "mc", "options": ["metro", "boat", "bike", "plane"], "answer": 0, "explainZh": "runs under the ground（在地下行驶）说明是 metro（地铁）。by + 交通工具，中间不加 the。", "explainEn": "Runs under the ground tells you it's the metro. By + transport, with no the."},
+{"id": "d8q3", "skill": "grammar", "src": "Unit 8 预习 Preview", "promptZh": "选择正确的动词形式。", "promptEn": "Choose the right verb: Fifty years ago, there ____ only small houses here. Now there are tall buildings.", "type": "mc", "options": ["is", "was", "were", "are"], "answer": 2, "explainZh": "Fifty years ago 是过去，houses 是复数，所以 there were。", "explainEn": "Fifty years ago is the past and houses is plural, so there were."},
+{"id": "d8q4", "skill": "read", "src": "Unit 8 预习 Preview", "passage": "Then: Grandma washed clothes by hand. It took a long time.\nNow: Mum uses a washing machine. It's quick and easy.\nThen: Grandpa listened to the radio for the news.\nNow: We read the news on our phones.", "promptZh": "爷爷以前从哪里听新闻？", "promptEn": "How did Grandpa get the news?", "type": "mc", "options": ["from the radio", "on his phone", "from the TV", "from Mum"], "answer": 0, "explainZh": "原文 Grandpa listened to the radio for the news。Then 指过去，Now 指现在。", "explainEn": "\"Grandpa listened to the radio for the news.\" Then is the past; now is today."},
+{"id": "d8q5", "skill": "write", "src": "Unit 8 预习 Preview", "promptZh": "把单词排成正确的句子：五年前，我不会游泳。", "promptEn": "Put the words in order: Five years ago, I could not swim.", "type": "order", "tokens": ["five", "years", "ago", "I", "could", "not", "swim"], "answerText": "Five years ago, I could not swim.", "accept": ["five years ago i could not swim", "i could not swim five years ago"], "explainZh": "时间状语 five years ago 可以放句首（后面加逗号），也可以放句末。could not = couldn't。", "explainEn": "Five years ago can go first (with a comma) or last. Could not = couldn't."}]},
+{"id": "d9", "n": 9, "week": 2, "qs": [
+{"id": "d9q1", "skill": "listen", "src": "Unit 3", "promptZh": "听录音，说话人的梦想是什么？", "promptEn": "Listen. What is the speaker's dream?", "type": "mc", "options": ["to be a farmer", "to be a doctor", "to be a scientist", "to be a teacher"], "answer": 2, "explainZh": "My dream is to be a scientist。farmers 是她想帮助的人，不是她的梦想。", "explainEn": "\"My dream is to be a scientist.\" Farmers are the people she wants to help.", "ttsText": "My dream is to be a scientist. I want to help farmers grow more rice."},
+{"id": "d9q2", "skill": "words", "src": "Unit 3", "promptZh": "选词填空：杂交水稻养活了全世界的人。", "promptEn": "Choose the word: Hybrid rice ____ people all over the world.", "type": "mc", "options": ["grows", "makes", "eats", "feeds"], "answer": 3, "explainZh": "feed 是“养活、喂养”。主语 hybrid rice 是第三人称单数，所以加 -s。", "explainEn": "Feed means to give food to. Hybrid rice is third person singular, so add -s."},
+{"id": "d9q3", "skill": "grammar", "src": "Unit 7 + Unit 3", "promptZh": "选择正确的感叹句开头。", "promptEn": "Choose the right start: ____ hard he worked!", "type": "mc", "options": ["How a", "How", "What a", "What"], "answer": 1, "explainZh": "hard 在这里修饰动词 worked（工作得努力），后面没有名词，所以用 How。", "explainEn": "Hard describes worked and there's no noun after it, so use How."},
+{"id": "d9q4", "skill": "read", "src": "Unit 7", "passage": "Every Saturday, Mr Li fixes old bikes in his small shop. People don't want these bikes any more, but Mr Li makes them work again. Then he gives them to students who live far from school. \"Old bikes, new life,\" he says with a smile.", "promptZh": "谁会拿到这些自行车？", "promptEn": "Who gets the bikes?", "type": "mc", "options": ["people who sell bikes", "bike shops", "Mr Li's friends", "students who live far from school"], "answer": 3, "explainZh": "原文 he gives them to students who live far from school（住得离学校远的学生）。", "explainEn": "\"He gives them to students who live far from school.\""},
+{"id": "d9q5", "skill": "write", "src": "Unit 3 · 过去式", "promptZh": "用括号里的词的正确形式填空：袁隆平总是待在田里。", "promptEn": "Use the right form of the word: Yuan Longping always ____ (stay) in the fields.", "type": "fill", "accept": ["stayed"], "answerText": "stayed", "explainZh": "讲的是过去的人，用过去式。stay 的 y 前面是元音字母 a，直接加 -ed；对比 study → studied（辅音 + y，变 y 为 i）。", "explainEn": "He is a person from the past, so use the past tense. Stay has a vowel before y, so just add -ed; compare study → studied."}]},
+{"id": "d10", "n": 10, "week": 2, "qs": [
+{"id": "d10q1", "skill": "listen", "src": "Unit 7", "promptZh": "听录音，机器人是用什么做的？", "promptEn": "Listen. What did they use to make the robot?", "type": "mc", "options": ["old books", "old bottles", "old cans", "old boxes"], "answer": 2, "explainZh": "You made a robot with old cans（旧罐子）。", "explainEn": "\"You made a robot with old cans.\"", "ttsText": "What a wonderful art project! You made a robot with old cans."},
+{"id": "d10q2", "skill": "words", "src": "年份 Years", "promptZh": "选词填空：她出生于 2008 年。", "promptEn": "Choose the word: She was born ____ 2008.", "type": "mc", "options": ["at", "in", "for", "on"], "answer": 1, "explainZh": "年份、月份前用 in；具体某一天前用 on，比如 on 12 May。2008 读作 two thousand and eight。", "explainEn": "Use in before a year or month, on before a date (on 12 May). 2008 is two thousand and eight."},
+{"id": "d10q3", "skill": "grammar", "src": "Unit 7", "promptZh": "选择正确的动词形式。", "promptEn": "Choose the right verb: Look! The children ____ flower pots with old bottles.", "type": "mc", "options": ["are making", "will make", "make", "made"], "answer": 0, "explainZh": "Look! 表示“现在正在发生”，用现在进行时 are making。", "explainEn": "Look! shows it's happening now, so use the present continuous: are making."},
+{"id": "d10q4", "skill": "read", "src": "Unit 8 预习 Preview", "passage": "Dear Jack,\nLast week I visited my grandparents' village. Fifty years ago, there was no road to the village. Now there is a wide road and a new bus stop. Grandpa says, \"What a big change!\"\nYours,\nBen", "promptZh": "村子里现在新有了什么？", "promptEn": "What is new in the village?", "type": "mc", "options": ["a school", "a road and a bus stop", "a river", "a farm"], "answer": 1, "explainZh": "原文 Now there is a wide road and a new bus stop。Fifty years ago 说的是以前没有路。", "explainEn": "\"Now there is a wide road and a new bus stop.\" Fifty years ago there was no road."},
+{"id": "d10q5", "skill": "write", "src": "Unit 3 + Unit 7", "promptZh": "把单词排成正确的感叹句：他是一位多么伟大的科学家啊！", "promptEn": "Put the words in order: What a great scientist he was!", "type": "order", "tokens": ["what", "a", "great", "scientist", "he", "was"], "answerText": "What a great scientist he was!", "accept": ["what a great scientist he was"], "explainZh": "What + a + 形容词 great + 名词 scientist + 主语 he + 谓语 was！讲过去的人用 was。", "explainEn": "What + a + great + scientist + he + was! Use was for someone in the past."}]}
+],
+"weeks": {"1": ["第 1 周：Unit 7 旧物新生", "Week 1: Unit 7 Old things, new life"], "2": ["第 2 周：复习伟人和过去式，预习 Unit 8", "Week 2: Great people and the past tense, plus a look at Unit 8"]},
+"skills": {"listen": ["听力", "Listening", "🎧"], "words": ["词汇", "Words", "🔤"], "grammar": ["语法", "Grammar", "🧩"], "read": ["阅读", "Reading", "📖"], "write": ["写句子", "Writing", "✏️"]}};
 
 </script>
 <script>
@@ -679,6 +859,66 @@ var WORDS = [
     return [mx(M) + '*' + m, '(' + w + '+' + fr(F(a, b)) + ')*' + m, w + '*' + m + '+' + fr(F(a, b)) + '*' + m, (w * m) + '+' + (a * m / b), S(w * m + a * m / b)];
   };
 
+
+  /* ---------- hints (one per template), Chinese then English ---------- */
+  var HINTS = {
+    w25: ['找“好朋友”：25×4=100，125×8=1000。把大数拆出一个 4 或 8。', 'Look for partners: 25×4=100, 125×8=1000. Split a 4 or an 8 out of the big number.'],
+    w99: ['单独的那个数可以看成“它×1”，99 个加 1 个正好 100 个。', 'The lone number is "that number × 1": 99 lots plus 1 lot make 100 lots.'],
+    wNear100: ['把 101、102、99、98 拆成 100 加几或减几，再用分配律。', 'Split 101, 102, 99 or 98 into 100 plus or minus a little, then use the distributive law.'],
+    wSubSum: ['连减两个数，等于减去它们的和。后面两个数加起来是整百吗？', 'Taking away two numbers = taking away their sum. Do the last two make a round hundred?'],
+    wDivProd: ['连除两个数，等于除以它们的积。后面两个数乘起来是整十、整百吗？', 'Dividing twice = dividing by their product. Do the last two multiply to a round number?'],
+    wCommon: ['两个乘积里有一个相同的数，把它提出来，另外两个数先算。', 'Both products share a number. Take it out and work out the other two first.'],
+    wAddNear: ['把 299 看成 300−1，把 198 看成 200−2，多加了要减回来。', 'Think of 299 as 300−1 and 198 as 200−2. If you add too much, take it back.'],
+    wPairs: ['先找加起来正好是 1000 的两个数。', 'First find two numbers that add up to exactly 1000.'],
+    dQuarter: ['0.25×4=1，2.5×4=10。把大的那个数拆出一个 4。', '0.25×4=1 and 2.5×4=10. Split a 4 out of the bigger number.'],
+    dEighth: ['1.25×8=10，0.125×8=1。把大的那个数拆出一个 8。', '1.25×8=10 and 0.125×8=1. Split an 8 out of the bigger number.'],
+    dNear10: ['9.9=10−0.1，10.1=10+0.1，再用分配律。', '9.9=10−0.1 and 10.1=10+0.1. Then use the distributive law.'],
+    dCommon: ['两个乘积里有一个相同的数；另外两个数加起来正好是 10。', 'Both products share a number, and the other two add up to 10.'],
+    dSubSum: ['后面两个小数加起来正好是 10。', 'The last two decimals add up to exactly 10.'],
+    d99: ['单独的那个数是“它×1”，99 个加 1 个是 100 个。', 'The lone number is "that number × 1": 99 lots plus 1 lot = 100 lots.'],
+    dDivProd: ['连除等于除以积：0.25×4=1，1.25×8=10，2.5×4=10。', 'Dividing twice = dividing by the product: 0.25×4=1, 1.25×8=10, 2.5×4=10.'],
+    dPairs: ['找加起来是 10 的两对小数。', 'Find two pairs of decimals that each add up to 10.'],
+    fPairs: ['把分母相同的分数放在一起，它们能凑成 1。', 'Put the fractions with the same denominator together. They make 1.'],
+    fSubPair: ['连减两个分数，等于减去它们的和。它们加起来是不是 1？', 'Taking away two fractions = taking away their sum. Do they add up to 1?'],
+    fTriple: ['哪两个分数分母相同、加起来正好是 1？先把它们加起来。', 'Which two share a denominator and make exactly 1? Add those first.'],
+    fBracket: ['去括号：括号前面是减号，括号里的加号变减号、减号变加号。', 'Removing brackets after a minus sign: + inside becomes −, and − becomes +.'],
+    fBracketPlus: ['括号前面是加号，括号可以直接去掉，再找能凑成 1 的两个分数。', 'After a plus sign you can just drop the brackets. Then find two fractions that make 1.'],
+    fMixedAdd: ['带分数分成整数和分数两部分，找分数部分能凑成 1 的两个。', 'Split mixed numbers into whole parts and fraction parts. Find two fraction parts that make 1.'],
+    fMixedSub: ['后面两个带分数加起来正好是整数，先把它们加起来。', 'The last two mixed numbers add up to a whole number. Add them first.'],
+    fMixed4: ['分母相同的两个带分数分成一组，每组都能凑成整数。', 'Group the mixed numbers with the same denominator. Each group makes a whole number.'],
+    mCancelInt: ['先让分数和能约分的那个整数相乘。', 'First multiply the fraction by the whole number it cancels with.'],
+    mRecip: ['找互为倒数的两个数，它们相乘等于 1。', 'Find the two reciprocals. Multiplied together they make 1.'],
+    mDec: ['小数“好朋友”：0.25×4=1，1.25×8=10，12.5×8=100，2.5×4=10，0.125×8=1。', 'Decimal partners: 0.25×4=1, 1.25×8=10, 12.5×8=100, 2.5×4=10, 0.125×8=1.'],
+    mCross: ['先把两个分数相乘，它们能约成一个很简单的分数。', 'Multiply the two fractions first. They cancel down to a very simple fraction.'],
+    mScale: ['用结合律：先算整数乘第一个分数，能约成整数。', 'Associative law: multiply the whole number by the first fraction first. It cancels to a whole number.'],
+    mChain: ['前一个分数的分母和后一个分数的分子相同，可以约掉。', 'Each denominator matches the next numerator, so they cancel.'],
+    mPairs: ['给每个分数找一个能约分的整数，两两配对。', 'Pair each fraction with the whole number it cancels with.'],
+    pBracket: ['乘法分配律：括号外的数分别乘括号里的每个数。', 'Distributive law: multiply the number outside by each number inside.'],
+    pBracket3: ['乘法分配律：括号外的数分别乘括号里的三个数，每个都能约成整数。', 'Distributive law: multiply the number outside by all three; each becomes a whole number.'],
+    pCommon: ['两个乘积有一个相同的分数，把它提出来，另外两个分数加起来是 1。', 'Both products share a fraction. Take it out; the other two add up to 1.'],
+    pCommonMinus: ['两个乘积有一个相同的分数，把它提出来，另外两个先相减。', 'Both products share a fraction. Take it out and subtract the other two first.'],
+    p99: ['单独的那个分数可以看成“它×1”。', 'The lone fraction is "that fraction × 1".'],
+    pXY: ['把相同的分数提出来，括号里能算出一个整数。', 'Take out the common fraction; the bracket gives a whole number.'],
+    pThree: ['三个乘积有同一个分数，一起提出来。', 'All three products share the same fraction. Take it out once.'],
+    pPlusOne: ['把整数拆成“分母+1”或“分母−1”，再用分配律。', 'Split the whole number into "denominator + 1" or "denominator − 1", then distribute.'],
+    pHiddenDec: ['小数和分数其实相等（比如 0.6=3/5），先把它们写成一样的。', 'The decimal equals a fraction (like 0.6 = 3/5). Write them the same way first.'],
+    vRecip: ['除以一个分数，等于乘它的倒数。变成乘法后，找相同的因数。', 'Dividing by a fraction = multiplying by its reciprocal. Then look for the common factor.'],
+    vRecipMinus: ['先把除法变成乘倒数，再用分配律提出相同的分数。', 'Change the division to multiplying by the reciprocal, then take out the common fraction.'],
+    vInt: ['除以一个整数 k，就是乘 1/k。变完后找相同的因数。', 'Dividing by k means multiplying by 1/k. Then look for the common factor.'],
+    vUnit: ['除以 1/L，就是乘 L。再用分配律。', 'Dividing by 1/L means multiplying by L. Then use the distributive law.'],
+    vUnitPlus: ['除以 1/k 就是乘 k，再把相同的分数提出来。', 'Dividing by 1/k means multiplying by k. Then take out the common fraction.'],
+    vChain: ['连除两个数，等于除以它们的积。', 'Dividing twice = dividing by their product.'],
+    vCancel: ['全部变成乘法，再找互为倒数的两个数。', 'Change it all to multiplication, then find the two reciprocals.'],
+    cGeo: ['想一想：1 减去最后一个分数，是不是就是答案？', 'Think: is the answer just 1 minus the last fraction?'],
+    cTele: ['1/6 = 1/2 − 1/3，1/12 = 1/3 − 1/4……拆开后中间的都能抵消。', '1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4 … split them and the middle ones cancel.'],
+    cProdMinus: ['先算出每个括号，再约分，中间的数都能约掉。', 'Work out each bracket, then cancel. Most of the numbers disappear.'],
+    cProdPlus: ['先算出每个括号，前一个的分子和后一个的分母能约掉。', 'Work out each bracket. Each numerator cancels with the next denominator.'],
+    cBig: ['把大数拆成“分母 + 1”，再用分配律。', 'Split the big number into "denominator + 1", then distribute.'],
+    cTrap: ['小心陷阱！乘除要从左往右按顺序算。', 'Careful, it\'s a trap! Do × and ÷ from left to right.'],
+    cTrapDiv: ['小心陷阱！除法不能像乘法那样拆开分配，先算括号里。', 'Careful, it\'s a trap! Division can\'t be split like that. Do the bracket first.'],
+    cMixedMult: ['把带分数拆成“整数 + 分数”，再用分配律。', 'Split the mixed number into "whole + fraction", then distribute.']
+  };
+
   var PARTS = {
     1: { zh: '整数简便运算', en: 'Whole-number shortcuts', t: ['w25', 'w99', 'wNear100', 'wSubSum', 'wDivProd', 'wCommon', 'wAddNear', 'wPairs'] },
     2: { zh: '小数简便运算', en: 'Decimal shortcuts', t: ['dQuarter', 'dEighth', 'dNear10', 'dCommon', 'dSubSum', 'd99', 'dDivProd', 'dPairs'] },
@@ -747,7 +987,7 @@ var WORDS = [
   function parseFr(s) { var p = s.split('/'); return F(+p[0], +p[1]); }
 
   var api = { Fr: Fr, F: F, evaluate: evaluate, render: render, tokenize: tokenize, makeProblem: makeProblem, makeSet: makeSet,
-    checkAnswer: checkAnswer, PARTS: PARTS, templates: T, gcd: gcd, fr: fr, mx: mx, dec: dec,
+    checkAnswer: checkAnswer, PARTS: PARTS, HINTS: HINTS, templates: T, gcd: gcd, fr: fr, mx: mx, dec: dec,
     _setRandom: function (f) { rnd = f; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MathGen = api;
 })(this);
@@ -757,7 +997,7 @@ var WORDS = [
 /* ===== 每日学习 Daily Study — app ===== */
 (function () {
   'use strict';
-  var VERSION = '1.0';
+  var VERSION = '1.1';
   var KEY = 'ds_v1';
   var M = window.MathGen;
   var app = document.getElementById('app');
@@ -776,18 +1016,57 @@ var WORDS = [
   function dateEn(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return WD_EN[d.getDay()] + ' ' + (+p[2]) + ' ' + MON_EN[+p[1] - 1]; }
   function isWeekend() { var d = new Date().getDay(); return d === 0 || d === 6; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function plain(q) {   // expression language -> plain text for sharing
     return q.replace(/\{(\d+) (\d+)\/(\d+)\}/g, '$1又$2/$3').replace(/\{(\d+)\/(\d+)\}/g, '$1/$2').replace(/\*/g, '×').replace(/:/g, '÷').replace(/-/g, '−');
   }
   function ansPlain(p) { return plain(p.steps[p.steps.length - 1]); }
+  function norm(s) { return String(s).toLowerCase().replace(/[’']/g, "'").replace(/-/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim(); }
   var standalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+  /* ---------- fun bits ---------- */
+  var PRAISE = [
+    ['太棒了！', 'Brilliant!'], ['答对了，简便方法用得好！', 'Right, and a smart shortcut!'], ['又快又准！', 'Quick and accurate!'],
+    ['漂亮！', 'Beautiful!'], ['你越来越熟练了！', 'You are getting really good at this!'], ['计算小达人上线！', 'Calculation pro, coming through!'],
+    ['对啦！继续保持！', 'Correct! Keep it going!'], ['就是这样！', 'That is the way!'], ['完美！', 'Perfect!'], ['厉害！', 'Impressive!']
+  ];
+  var EN_PRAISE = [
+    ['答对了！', 'Correct!'], ['干得好！', 'Great job!'], ['太棒了！', 'Brilliant!'], ['做得好！', 'Well done!'],
+    ['完全正确！', 'Exactly right!'], ['你的英语越来越好了！', 'Your English is getting better and better!']
+  ];
+  var FACTS = [
+    ['1/2 + 1/4 + 1/8 + 1/16 + … 一直加下去，会越来越接近 1，但永远不会超过 1。', 'Keep adding 1/2 + 1/4 + 1/8 + 1/16 + … and you get closer and closer to 1, but never go past it.'],
+    ['111111111 × 111111111 = 12345678987654321，数字先变大再变小，像一座山。', '111111111 × 111111111 = 12345678987654321. The digits go up and then down, like a mountain.'],
+    ['一个数乘它的倒数，结果永远是 1，比如 3/7 × 7/3 = 1。', 'A number times its reciprocal always gives 1, like 3/7 × 7/3 = 1.'],
+    ['0 没有倒数，因为没有任何数乘 0 能得到 1。', '0 has no reciprocal, because nothing times 0 makes 1.'],
+    ['古埃及人写分数时，几乎只用分子是 1 的分数，比如把 3/4 写成 1/2 + 1/4。', 'Ancient Egyptians wrote fractions almost only with 1 on top, so 3/4 became 1/2 + 1/4.'],
+    ['1 + 2 + 3 + … + 100 = 5050。传说数学家高斯小时候把 1 和 100、2 和 99 配成对，很快就算出来了。', '1 + 2 + 3 + … + 100 = 5050. The story goes that young Gauss paired 1 with 100, 2 with 99, and so on, and got it fast.'],
+    ['12345679 × 9 = 111111111，注意 12345679 里没有 8！', '12345679 × 9 = 111111111. Notice there is no 8 in 12345679!'],
+    ['1/3 写成小数是 0.333…，3 会一直写下去，永远写不完。', '1/3 as a decimal is 0.333…, and the 3s go on for ever.'],
+    ['一个数除以 0.5，等于把它乘 2。', 'Dividing a number by 0.5 is the same as multiplying it by 2.'],
+    ['37 × 3 = 111，37 × 6 = 222，37 × 9 = 333……一直到 37 × 27 = 999。', '37 × 3 = 111, 37 × 6 = 222, 37 × 9 = 333 … all the way to 37 × 27 = 999.'],
+    ['中国古代的《九章算术》里就有分数加减乘除的方法，距今大约两千年。', 'The ancient Chinese book Nine Chapters on the Mathematical Art already explained fraction arithmetic about 2,000 years ago.'],
+    ['1/7 = 0.142857142857…，“142857”会一直重复下去。', '1/7 = 0.142857142857…, and "142857" repeats for ever.'],
+    ['9 的倍数，各位数字加起来还是 9 的倍数，比如 9 × 37 = 333，3+3+3 = 9。', 'In a multiple of 9, the digits add up to a multiple of 9 too: 9 × 37 = 333, and 3+3+3 = 9.'],
+    ['25 × 4 = 100，125 × 8 = 1000，记住这两对“好朋友”，计算能快很多。', '25 × 4 = 100 and 125 × 8 = 1000. Remember these two pairs and you will calculate much faster.']
+  ];
+  var LEVELS = [
+    [0, '学习新手', 'Beginner', '🌱'], [50, '小小学徒', 'Apprentice', '🌿'], [150, '简算能手', 'Shortcut whiz', '🌳'],
+    [300, '学习之星', 'Study star', '⭐'], [500, '学霸', 'Top learner', '🏅'], [800, '学习达人', 'Expert', '🚀'], [1200, '传奇大师', 'Legend', '👑']
+  ];
+  function levelOf(stars) {
+    var i = 0; while (i + 1 < LEVELS.length && stars >= LEVELS[i + 1][0]) i++;
+    return { cur: LEVELS[i], next: LEVELS[i + 1] || null };
+  }
 
   /* ---------- storage ---------- */
   var S = load();
   function fill(s) {
     s.v = 1;
-    s.settings = Object.assign({ mathParts: [1, 2, 3, 4, 5, 6], mathCount: 10, wordCount: 10, units: ['great', 'u3'], accent: 'en-GB' }, s.settings || {});
+    s.settings = Object.assign({ mathParts: [1, 2, 3, 4, 5, 6], mathCount: 8, wordCount: 10, units: ['great', 'u3'], accent: 'en-GB' }, s.settings || {});
+    if (!s.sv) { if (s.settings.mathCount === 10) s.settings.mathCount = 8; s.sv = 2; }   // v1.1: 8 maths problems a day
     s.days = s.days || {}; s.wrong = s.wrong || []; s.words = s.words || {};
+    s.stars = s.stars || 0; s.five = s.five || { done: {} }; s.engWrong = s.engWrong || [];
     return s;
   }
   function load() {
@@ -802,30 +1081,46 @@ var WORDS = [
   // Older days keep only their scores, so storage and backups stay small.
   function stats(sess, kind) {
     if (!sess) return null;
-    if (sess.c) return { done: sess.done, n: sess.n, good: sess.good, cnt: sess.cnt };
+    if (sess.c) return { done: sess.done, n: sess.n, good: sess.good, cnt: sess.cnt, set: sess.set };
     var good = sess.res.filter(function (r) { return r && (kind === 'math' ? r.first : r.ok); }).length;
-    return { done: sess.done, n: sess.list.length, good: good, cnt: sess.res.filter(Boolean).length };
+    return { done: sess.done, n: sess.list.length, good: good, cnt: sess.res.filter(Boolean).length, set: sess.set };
   }
+  function kindOf(sk) { return sk.indexOf('math') === 0 ? 'math' : 'other'; }
   function compactOld() {
     var t = today();
     Object.keys(S.days).forEach(function (k) {
       if (k >= t) return;
       var d = S.days[k];
-      ['math', 'mathX', 'words', 'wordsX'].forEach(function (sk) {
-        if (d[sk] && !d[sk].c) { var st = stats(d[sk], sk.indexOf('math') === 0 ? 'math' : 'words'); d[sk] = { c: 1, done: st.done, n: st.n, good: st.good, cnt: st.cnt }; }
+      ['math', 'mathX', 'words', 'wordsX', 'eng'].forEach(function (sk) {
+        if (d[sk] && !d[sk].c) { var st = stats(d[sk], kindOf(sk)); d[sk] = { c: 1, done: st.done, n: st.n, good: st.good, cnt: st.cnt, set: st.set || null }; }
       });
     });
   }
   compactOld();
+  (function () {   // a day started in v1.0 and not yet finished follows the v1.1 rules
+    var d = S.days[today()];
+    if (d && !d.v && !(d.math && d.math.done && d.words && d.words.done)) { d.v = 2; d.stars = d.stars || 0; }
+  })();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
-  function day(k) { k = k || today(); if (!S.days[k]) S.days[k] = {}; return S.days[k]; }
+  function day(k) { k = k || today(); if (!S.days[k]) S.days[k] = { v: 2, stars: 0 }; return S.days[k]; }
+  function addStars(n) { if (!n) return; S.stars += n; var d = day(); d.stars = (d.stars || 0) + n; }
 
-  /* ---------- toast ---------- */
+  /* ---------- toast & confetti ---------- */
   var toastTimer;
   function toast(zh, en) {
     var t = document.querySelector('.toast'); if (t) t.remove();
     t = document.createElement('div'); t.className = 'toast'; t.innerHTML = bi(zh, en); document.body.appendChild(t);
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.remove(); }, 2200);
+  }
+  function confetti() {
+    var box = document.createElement('div'); box.className = 'confetti';
+    var bits = ['⭐', '🎉', '✨', '🌟', '🎊'];
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement('span'); s.textContent = pick(bits);
+      s.style.left = (Math.random() * 100) + '%'; s.style.animationDelay = (Math.random() * 0.6) + 's'; s.style.fontSize = (18 + Math.random() * 18) + 'px';
+      box.appendChild(s);
+    }
+    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
   }
 
   /* ---------- speech (built into the iPad, works offline) ---------- */
@@ -837,11 +1132,11 @@ var WORDS = [
         vs.find(function (v) { return v.lang === acc; }) || vs.find(function (v) { return /^en/.test(v.lang); }) || null;
     } catch (e) { return null; }
   }
-  function speak(text) {
-    if (!canSpeak) return;
+  function speak(text, rate) {
+    if (!canSpeak || !text) return;
     try {
       speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text); u.lang = S.settings.accent; u.rate = 0.82;
+      var u = new SpeechSynthesisUtterance(text); u.lang = S.settings.accent; u.rate = rate || 0.82;
       var v = pickVoice(); if (v) u.voice = v;
       speechSynthesis.speak(u);
     } catch (e) { }
@@ -852,7 +1147,7 @@ var WORDS = [
   var view = { name: 'home' };
   function go(name, arg) { view = { name: name, arg: arg }; render(); window.scrollTo(0, 0); }
   function render() {
-    var fn = { home: renderHome, math: renderMath, words: renderWords, summary: renderSummary, settings: renderSettings }[view.name] || renderHome;
+    var fn = { home: renderHome, math: renderMath, words: renderWords, five: renderFive, summary: renderSummary, settings: renderSettings }[view.name] || renderHome;
     fn(view.arg);
   }
   function backBar(titleZh, titleEn, countHTML) {
@@ -862,29 +1157,37 @@ var WORDS = [
   /* ---------- tasks ---------- */
   var TASKS = {
     math: { req: true, icon: '🔢', zh: '数学：简便运算', en: 'Maths: shortcut calculation' },
-    words: { req: true, icon: '🔤', zh: '英语：背单词', en: 'English: words' },
-    mathX: { req: false, icon: '⭐', zh: '数学挑战 3 题', en: 'Maths challenge (3 problems)' },
-    wordsX: { req: false, icon: '🎧', zh: '英语加练', en: 'Extra English words' }
+    eng: { req: true, icon: '🎧', zh: '英语：每日五题', en: 'English: Five a Day' },
+    words: { req: false, icon: '🎮', zh: '单词闯关', en: 'Word challenge' },
+    mathX: { req: false, icon: '🏆', zh: '数学挑战 3 题', en: 'Maths challenge (3 problems)' }
   };
+  var FQ = {}, FDAY = {};
+  FIVE.days.forEach(function (d) { FDAY[d.id] = d; d.qs.forEach(function (q, i) { q.day = d.id; q.n = i + 1; FQ[q.id] = q; }); });
+  function nextFiveSet() { for (var i = 0; i < FIVE.days.length; i++) if (!S.five.done[FIVE.days[i].id]) return FIVE.days[i]; return null; }
+
   function sessionStatus(k, sess) {
-    if (!sess) return bi('还没开始', 'Not started');
-    var n = sess.list.length;
-    if (sess.done) {
-      var good = sess.res.filter(function (r) { return r.ok && r.first; }).length;
-      if (k === 'math' || k === 'mathX') return bi('完成 ✓ 第一次就对 ' + good + ' / ' + n + ' 题', 'Done ✓ ' + good + ' of ' + n + ' right first time');
-      var right = sess.res.filter(function (r) { return r.ok; }).length;
-      return bi('完成 ✓ 对了 ' + right + ' / ' + n + ' 个', 'Done ✓ ' + right + ' of ' + n + ' right');
+    if (!sess) {
+      if (k === 'eng') { var nd = nextFiveSet(); if (nd) return bi('今天做第 ' + nd.n + ' 天（共 10 天）', 'Today: Day ' + nd.n + ' of 10'); }
+      return bi('还没开始', 'Not started');
     }
-    return bi('做到第 ' + (sess.idx + 1) + ' / ' + n + ' 个', 'Up to ' + (sess.idx + 1) + ' of ' + n);
+    var st = stats(sess, kindOf(k));
+    if (st.done) {
+      if (kindOf(k) === 'math') return bi('完成 ✓ 第一次就对 ' + st.good + ' / ' + st.n + ' 题', 'Done ✓ ' + st.good + ' of ' + st.n + ' right first time');
+      return bi('完成 ✓ 对了 ' + st.good + ' / ' + st.n + ' 个', 'Done ✓ ' + st.good + ' of ' + st.n + ' right');
+    }
+    return bi('做到第 ' + (sess.idx + 1) + ' / ' + st.n + ' 个', 'Up to ' + (sess.idx + 1) + ' of ' + st.n);
   }
-  function requiredDone(d) { return !!(d && d.math && d.math.done && d.words && d.words.done); }
+  function requiredDone(d) {
+    if (!d || !d.math || !d.math.done) return false;
+    if (d.v === 2) return !!(d.eng && d.eng.done);
+    return !!(d.words && d.words.done);      // days from version 1.0
+  }
   function streak() {
     var k = today(), n = 0;
     if (!requiredDone(S.days[k])) k = addDays(k, -1);
     while (requiredDone(S.days[k])) { n++; k = addDays(k, -1); }
     return n;
   }
-
   function taskCard(k) {
     var t = TASKS[k], sess = day()[k], done = sess && sess.done;
     var label = !sess ? bi('开始', 'Start') : done ? bi('看结果', 'Results') : bi('继续', 'Continue');
@@ -894,16 +1197,24 @@ var WORDS = [
       '<div class="name">' + bi(t.zh, t.en) + '</div><div class="status">' + sessionStatus(k, sess) + '</div></div>' +
       '<div class="go">' + label + '</div></button>';
   }
-
+  function levelCard() {
+    var L = levelOf(S.stars), cur = L.cur, nx = L.next;
+    var pct = nx ? Math.round(100 * (S.stars - cur[0]) / (nx[0] - cur[0])) : 100;
+    return '<div class="level"><div class="lv-badge">' + cur[3] + '</div><div class="lv-body"><div class="lv-name">' + bi(cur[1], cur[2]) + '</div>' +
+      '<div class="lv-bar"><div style="width:' + pct + '%"></div></div><div class="small">' +
+      (nx ? bi('⭐ ' + S.stars + ' 颗，再得 ' + (nx[0] - S.stars) + ' 颗升到“' + nx[1] + '” ' + nx[3], '⭐ ' + S.stars + ' stars. ' + (nx[0] - S.stars) + ' more to reach ' + nx[2] + ' ' + nx[3])
+        : bi('⭐ ' + S.stars + ' 颗，已经是最高等级！', '⭐ ' + S.stars + ' stars. Top level reached!')) + '</div></div></div>';
+  }
   function renderHome() {
     var k = today(), d = day(), st = streak(), html = '';
     html += '<div class="top"><div><h1>' + bi('每日学习', 'Daily Study') + '</h1><div class="small">' + bi(dateZh(k), dateEn(k)) + '</div></div>' +
       '<div class="streak"><b>' + st + '</b>' + bi('连续完成天数', 'day streak') + '</div></div>';
+    html += levelCard();
     if (!standalone) html += '<div class="banner warn">' + bi('请从主屏幕上的“每日学习”图标打开，进度才能好好保存。', 'Open this from the 每日学习 icon on the Home Screen so your progress is saved properly.') + '</div>';
-    if (requiredDone(d)) html += '<div class="banner ok">' + bi('🎉 今天的必做全部完成了！', '🎉 All required tasks are done today!') + '</div>';
+    if (requiredDone(d)) html += '<div class="banner ok">' + bi('🎉 今天的必做全部完成了！想多拿星星，就挑一项选做吧。', '🎉 All required tasks are done! Want more stars? Try an optional task.') + '</div>';
     else if (isWeekend()) html += '<div class="banner info">' + bi('周末：做完必做，再至少选一项选做。', 'Weekend: finish the required tasks, then pick at least one optional task.') + '</div>';
-    html += '<h2>' + bi('必做（每天都要做）', 'Required (every day)') + '</h2>' + taskCard('math') + taskCard('words');
-    html += '<h2>' + bi('选做（做了加分）', 'Optional (extra credit)') + '</h2>' + taskCard('mathX') + taskCard('wordsX');
+    html += '<h2>' + bi('必做（每天都要做）', 'Required (every day)') + '</h2>' + taskCard('math') + taskCard('eng');
+    html += '<h2>' + bi('选做（做了多拿星星）', 'Optional (earn extra stars)') + '</h2>' + taskCard('words') + taskCard('mathX');
     html += '<div class="links"><button data-act="summary">' + bi('📋 今日小结', 'Today’s summary') + '</button><button data-act="settings">' + bi('⚙️ 家长设置', 'Parent settings') + '</button></div>';
     html += '<footer>每日学习 Daily Study · v' + VERSION + '</footer>';
     app.innerHTML = html;
@@ -915,20 +1226,37 @@ var WORDS = [
     if (!d[k]) {
       if (k === 'math') {
         var n = S.settings.mathCount, t = today();
-        var due = S.wrong.filter(function (w) { return w.due <= t; }).slice(0, Math.min(4, Math.floor(n / 2)));
+        var due = S.wrong.filter(function (w) { return w.due <= t; }).slice(0, Math.min(3, Math.floor(n / 2)));
         var list = due.map(function (w) { var p = JSON.parse(JSON.stringify(w.p)); p.review = true; return p; });
         var parts = S.settings.mathParts.length ? S.settings.mathParts : [1, 2, 3, 4, 5, 6];
         list = list.concat(M.makeSet(n - list.length, parts, list.map(function (p) { return p.q; })));
-        d[k] = { list: list, idx: 0, res: [], phase: 'ask', tries: 0, done: false };
+        d[k] = { list: list, idx: 0, res: [], phase: 'ask', tries: 0, done: false, combo: 0 };
       } else if (k === 'mathX') {
-        d[k] = { list: M.makeSet(3, [7]), idx: 0, res: [], phase: 'ask', tries: 0, done: false };
+        d[k] = { list: M.makeSet(3, [7]), idx: 0, res: [], phase: 'ask', tries: 0, done: false, combo: 0 };
+      } else if (k === 'eng') {
+        var set = nextFiveSet();
+        if (set) {
+          var tt = today(), ids = set.qs.map(function (q) { return q.id; });
+          var rev = S.engWrong.filter(function (w) { return w.due <= tt && ids.indexOf(w.qid) < 0 && FQ[w.qid]; }).slice(0, 2).map(function (w) { return w.qid; });
+          var order = {};
+          ids.concat(rev).forEach(function (id) { var q = FQ[id]; if (q.type === 'order') order[id] = shuffleTokens(q.tokens); });
+          d[k] = { mode: 'five', set: set.id, list: ids.concat(rev), review: rev, idx: 0, res: [], phase: 'ask', used: [], order: order, done: false, combo: 0 };
+        } else {
+          d[k] = wordSession(S.settings.wordCount, false); d[k].mode = 'words';
+        }
       } else {
-        d[k] = { list: pickWords(S.settings.wordCount, k === 'wordsX'), idx: 0, res: [], phase: null, done: false };
+        d[k] = wordSession(S.settings.wordCount, true);
       }
       save();
     }
-    go(k.indexOf('math') === 0 ? 'math' : 'words', k);
-    if (k.indexOf('words') === 0) maybeSpeakCurrent();
+    var target = k.indexOf('math') === 0 ? 'math' : (k === 'eng' && d[k].mode === 'five' ? 'five' : 'words');
+    go(target, k);
+    if (target === 'words') maybeSpeakWord(); else if (target === 'five') maybeSpeakFive();
+  }
+  function shuffleTokens(tokens) {
+    var idx = tokens.map(function (_, i) { return i; });
+    for (var t = 0; t < 10; t++) { var s = shuffle(idx); if (s.join() !== idx.join()) return s; }
+    return idx.slice().reverse();
   }
 
   /* ---------- maths ---------- */
@@ -939,10 +1267,14 @@ var WORDS = [
     if (sess.done) return renderMathDone(k);
     var p = sess.list[sess.idx], html = backBar(t.zh, t.en, (sess.idx + 1) + ' / ' + n);
     html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div>';
+    if (sess.combo >= 3) html += '<div class="combo">' + bi('🔥 连对 ' + sess.combo + ' 题', '🔥 ' + sess.combo + ' in a row') + '</div>';
     html += '<div class="card"><div class="qhead"><span>' + bi('第 ' + (sess.idx + 1) + ' 题', 'Problem ' + (sess.idx + 1)) + '</span>' +
       (p.review ? '<span class="tag">错题再练 Mistake review</span>' : '') + '</div>';
     html += '<div class="expr">' + M.render(p.q) + '<span class="op">=</span><span class="n">?</span></div>';
     if (sess.phase === 'ask') {
+      var hint = M.HINTS[p.t];
+      if (sess.hintShown) html += '<div class="hint">' + bi('💡 ' + hint[0], hint[1]) + '</div>';
+      else html += '<button class="hintbtn" data-act="hint">' + bi('💡 需要提示？', 'Need a hint?') + '</button>';
       html += '<div class="tip">' + bi('先在本子上用简便方法写出过程，再填答案。', 'Work it out the short way in your exercise book first, then enter the answer.') + '</div>';
       html += '<div class="ans"><div class="ansbox"><input class="num" id="aw" inputmode="decimal" autocomplete="off" aria-label="whole number">' +
         '<div class="lbl">' + bi('整数或小数', 'Whole number or decimal') + '</div></div>' +
@@ -953,7 +1285,8 @@ var WORDS = [
       html += '<button class="primary" data-act="submitMath">' + bi('提交', 'Submit') + '</button>';
     } else {
       var r = sess.res[sess.idx];
-      html += msgHTML(r.ok ? (r.first ? 'right1' : 'right2') : 'final');
+      if (r.ok && r.first) html += '<div class="msg ok">' + bi(r.praise[0] + ' <span class="starpop">+1 ⭐</span>', r.praise[1]) + '</div>';
+      else html += msgHTML(r.ok ? 'right2' : 'final');
       if (!r.ok) html += '<div class="expr" style="font-size:28px;padding-top:6px">' + M.render(p.steps[p.steps.length - 1]) + '</div>';
       html += '<div class="steps"><div class="lbl">' + bi('简便过程', 'Shortcut steps') + '</div><div class="expr">' + M.render(p.q) + '</div>' +
         p.steps.map(function (s) { return '<div class="expr"><span class="op">=</span>' + M.render(s) + '</div>'; }).join('') + '</div>';
@@ -963,9 +1296,8 @@ var WORDS = [
     app.innerHTML = html;
   }
   var MSG = {
-    right1: ['ok', '答对了！', 'Correct!'],
     right2: ['ok', '这次对了！这题明天还会再练一次。', 'Right this time! This one will come back tomorrow for practice.'],
-    wrong1: ['bad', '还不对。检查一下过程，再试一次。', 'Not yet. Check your working and try again.'],
+    wrong1: ['bad', '还不对。检查一下过程，再试一次。可以点 💡 看提示。', 'Not yet. Check your working and try again. Tap 💡 for a hint.'],
     final: ['bad', '这题做错了，明天会再练。正确答案是：', 'This one was wrong; it will come back tomorrow. The answer is:'],
     reduce: ['hint', '得数对了，但分数还要约分。', 'The value is right, but the fraction needs reducing.'],
     improperMixed: ['hint', '带分数的分数部分要比 1 小。', 'In a mixed number, the fraction part must be less than 1.'],
@@ -980,9 +1312,11 @@ var WORDS = [
     var w = document.getElementById('aw').value, nn = document.getElementById('an').value, dd = document.getElementById('ad').value;
     var c = M.checkAnswer(p.ans, w, nn, dd).status;
     if (c === 'right' || c === 'wrong') {
-      if (c === 'wrong' && sess.tries === 0) { sess.tries = 1; sess.msg = 'wrong1'; save(); renderMath(k); return; }
+      if (c === 'wrong' && sess.tries === 0) { sess.tries = 1; sess.combo = 0; sess.msg = 'wrong1'; save(); renderMath(k); return; }
       var ok = c === 'right', first = ok && sess.tries === 0;
-      sess.res[sess.idx] = { q: p.q, ok: ok, first: first, typed: [w, nn, dd].join('|') };
+      sess.res[sess.idx] = { q: p.q, ok: ok, first: first, hint: !!sess.hintShown, typed: [w, nn, dd].join('|'), praise: first ? pick(PRAISE) : null };
+      sess.combo = first ? (sess.combo || 0) + 1 : 0;
+      if (first) addStars(1);
       sess.phase = 'shown'; sess.msg = null;
       if (k === 'math') updateWrong(p, first);
       save(); renderMath(k);
@@ -997,17 +1331,32 @@ var WORDS = [
     if (i >= 0) S.wrong[i] = entry; else S.wrong.push(entry);
     if (S.wrong.length > 40) S.wrong = S.wrong.slice(-40);
   }
+  function finishBonus(k) {
+    var d = day(), t = TASKS[k];
+    var bonus = 2;
+    d.bonus = d.bonus || {};
+    if (!d.bonus[k]) { d.bonus[k] = 1; addStars(bonus); } else bonus = 0;
+    var extra = 0;
+    if (t.req && requiredDone(d) && !d.bonus.all) { d.bonus.all = 1; extra = 3; addStars(3); }
+    return bonus + extra;
+  }
   function nextMath(k) {
     var sess = day()[k];
-    sess.idx++; sess.tries = 0; sess.phase = 'ask'; sess.msg = null;
-    if (sess.idx >= sess.list.length) { sess.idx = sess.list.length - 1; sess.done = true; }
+    sess.idx++; sess.tries = 0; sess.phase = 'ask'; sess.msg = null; sess.hintShown = false;
+    if (sess.idx >= sess.list.length) {
+      sess.idx = sess.list.length - 1; sess.done = true; sess.fact = Math.floor(Math.random() * FACTS.length); sess.bonus = finishBonus(k);
+      save(); renderMath(k); confetti(); window.scrollTo(0, 0); return;
+    }
     save(); renderMath(k); window.scrollTo(0, 0);
   }
   function renderMathDone(k) {
     var sess = day()[k], t = TASKS[k], n = sess.list.length;
     var good = sess.res.filter(function (r) { return r.first; }).length;
     var html = backBar(t.zh, t.en) + '<div class="card center"><div style="font-size:3rem">🎉</div>' +
-      '<div class="big-score">' + good + ' / ' + n + '</div>' + bi('完成了！第一次就做对的题数', 'Done! Problems right the first time') + '</div>';
+      '<div class="big-score">' + good + ' / ' + n + '</div>' + bi('完成了！第一次就做对的题数', 'Done! Problems right the first time') +
+      (sess.bonus ? '<div class="bonus">' + bi('完成奖励 +' + sess.bonus + ' ⭐', 'Finishing bonus +' + sess.bonus + ' ⭐') + '</div>' : '') + '</div>';
+    var f = FACTS[sess.fact || 0];
+    html += '<div class="card fact"><div class="lbl">' + bi('🧠 数学小知识', '🧠 Maths fun fact') + '</div>' + bi(f[0], f[1]) + '</div>';
     html += '<div class="card"><ul class="result-list">' + sess.list.map(function (p, i) {
       var r = sess.res[i] || {}, mark = r.first ? '✅' : r.ok ? '🔁' : '❌';
       return '<li><span class="mark">' + mark + '</span><div class="expr">' + M.render(p.q) + '<span class="op">=</span>' + M.render(p.steps[p.steps.length - 1]) + '</div></li>';
@@ -1017,23 +1366,118 @@ var WORDS = [
     app.innerHTML = html;
   }
 
-  /* ---------- English words ---------- */
+  /* ---------- English: Five a Day ---------- */
+  function fiveAnswerText(q) { return q.type === 'mc' ? q.options[q.answer] : q.answerText; }
+  function renderFive(k) {
+    var sess = day()[k], t = TASKS[k];
+    if (!sess) return go('home');
+    if (sess.done) return renderFiveDone(k);
+    var n = sess.list.length, qid = sess.list[sess.idx], q = FQ[qid], sk = FIVE.skills[q.skill], set = FDAY[sess.set];
+    var html = backBar(t.zh, t.en, (sess.idx + 1) + ' / ' + n);
+    html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div>';
+    if (sess.combo >= 3) html += '<div class="combo">' + bi('🔥 连对 ' + sess.combo + ' 题', '🔥 ' + sess.combo + ' in a row') + '</div>';
+    html += '<div class="card"><div class="qhead"><span>' + bi('第 ' + set.n + ' 天 · ' + FIVE.weeks[set.week][0].split('：')[0], 'Day ' + set.n + ' · ' + FIVE.weeks[set.week][1].split(':')[0]) + '</span>' +
+      (sess.review.indexOf(qid) >= 0 ? '<span class="tag">错题再练 Mistake review</span>' : '') + '</div>';
+    html += '<div class="chips"><span class="chip skill">' + sk[2] + ' ' + sk[0] + ' ' + sk[1] + '</span><span class="chip">' + esc(q.src) + '</span></div>';
+    html += '<div class="prompt">' + bi(esc(q.promptZh), esc(q.promptEn)) + '</div>';
+    if (q.ttsText && canSpeak) html += '<button class="speak big" data-act="sayFive" data-what="tts">' + bi('🔊 播放录音', 'Play the recording') + '</button>';
+    if (q.passage) html += '<div class="passage">' + esc(q.passage) + '</div>' + (canSpeak ? '<button class="speak" data-act="sayFive" data-what="passage">' + bi('🔊 听短文', 'Listen to the text') + '</button>' : '');
+    if (sess.phase === 'ask') {
+      if (q.type === 'mc') {
+        html += '<div class="opts' + (q.options.some(function (o) { return o.length > 16; }) ? ' long' : '') + '">' + q.options.map(function (o, i) {
+          return '<button class="opt" data-act="fiveMC" data-i="' + i + '"><span class="l">' + 'ABCD'[i] + '</span> ' + esc(o) + '</button>';
+        }).join('') + '</div>';
+      } else if (q.type === 'fill') {
+        html += '<input class="word" id="fiveFill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="answer">' +
+          '<div id="msg"></div><button class="primary" data-act="fiveCheck">' + bi('提交', 'Submit') + '</button>';
+      } else {
+        var used = sess.used || [], order = sess.order[qid];
+        html += '<div class="line4">' + (used.length ? used.map(function (ti, pos) { return '<button class="tok inline" data-act="unpick" data-pos="' + pos + '">' + esc(q.tokens[ti]) + '</button>'; }).join('')
+          : '<span class="ph">' + bi('点下面的单词，按顺序组成句子', 'Tap the words below in order') + '</span>') + '</div>';
+        html += '<div class="bank">' + order.map(function (ti) { return used.indexOf(ti) >= 0 ? '' : '<button class="tok" data-act="pickTok" data-ti="' + ti + '">' + esc(q.tokens[ti]) + '</button>'; }).join('') + '</div>';
+        html += '<div class="row2"><button class="secondary" data-act="clearTok">' + bi('清空', 'Clear') + '</button>' +
+          '<button class="primary" data-act="fiveCheck"' + (used.length === q.tokens.length ? '' : ' disabled') + '>' + bi('提交', 'Submit') + '</button></div>';
+      }
+    } else {
+      var r = sess.res[sess.idx];
+      if (q.type === 'mc') {
+        html += '<div class="opts' + (q.options.some(function (o) { return o.length > 16; }) ? ' long' : '') + '">' + q.options.map(function (o, i) {
+          var cls = i === q.answer ? ' right' : (String(i) === String(r.given) ? ' wrong' : '');
+          return '<button class="opt' + cls + '" disabled><span class="l">' + 'ABCD'[i] + '</span> ' + esc(o) + '</button>';
+        }).join('') + '</div>';
+      } else if (!r.ok) {
+        html += '<p class="center small">' + bi('你写的是：' + esc(r.given), 'You wrote: ' + esc(r.given)) + '</p>';
+      }
+      html += '<div class="fb ' + (r.ok ? 'ok' : 'no') + '"><div class="verdict">' + (r.ok ? bi(r.praise[0] + ' <span class="starpop">+1 ⭐</span>', r.praise[1]) : bi('再想想，这题明天会再练。', 'Not quite. This one will come back tomorrow.')) + '</div>' +
+        (r.ok ? '' : '<div class="fans">' + bi('正确答案：' + esc(fiveAnswerText(q)), 'The answer: ' + esc(fiveAnswerText(q))) + '</div>') +
+        '<div class="ex">' + bi(esc(q.explainZh), esc(q.explainEn)) + '</div>';
+      var words = (q.compare || []).slice();
+      if (q.type !== 'mc') words.push(q.answerText);
+      if (canSpeak && words.length) html += '<div class="cmp">' + words.map(function (wd, i) { return '<button class="wbtn" data-act="sayWord" data-text="' + esc(wd) + '">🔊 ' + esc(wd) + '</button>'; }).join('') + '</div>';
+      html += '</div>';
+      html += '<button class="primary" data-act="nextFive">' + (sess.idx + 1 < n ? bi('下一题 →', 'Next →') : bi('看结果', 'See results')) + '</button>';
+    }
+    html += '</div>';
+    app.innerHTML = html;
+    if (sess.phase === 'ask' && q.type === 'fill') { var inp = document.getElementById('fiveFill'); if (inp) inp.focus(); }
+  }
+  function maybeSpeakFive() {
+    var sess = day()[view.arg]; if (!sess || sess.done || sess.phase !== 'ask') return;
+    var q = FQ[sess.list[sess.idx]]; if (q.ttsText) speak(q.ttsText);
+  }
+  function answerFive(k, given, ok) {
+    var sess = day()[k], qid = sess.list[sess.idx], isReview = sess.review.indexOf(qid) >= 0;
+    sess.res[sess.idx] = { id: qid, given: String(given), ok: ok, praise: ok ? pick(EN_PRAISE) : null };
+    sess.combo = ok ? (sess.combo || 0) + 1 : 0;
+    if (ok) addStars(1);
+    var i = S.engWrong.findIndex(function (w) { return w.qid === qid; });
+    if (ok) { if (isReview && i >= 0) S.engWrong.splice(i, 1); }
+    else { var e = { qid: qid, due: addDays(today(), 1) }; if (i >= 0) S.engWrong[i] = e; else S.engWrong.push(e); }
+    sess.phase = 'shown'; sess.used = []; save(); renderFive(k);
+  }
+  function nextFive(k) {
+    var sess = day()[k];
+    sess.idx++; sess.phase = 'ask'; sess.used = [];
+    if (sess.idx >= sess.list.length) {
+      sess.idx = sess.list.length - 1; sess.done = true;
+      var main = sess.res.slice(0, 5);
+      S.five.done[sess.set] = { ok: main.filter(function (r) { return r && r.ok; }).length, n: 5, date: today() };
+      sess.bonus = finishBonus(k);
+      save(); renderFive(k); confetti(); window.scrollTo(0, 0); return;
+    }
+    save(); renderFive(k); maybeSpeakFive(); window.scrollTo(0, 0);
+  }
+  function renderFiveDone(k) {
+    var sess = day()[k], t = TASKS[k], n = sess.list.length, ok = sess.res.filter(function (r) { return r && r.ok; }).length, set = FDAY[sess.set];
+    var html = backBar(t.zh, t.en) + '<div class="card center"><div style="font-size:3rem">🎉</div><div class="big-score">' + ok + ' / ' + n + '</div>' +
+      bi('第 ' + set.n + ' 天完成了！', 'Day ' + set.n + ' done!') +
+      (sess.bonus ? '<div class="bonus">' + bi('完成奖励 +' + sess.bonus + ' ⭐', 'Finishing bonus +' + sess.bonus + ' ⭐') + '</div>' : '') + '</div>';
+    html += '<div class="card"><ul class="result-list">' + sess.list.map(function (qid, i) {
+      var r = sess.res[i] || {}, q = FQ[qid], sk = FIVE.skills[q.skill];
+      return '<li><span class="mark">' + (r.ok ? '✅' : '❌') + '</span><div><b>' + sk[2] + ' ' + sk[0] + '</b> <span class="small">' + esc(q.promptZh) + '</span><div class="small">' + bi('答案：' + esc(fiveAnswerText(q)), 'Answer: ' + esc(fiveAnswerText(q))) + '</div></div></li>';
+    }).join('') + '</ul>';
+    if (ok < n) html += '<p class="small">' + bi('❌ 的题明天会再出现。', 'Questions marked ❌ will come back tomorrow.') + '</p>';
+    var left = FIVE.days.filter(function (d) { return !S.five.done[d.id]; }).length;
+    html += '<p class="small">' + (left ? bi('还剩 ' + left + ' 天的题。', left + ' more days to go.') : bi('10 天的题全部做完了！新题目更新前，英语必做会换成单词闯关。', 'All 10 days are done! Until new questions arrive, the English task will be the word challenge.')) + '</p>';
+    html += '</div><button class="primary" data-act="home">' + bi('回到首页', 'Back to home') + '</button>';
+    app.innerHTML = html;
+  }
+
+  /* ---------- English words (word challenge) ---------- */
   var WMAP = {}; WORDS.forEach(function (w) { WMAP[w.id] = w; });
   var GAPS = [1, 2, 4, 7, 14, 30];
   function activeWords() {
     var u = S.settings.units.length ? S.settings.units : WORD_UNITS.map(function (x) { return x.id; });
     return WORDS.filter(function (w) { return u.indexOf(w.unit) >= 0; });
   }
-  function pickWords(n, extra) {
-    var t = today(), all = activeWords(), d = day(), taken = {};
-    if (d.words) d.words.list.forEach(function (id) { taken[id] = 1; });
-    var pool = all.filter(function (w) { return !extra || !taken[w.id]; });
-    var due = pool.filter(function (w) { var s = S.words[w.id]; return s && s.due <= t; }).sort(function (a, b) { return S.words[a.id].due < S.words[b.id].due ? -1 : 1; });
-    var fresh = pool.filter(function (w) { return !S.words[w.id]; });
-    var later = shuffle(pool.filter(function (w) { var s = S.words[w.id]; return s && s.due > t; }));
+  function wordSession(n, game) {
+    var t = today(), all = activeWords();
+    var due = all.filter(function (w) { var s = S.words[w.id]; return s && s.due <= t; }).sort(function (a, b) { return S.words[a.id].due < S.words[b.id].due ? -1 : 1; });
+    var fresh = all.filter(function (w) { return !S.words[w.id]; });
+    var later = shuffle(all.filter(function (w) { var s = S.words[w.id]; return s && s.due > t; }));
     var out = due.concat(fresh, later).slice(0, n).map(function (w) { return w.id; });
     if (!out.length) out = shuffle(all).slice(0, n).map(function (w) { return w.id; });
-    return shuffle(out);
+    return { list: shuffle(out), idx: 0, res: [], phase: null, done: false, hearts: 3, combo: 0, game: !!game };
   }
   function qtypeFor(id) {
     var s = S.words[id], lvl = s ? s.lvl : 0;
@@ -1042,7 +1486,7 @@ var WORDS = [
     if (lvl === 2) return 'en2zh';
     return 'spell';
   }
-  function optionsFor(id, type) {
+  function optionsFor(id) {
     var w = WMAP[id], same = WORDS.filter(function (x) { return x.id !== id && x.unit === w.unit; }), other = WORDS.filter(function (x) { return x.id !== id && x.unit !== w.unit; });
     var picks = shuffle(same).slice(0, 3); if (picks.length < 3) picks = picks.concat(shuffle(other).slice(0, 3 - picks.length));
     return shuffle(picks.concat([w])).map(function (x) { return x.id; });
@@ -1051,28 +1495,38 @@ var WORDS = [
     if (sess.done || sess.phase) return;
     var id = sess.list[sess.idx];
     if (!S.words[id]) { sess.phase = 'learn'; }
-    else { sess.phase = 'ask'; sess.qtype = qtypeFor(id); sess.opts = sess.qtype === 'spell' ? null : optionsFor(id, sess.qtype); }
+    else { sess.phase = 'ask'; sess.qtype = qtypeFor(id); sess.opts = sess.qtype === 'spell' ? null : optionsFor(id); }
+  }
+  function hearts(sess) { var h = ''; for (var i = 0; i < 3; i++) h += i < sess.hearts ? '❤️' : '🤍'; return h; }
+  function exampleHTML(w) {
+    var h = '<div class="example"><div class="lbl">' + bi('例句', 'Example') + '</div><div class="ex-en">' + esc(w.ex) +
+      (canSpeak ? ' <button class="mini" data-act="sayWord" data-text="' + esc(w.ex) + '">🔊</button>' : '') + '</div><div class="small">' + esc(w.exZh) + '</div></div>';
+    if (w.tip) h += '<div class="memtip">💡 ' + bi('记忆小窍门：' + esc(w.tip), 'Memory tip: ' + esc(w.tipEn)) + '</div>';
+    return h;
   }
   function renderWords(k) {
     var sess = day()[k], t = TASKS[k];
     if (!sess) return go('home');
-    var n = sess.list.length;
-    if (sess.done) return renderWordsDone(k);
+    var title = k === 'eng' ? ['英语：单词闯关', 'English: word challenge'] : [t.zh, t.en];
+    if (sess.done) return renderWordsDone(k, title);
+    if (sess.hearts === undefined) sess.hearts = 3;
     ensureWordPhase(sess);
-    var id = sess.list[sess.idx], w = WMAP[id], html = backBar(t.zh, t.en, (sess.idx + 1) + ' / ' + n);
-    html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div><div class="card">';
+    var n = sess.list.length, id = sess.list[sess.idx], w = WMAP[id], html = backBar(title[0], title[1], (sess.idx + 1) + ' / ' + n);
+    html += '<div class="progress"><div style="width:' + (100 * sess.idx / n) + '%"></div></div>';
+    html += '<div class="gamebar"><span class="hearts">' + hearts(sess) + '</span>' + (sess.combo >= 3 ? '<span class="combo inline">' + bi('🔥 连对 ' + sess.combo, '🔥 ' + sess.combo + ' in a row') + '</span>' : '') + '</div>';
+    html += '<div class="card">';
     var speakBtn = canSpeak ? '<button class="speak" data-act="speak">' + bi('🔊 听发音', 'Listen') + '</button>' : '';
     if (sess.phase === 'learn') {
-      html += '<div class="qhead"><span>' + bi('新单词', 'New word') + '</span></div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn +
-        '<div class="word-zh">' + esc(w.zh) + '</div><div class="tip">' + bi('读三遍，记住它。', 'Read it aloud three times and remember it.') + '</div>' +
+      html += '<div class="qhead"><span>' + bi('✨ 新单词', '✨ New word') + '</span></div><div class="emoji">' + w.emoji + '</div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn +
+        '<div class="word-zh">' + esc(w.zh) + '</div>' + exampleHTML(w) + '<div class="tip">' + bi('大声读三遍，记住它。', 'Read it aloud three times and remember it.') + '</div>' +
         '<button class="primary" data-act="learned">' + bi('我记住了 →', 'Got it →') + '</button>';
     } else if (sess.phase === 'ask') {
       var q = sess.qtype;
-      if (q === 'zh2en') html += '<div class="qhead"><span>' + bi('看中文，选英文', 'Choose the English word') + '</span></div><div class="word-zh">' + esc(w.zh) + '</div>';
+      if (q === 'zh2en') html += '<div class="qhead"><span>' + bi('看中文，选英文', 'Choose the English word') + '</span></div><div class="emoji">' + w.emoji + '</div><div class="word-zh">' + esc(w.zh) + '</div>';
       if (q === 'en2zh') html += '<div class="qhead"><span>' + bi('看英文，选中文意思', 'Choose the Chinese meaning') + '</span></div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn;
-      if (q === 'listen') html += '<div class="qhead"><span>' + bi('听发音，选单词', 'Listen and choose the word') + '</span></div><button class="speak" data-act="speak" style="font-size:1.4rem;padding:16px 28px">' + bi('🔊 再听一次', 'Listen again') + '</button>';
+      if (q === 'listen') html += '<div class="qhead"><span>' + bi('听发音，选单词', 'Listen and choose the word') + '</span></div><button class="speak big" data-act="speak">' + bi('🔊 再听一次', 'Listen again') + '</button>';
       if (q === 'spell') {
-        html += '<div class="qhead"><span>' + bi('看中文，拼写英文', 'Spell the English word') + '</span></div><div class="word-zh">' + esc(w.zh) + '</div>' + speakBtn +
+        html += '<div class="qhead"><span>' + bi('看中文，拼写英文', 'Spell the English word') + '</span></div><div class="emoji">' + w.emoji + '</div><div class="word-zh">' + esc(w.zh) + '</div>' + speakBtn +
           '<input class="word" id="spell" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="spelling">' +
           '<div id="msg"></div><button class="primary" data-act="spellCheck">' + bi('提交', 'Submit') + '</button>';
       } else {
@@ -1080,93 +1534,112 @@ var WORDS = [
           var o = WMAP[oid]; return '<button class="opt" data-act="pick" data-id="' + esc(oid) + '">' + esc(q === 'en2zh' ? o.zh : o.en) + '</button>';
         }).join('') + '</div>';
       }
-    } else {   // shown
+    } else {
       var r = sess.res[sess.idx];
-      html += '<div class="msg ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? bi('答对了！', 'Correct!') : bi('不对，记一下正确答案。明天会再练。', 'Not quite. Note the right answer; it will come back tomorrow.')) + '</div>';
+      html += '<div class="msg ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? bi(r.praise[0] + ' <span class="starpop">+1 ⭐</span>', r.praise[1]) : bi('不对，少了一颗心 💔 记一下正确答案，明天会再练。', 'Not quite, you lost a heart 💔 Note the right answer; it will come back tomorrow.')) + '</div>';
       if (!r.ok && r.typed) html += '<p class="center small">' + bi('你写的是：' + esc(r.typed), 'You wrote: ' + esc(r.typed)) + '</p>';
-      html += '<div class="word-en">' + esc(w.en) + '</div>' + speakBtn + '<div class="word-zh">' + esc(w.zh) + '</div>';
+      html += '<div class="emoji">' + w.emoji + '</div><div class="word-en">' + esc(w.en) + '</div>' + speakBtn + '<div class="word-zh">' + esc(w.zh) + '</div>' + exampleHTML(w);
       html += '<button class="primary" data-act="nextWord">' + (sess.idx + 1 < n ? bi('下一个 →', 'Next →') : bi('看结果', 'See results')) + '</button>';
     }
     html += '</div>';
     app.innerHTML = html;
     if (sess.phase === 'ask' && sess.qtype === 'spell') { var inp = document.getElementById('spell'); if (inp) inp.focus(); }
   }
-  function maybeSpeakCurrent() {
+  function maybeSpeakWord() {
     var k = view.arg, sess = day()[k]; if (!sess || sess.done) return;
     var id = sess.list[sess.idx];
     if (sess.phase === 'learn' || (sess.phase === 'ask' && (sess.qtype === 'listen' || sess.qtype === 'en2zh'))) speak(WMAP[id].en);
   }
   function answerWord(k, ok, typed) {
     var sess = day()[k], id = sess.list[sess.idx], s = S.words[id] || { lvl: 0, right: 0, wrong: 0 };
-    if (ok) { s.lvl = Math.min(s.lvl + 1, GAPS.length); s.right++; s.due = addDays(today(), GAPS[s.lvl - 1]); }
-    else { s.lvl = 0; s.wrong++; s.due = addDays(today(), 1); }
+    if (ok) { s.lvl = Math.min(s.lvl + 1, GAPS.length); s.right++; s.due = addDays(today(), GAPS[s.lvl - 1]); addStars(1); sess.combo = (sess.combo || 0) + 1; }
+    else { s.lvl = 0; s.wrong++; s.due = addDays(today(), 1); sess.hearts = Math.max(0, (sess.hearts === undefined ? 3 : sess.hearts) - 1); sess.combo = 0; }
     S.words[id] = s;
-    sess.res[sess.idx] = { id: id, ok: ok, typed: typed || null };
+    sess.res[sess.idx] = { id: id, ok: ok, typed: typed || null, praise: ok ? pick(EN_PRAISE) : null };
     sess.phase = 'shown'; save(); renderWords(k); speak(WMAP[id].en);
   }
   function nextWord(k) {
     var sess = day()[k]; sess.idx++; sess.phase = null;
-    if (sess.idx >= sess.list.length) { sess.idx = sess.list.length - 1; sess.done = true; }
-    save(); renderWords(k); maybeSpeakCurrent(); window.scrollTo(0, 0);
+    if (sess.idx >= sess.list.length) {
+      sess.idx = sess.list.length - 1; sess.done = true;
+      var b = finishBonus(k); if (sess.hearts === 3) { addStars(3); b += 3; sess.fullHearts = true; } sess.bonus = b;
+      save(); renderWords(k); confetti(); window.scrollTo(0, 0); return;
+    }
+    save(); renderWords(k); maybeSpeakWord(); window.scrollTo(0, 0);
   }
   function normWord(s) { return s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' '); }
-  function renderWordsDone(k) {
-    var sess = day()[k], t = TASKS[k], n = sess.list.length, right = sess.res.filter(function (r) { return r.ok; }).length;
-    var html = backBar(t.zh, t.en) + '<div class="card center"><div style="font-size:3rem">🎉</div><div class="big-score">' + right + ' / ' + n + '</div>' + bi('完成了！答对的单词数', 'Done! Words right') + '</div>';
+  function renderWordsDone(k, title) {
+    var sess = day()[k], n = sess.list.length, right = sess.res.filter(function (r) { return r.ok; }).length;
+    var html = backBar(title[0], title[1]) + '<div class="card center"><div style="font-size:3rem">' + (sess.fullHearts ? '🏆' : '🎉') + '</div><div class="big-score">' + right + ' / ' + n + '</div>' +
+      (sess.fullHearts ? bi('满血通关！一颗心都没丢！', 'Perfect run! You kept all your hearts!') : bi('闯关完成！', 'Challenge complete!')) +
+      (sess.bonus ? '<div class="bonus">' + bi('奖励 +' + sess.bonus + ' ⭐', 'Bonus +' + sess.bonus + ' ⭐') + '</div>' : '') + '</div>';
     html += '<div class="card"><ul class="result-list">' + sess.list.map(function (id, i) {
       var r = sess.res[i] || {}, w = WMAP[id];
-      return '<li><span class="mark">' + (r.ok ? '✅' : '❌') + '</span><div><b>' + esc(w.en) + '</b> <span class="small">' + esc(w.zh) + '</span></div></li>';
+      return '<li><span class="mark">' + (r.ok ? '✅' : '❌') + '</span><div>' + w.emoji + ' <b>' + esc(w.en) + '</b> <span class="small">' + esc(w.zh) + '</span></div></li>';
     }).join('') + '</ul></div><button class="primary" data-act="home">' + bi('回到首页', 'Back to home') + '</button>';
     app.innerHTML = html;
   }
 
   /* ---------- summary ---------- */
-  function mathLine(sess) { var st = stats(sess, 'math'); if (!st) return null; return st.done ? st.good + '/' + st.n : '…' + st.cnt + '/' + st.n; }
-  function wordLine(sess) { var st = stats(sess, 'words'); if (!st) return null; return st.done ? st.good + '/' + st.n : '…' + st.cnt + '/' + st.n; }
+  function lineFor(sess, kind) { var st = stats(sess, kind); if (!st) return null; return st.done ? st.good + '/' + st.n : '…' + st.cnt + '/' + st.n; }
+  function engLabel(sess) {
+    if (!sess) return null;
+    if (sess.set) return { zh: '每日五题第 ' + FDAY[sess.set].n + ' 天', en: 'Five a Day, day ' + FDAY[sess.set].n };
+    return { zh: '单词闯关', en: 'word challenge' };
+  }
   function summaryText() {
     var k = today(), d = day(), L = [];
     L.push('每日学习 ' + dateZh(k)); L.push('Daily Study, ' + dateEn(k)); L.push('');
-    var m = d.math, w = d.words;
-    L.push('数学（必做）：' + (m ? (m.done ? '完成，第一次就对 ' + mathLine(m) + ' 题' : '做到 ' + m.res.length + '/' + m.list.length) : '未开始'));
-    L.push('Maths (required): ' + (m ? (m.done ? 'done, ' + mathLine(m) + ' right first time' : m.res.length + '/' + m.list.length + ' so far') : 'not started'));
-    L.push('英语（必做）：' + (w ? (w.done ? '完成，对 ' + wordLine(w) + ' 个' : '做到 ' + w.res.length + '/' + w.list.length) : '未开始'));
-    L.push('English (required): ' + (w ? (w.done ? 'done, ' + wordLine(w) + ' right' : w.res.length + '/' + w.list.length + ' so far') : 'not started'));
+    var m = d.math, e = d.eng, el = engLabel(e);
+    L.push('数学（必做）：' + (m ? (m.done ? '完成，第一次就对 ' + lineFor(m, 'math') + ' 题' : '做到 ' + m.res.length + '/' + m.list.length) : '未开始'));
+    L.push('Maths (required): ' + (m ? (m.done ? 'done, ' + lineFor(m, 'math') + ' right first time' : m.res.length + '/' + m.list.length + ' so far') : 'not started'));
+    L.push('英语（必做）：' + (e ? el.zh + (e.done ? '，完成，对 ' + lineFor(e, 'other') + ' 题' : '，做到 ' + e.res.length + '/' + e.list.length) : '未开始'));
+    L.push('English (required): ' + (e ? el.en + (e.done ? ', done, ' + lineFor(e, 'other') + ' right' : ', ' + e.res.length + '/' + e.list.length + ' so far') : 'not started'));
     var opt = [];
-    if (d.mathX) opt.push(['数学挑战 ' + mathLine(d.mathX), 'maths challenge ' + mathLine(d.mathX)]);
-    if (d.wordsX) opt.push(['英语加练 ' + wordLine(d.wordsX), 'extra words ' + wordLine(d.wordsX)]);
+    if (d.words) opt.push(['单词闯关 ' + lineFor(d.words, 'other'), 'word challenge ' + lineFor(d.words, 'other')]);
+    if (d.mathX) opt.push(['数学挑战 ' + lineFor(d.mathX, 'math'), 'maths challenge ' + lineFor(d.mathX, 'math')]);
     L.push('选做：' + (opt.length ? opt.map(function (o) { return o[0]; }).join('，') : '无'));
     L.push('Optional: ' + (opt.length ? opt.map(function (o) { return o[1]; }).join(', ') : 'none'));
+    L.push('今天得到 ' + (d.stars || 0) + ' 颗星 / ' + (d.stars || 0) + ' stars today');
     var wrongM = m ? m.list.filter(function (p, i) { return m.res[i] && !m.res[i].first; }) : [];
-    if (wrongM.length) {
-      L.push(''); L.push('数学错题 / Maths mistakes:');
-      wrongM.forEach(function (p) { L.push(plain(p.q) + ' = ' + ansPlain(p)); });
+    if (wrongM.length) { L.push(''); L.push('数学错题 / Maths mistakes:'); wrongM.forEach(function (p) { L.push(plain(p.q) + ' = ' + ansPlain(p)); }); }
+    if (e && e.set) {
+      var wrongE = e.list.filter(function (id, i) { return e.res[i] && !e.res[i].ok; });
+      if (wrongE.length) { L.push(''); L.push('英语错题 / English mistakes:'); wrongE.forEach(function (id) { var q = FQ[id]; L.push(q.promptZh + ' → ' + fiveAnswerText(q)); }); }
     }
-    var wrongW = w ? w.list.filter(function (id, i) { return w.res[i] && !w.res[i].ok; }) : [];
-    if (wrongW.length) { L.push(''); L.push('英语错词 / Words missed:'); wrongW.forEach(function (id) { L.push(WMAP[id].en + '  ' + WMAP[id].zh); }); }
     L.push(''); L.push('连续完成 ' + streak() + ' 天 / ' + streak() + '-day streak');
     return L.join('\n');
   }
   function renderSummary() {
     var k = today(), d = day(), html = backBar('今日小结', 'Today’s summary');
-    var m = d.math, w = d.words;
-    html += '<div class="card"><div class="row"><div>' + bi('数学（必做）', 'Maths (required)') + '</div><b>' + (m ? (m.done ? mathLine(m) : bi('进行中', 'In progress')) : bi('未开始', 'Not started')) + '</b></div>' +
-      '<div class="row"><div>' + bi('英语（必做）', 'English (required)') + '</div><b>' + (w ? (w.done ? wordLine(w) : bi('进行中', 'In progress')) : bi('未开始', 'Not started')) + '</b></div>' +
-      '<div class="row"><div>' + bi('数学挑战（选做）', 'Maths challenge (optional)') + '</div><b>' + (d.mathX ? mathLine(d.mathX) : '—') + '</b></div>' +
-      '<div class="row"><div>' + bi('英语加练（选做）', 'Extra words (optional)') + '</div><b>' + (d.wordsX ? wordLine(d.wordsX) : '—') + '</b></div></div>';
+    var m = d.math, e = d.eng, el = engLabel(e);
+    function cell(sess, kind) { return sess ? (sess.done ? lineFor(sess, kind) : bi('进行中', 'In progress')) : bi('未开始', 'Not started'); }
+    html += '<div class="card"><div class="row"><div>' + bi('数学（必做）', 'Maths (required)') + '</div><b>' + cell(m, 'math') + '</b></div>' +
+      '<div class="row"><div>' + bi('英语（必做）' + (el ? '：' + el.zh : ''), 'English (required)' + (el ? ': ' + el.en : '')) + '</div><b>' + cell(e, 'other') + '</b></div>' +
+      '<div class="row"><div>' + bi('单词闯关（选做）', 'Word challenge (optional)') + '</div><b>' + (d.words ? lineFor(d.words, 'other') : '—') + '</b></div>' +
+      '<div class="row"><div>' + bi('数学挑战（选做）', 'Maths challenge (optional)') + '</div><b>' + (d.mathX ? lineFor(d.mathX, 'math') : '—') + '</b></div>' +
+      '<div class="row"><div>' + bi('今天得到的星星', 'Stars today') + '</div><b>⭐ ' + (d.stars || 0) + '</b></div></div>';
     var wrongM = m ? m.list.filter(function (p, i) { return m.res[i] && !m.res[i].first; }) : [];
     if (wrongM.length) {
       html += '<h2>' + bi('今天的数学错题', 'Today’s maths mistakes') + '</h2><div class="card"><ul class="result-list">' + wrongM.map(function (p) {
         return '<li><div class="expr">' + M.render(p.q) + '<span class="op">=</span>' + M.render(p.steps[p.steps.length - 1]) + '</div></li>';
       }).join('') + '</ul></div>';
     }
-    var wrongW = w ? w.list.filter(function (id, i) { return w.res[i] && !w.res[i].ok; }) : [];
+    if (e && e.set) {
+      var wrongE = e.list.filter(function (id, i) { return e.res[i] && !e.res[i].ok; });
+      if (wrongE.length) html += '<h2>' + bi('今天的英语错题', 'Today’s English mistakes') + '</h2><div class="card">' + wrongE.map(function (id) {
+        var q = FQ[id]; return '<div class="row"><div>' + bi(esc(q.promptZh), esc(q.promptEn)) + '</div><b>' + esc(fiveAnswerText(q)) + '</b></div>';
+      }).join('') + '</div>';
+    }
+    var ws = e && !e.set ? e : d.words;
+    var wrongW = ws ? ws.list.filter(function (id, i) { return ws.res[i] && !ws.res[i].ok; }) : [];
     if (wrongW.length) html += '<h2>' + bi('今天答错的单词', 'Words missed today') + '</h2><div class="card">' + wrongW.map(function (id) { return '<div class="row"><b>' + esc(WMAP[id].en) + '</b><span>' + esc(WMAP[id].zh) + '</span></div>'; }).join('') + '</div>';
-    // last 7 days
-    html += '<h2>' + bi('最近 7 天', 'Last 7 days') + '</h2><div class="card"><table><tr><th>' + bi('日期', 'Date') + '</th><th>' + bi('数学', 'Maths') + '</th><th>' + bi('英语', 'English') + '</th><th>' + bi('选做', 'Optional') + '</th></tr>';
+    html += '<h2>' + bi('最近 7 天', 'Last 7 days') + '</h2><div class="card"><table><tr><th>' + bi('日期', 'Date') + '</th><th>' + bi('数学', 'Maths') + '</th><th>' + bi('英语', 'English') + '</th><th>' + bi('选做', 'Optional') + '</th><th>⭐</th></tr>';
     for (var i = 0; i < 7; i++) {
       var dk = addDays(k, -i), dd = S.days[dk] || {};
-      var o = (dd.mathX && dd.mathX.done ? '⭐' : '') + (dd.wordsX && dd.wordsX.done ? '🎧' : '');
-      html += '<tr><td>' + dateZh(dk) + '</td><td>' + (dd.math ? (dd.math.done ? '✅ ' + mathLine(dd.math) : '…') : '—') + '</td><td>' + (dd.words ? (dd.words.done ? '✅ ' + wordLine(dd.words) : '…') : '—') + '</td><td>' + (o || '—') + '</td></tr>';
+      var eng = dd.v === 2 ? dd.eng : dd.words;
+      var o = dd.v === 2 ? ((dd.words && dd.words.done ? '🎮' : '') + (dd.mathX && dd.mathX.done ? '🏆' : '')) : ((dd.mathX && dd.mathX.done ? '🏆' : '') + (dd.wordsX && dd.wordsX.done ? '🎧' : ''));
+      html += '<tr><td>' + dateZh(dk) + '</td><td>' + (dd.math ? (dd.math.done ? '✅ ' + lineFor(dd.math, 'math') : '…') : '—') + '</td><td>' + (eng ? (eng.done ? '✅ ' + lineFor(eng, 'other') : '…') : '—') + '</td><td>' + (o || '—') + '</td><td>' + (dd.stars || '—') + '</td></tr>';
     }
     html += '</table><p class="small">' + bi('数学是“第一次就做对”的题数。', 'Maths shows problems right the first time.') + '</p></div>';
     html += '<button class="primary" data-act="share">' + bi('📤 发给家长', 'Send to a parent') + '</button>';
@@ -1199,10 +1672,13 @@ var WORDS = [
       html += '<label class="chk"><input type="checkbox" data-part="' + p + '"' + (st.mathParts.indexOf(p) >= 0 ? ' checked' : '') + '><span>' + bi(p + '. ' + M.PARTS[p].zh, M.PARTS[p].en) + '</span></label>';
     });
     html += '<p class="small">' + bi('第 6 部分要学完分数除法再打开。挑战题在“选做”里。', 'Turn on Part 6 once dividing fractions has been taught. Challenge problems are in the optional tasks.') + '</p></div>';
-    html += '<div class="card"><div class="row"><div>' + bi('每天数学题数', 'Maths problems a day') + '</div>' + seg('mathCount', [5, 10, 15], st.mathCount) + '</div>' +
-      '<div class="row"><div>' + bi('每天单词数', 'Words a day') + '</div>' + seg('wordCount', [5, 10, 15], st.wordCount) + '</div>' +
+    html += '<div class="card"><div class="row"><div>' + bi('每天数学题数', 'Maths problems a day') + '</div>' + seg('mathCount', [5, 8, 10, 15], st.mathCount) + '</div>' +
+      '<div class="row"><div>' + bi('单词闯关每次的单词数', 'Words per challenge') + '</div>' + seg('wordCount', [5, 10, 15], st.wordCount) + '</div>' +
       '<div class="row"><div>' + bi('英语发音', 'English accent') + '</div><div class="seg"><button data-act="accent" data-v="en-GB" class="' + (st.accent === 'en-GB' ? 'on' : '') + '">英音 UK</button><button data-act="accent" data-v="en-US" class="' + (st.accent === 'en-US' ? 'on' : '') + '">美音 US</button></div></div></div>';
-    html += '<h2>' + bi('英语：背哪些单词', 'English: which word lists') + '</h2><div class="card">';
+    var doneDays = FIVE.days.filter(function (d) { return S.five.done[d.id]; });
+    html += '<h2>' + bi('英语每日五题', 'English Five a Day') + '</h2><div class="card"><p>' + bi('已完成 ' + doneDays.length + ' / 10 天。每天做下一组没做过的题。', doneDays.length + ' of 10 days done. Each day she does the next set she hasn’t done.') + '</p>' +
+      (doneDays.length ? '<table><tr><th>' + bi('哪一天', 'Day') + '</th><th>' + bi('答对', 'Correct') + '</th><th>' + bi('完成日期', 'Finished') + '</th></tr>' + doneDays.map(function (d) { var r = S.five.done[d.id]; return '<tr><td>' + bi('第 ' + d.n + ' 天', 'Day ' + d.n) + '</td><td>' + r.ok + ' / ' + r.n + '</td><td>' + dateZh(r.date) + '</td></tr>'; }).join('') + '</table>' : '') + '</div>';
+    html += '<h2>' + bi('单词闯关：背哪些单词', 'Word challenge: which word lists') + '</h2><div class="card">';
     WORD_UNITS.forEach(function (u) {
       var cnt = WORDS.filter(function (w) { return w.unit === u.id; }).length;
       html += '<label class="chk"><input type="checkbox" data-unit="' + u.id + '"' + (st.units.indexOf(u.id) >= 0 ? ' checked' : '') + '><span>' + bi(u.zh + '（' + cnt + ' 个）', u.en + ' (' + cnt + ' words)') + '</span></label>';
@@ -1218,18 +1694,22 @@ var WORDS = [
   function seg(key, vals, cur) { return '<div class="seg">' + vals.map(function (v) { return '<button data-act="seg" data-key="' + key + '" data-v="' + v + '" class="' + (v === cur ? 'on' : '') + '">' + v + '</button>'; }).join('') + '</div>'; }
 
   /* ---------- events ---------- */
+  var SESSION_ACTS = ['submitMath', 'nextMath', 'hint', 'speak', 'learned', 'pick', 'spellCheck', 'nextWord', 'fiveMC', 'fiveCheck', 'pickTok', 'unpick', 'clearTok', 'nextFive', 'sayFive'];
   app.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]'); if (!b) return;
+    var b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     var a = b.getAttribute('data-act'), k = view.arg;
-    if (['submitMath', 'nextMath', 'speak', 'learned', 'pick', 'spellCheck', 'nextWord'].indexOf(a) >= 0 && !day()[k]) return go('home');
+    if (SESSION_ACTS.indexOf(a) >= 0 && !day()[k]) return go('home');
     if (a === 'home') return go('home');
     if (a === 'open') return openTask(b.getAttribute('data-k'));
     if (a === 'summary') return go('summary');
     if (a === 'settings') { importArmed = false; return go('settings'); }
     if (a === 'submitMath') return submitMath(k);
     if (a === 'nextMath') return nextMath(k);
+    if (a === 'hint') { var hs = day()[k]; hs.hintShown = true; save(); renderMath(k); return; }
     if (a === 'speak') { var s = day()[k]; return speak(WMAP[s.list[s.idx]].en); }
-    if (a === 'learned') { var s1 = day()[k]; s1.phase = null; S.words[s1.list[s1.idx]] = { lvl: 0, right: 0, wrong: 0, due: today() }; ensureWordPhase(s1); save(); renderWords(k); maybeSpeakCurrent(); return; }
+    if (a === 'sayWord') return speak(b.getAttribute('data-text'));
+    if (a === 'sayFive') { var fs = day()[k], fq = FQ[fs.list[fs.idx]]; return speak(b.getAttribute('data-what') === 'passage' ? fq.passage : fq.ttsText, b.getAttribute('data-what') === 'passage' ? 0.85 : 0.82); }
+    if (a === 'learned') { var s1 = day()[k]; s1.phase = null; S.words[s1.list[s1.idx]] = { lvl: 0, right: 0, wrong: 0, due: today() }; ensureWordPhase(s1); save(); renderWords(k); maybeSpeakWord(); return; }
     if (a === 'pick') {
       var s2 = day()[k], id = s2.list[s2.idx], chosen = b.getAttribute('data-id'), ok = chosen === id;
       Array.prototype.forEach.call(app.querySelectorAll('.opt'), function (o) { o.disabled = true; var oid = o.getAttribute('data-id'); if (oid === id) o.classList.add('right'); else if (oid === chosen) o.classList.add('wrong'); });
@@ -1242,6 +1722,27 @@ var WORDS = [
       return answerWord(k, normWord(typed) === normWord(WMAP[s3.list[s3.idx]].en), typed.trim());
     }
     if (a === 'nextWord') return nextWord(k);
+    if (a === 'fiveMC') {
+      var s4 = day()[k], q4 = FQ[s4.list[s4.idx]], i4 = +b.getAttribute('data-i'), ok4 = i4 === q4.answer;
+      Array.prototype.forEach.call(app.querySelectorAll('.opt'), function (o) { o.disabled = true; var oi = +o.getAttribute('data-i'); if (oi === q4.answer) o.classList.add('right'); else if (oi === i4) o.classList.add('wrong'); });
+      setTimeout(function () { answerFive(k, i4, ok4); }, ok4 ? 500 : 900);
+      return;
+    }
+    if (a === 'pickTok') { var s5 = day()[k]; s5.used = (s5.used || []).concat([+b.getAttribute('data-ti')]); return renderFive(k); }
+    if (a === 'unpick') { var s6 = day()[k]; s6.used.splice(+b.getAttribute('data-pos'), 1); return renderFive(k); }
+    if (a === 'clearTok') { day()[k].used = []; return renderFive(k); }
+    if (a === 'fiveCheck') {
+      var s7 = day()[k], q7 = FQ[s7.list[s7.idx]], given;
+      if (q7.type === 'fill') {
+        given = (document.getElementById('fiveFill').value || '').trim();
+        if (!given) { document.getElementById('msg').innerHTML = msgHTML('empty'); return; }
+        return answerFive(k, given, q7.accept.map(norm).indexOf(norm(given)) >= 0);
+      }
+      if ((s7.used || []).length !== q7.tokens.length) return;
+      given = s7.used.map(function (i) { return q7.tokens[i]; }).join(' ');
+      return answerFive(k, given, q7.accept.map(norm).indexOf(norm(given)) >= 0);
+    }
+    if (a === 'nextFive') return nextFive(k);
     if (a === 'share') return shareText(summaryText());
     if (a === 'seg') { S.settings[b.getAttribute('data-key')] = +b.getAttribute('data-v'); save(); return renderSettings(); }
     if (a === 'accent') { S.settings.accent = b.getAttribute('data-v'); save(); renderSettings(); speak('Hello! Let us learn English.'); return; }
@@ -1272,6 +1773,7 @@ var WORDS = [
   app.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
     if (e.target.id === 'spell') { e.preventDefault(); app.querySelector('[data-act="spellCheck"]').click(); }
+    else if (e.target.id === 'fiveFill') { e.preventDefault(); app.querySelector('[data-act="fiveCheck"]').click(); }
     else if (e.target.classList && e.target.classList.contains('num')) { e.preventDefault(); var btn = app.querySelector('[data-act="submitMath"]'); if (btn) btn.click(); }
   });
   // New day while the app stays open
@@ -1281,7 +1783,6 @@ var WORDS = [
   if ('serviceWorker' in navigator) {
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(function () { });
-    // Look for a new version whenever the app comes to the front while online.
     var checkUpdate = function () { if (navigator.onLine) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () { }); };
     document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
     navigator.serviceWorker.addEventListener('controllerchange', function () {
@@ -1293,7 +1794,8 @@ var WORDS = [
     });
   }
 
-  window.__ds = { get S() { return S; }, save: save, render: render, go: go };
+  window.__ds = { get S() { return S; }, save: save, render: render, go: go, FQ: FQ };
+  save();
   render();
 })();
 
